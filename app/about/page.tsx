@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SectionHead, PlanTripButton, WaButton } from '@/components/ui';
 import { aboutEnglish, founder } from '@/lib/content';
 import { siteUrl, defaultWaMessage } from '@/lib/site';
+import { pageOpenGraph } from '@/lib/seo';
 
 // The founder as a person the business markup can point to (see app/layout.tsx).
 const founderJsonLd = {
@@ -19,6 +20,7 @@ const founderJsonLd = {
 export const metadata: Metadata = {
   title: { absolute: 'About IRL | We are In Real Life' },
   description: 'IRL is a Kolhapur travel company. Walk into our office, have a cup of tea, and plan your trip face to face.',
+  openGraph: pageOpenGraph('/about/'),
 };
 
 export default function AboutPage() {

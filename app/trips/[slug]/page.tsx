@@ -14,8 +14,10 @@ import {
 import { destinations, getDestination, indiaTrips, worldTrips } from '@/lib/destinations';
 import { fare, GROUP_NOTE, PRICES_VALID_UNTIL, PRICES_VALID_UNTIL_LABEL } from '@/lib/price';
 import { site, siteUrl } from '@/lib/site';
+import { pageOpenGraph } from '@/lib/seo';
 import Link from 'next/link';
 import { groupTours, REGION_FOR_DESTINATION } from '@/lib/fixed-departures';
+import { CreditLine, creditFor } from '@/components/photo-credit';
 
 // Literal backslash for the JSON-LD escape; kept out of string literals so no
 // build step can eat it.
@@ -34,11 +36,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: { absolute: title },
     description,
-    openGraph: { title, description, images: [d.photo] },
+    openGraph: pageOpenGraph(`/trips/${d.slug}/`, { title, description, images: [d.photo] }),
   };
 }
 
-const moreRotations = [-1.5, 1.2, -0.8];
+const moreRotations = [-1.5, 1.2, -0.8, 1];
 
 function splitDay(line: string) {
   const i = line.indexOf(':');
@@ -53,7 +55,14 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
 
   const pool = d.region === 'india' ? indiaTrips : worldTrips;
   const idx = pool.findIndex((x) => x.slug === d.slug);
-  const more = [1, 2, 3].map((o) => pool[(idx + o) % pool.length]);
+  // Four, so the grid is always full: two rows of two on phones, one row of
+  // four where it has four columns.
+  const more = [1, 2, 3, 4].map((o) => pool[(idx + o) % pool.length]);
+  const heroCredit = creditFor(d.photo);
+  const moreCredits = more.flatMap((m) => {
+    const c = creditFor(m.photo);
+    return c ? [{ name: m.name, credit: c }] : [];
+  });
 
   const f = fare(d.priceFrom);
 
@@ -173,7 +182,9 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
   // The visible trail. The markup above keeps its own wording for search.
   const crumbRegion = d.region === 'india' ? 'India trips' : 'World trips';
   const waAsk = `Hi IRL, I want to know more about the ${d.name} trip.`;
-  const priceLabel = f ? 'Get My Exact Price' : 'Request Pricing';
+  // One label for the price action everywhere on the page (and on the trip
+  // lists), priced trip or not.
+  const priceLabel = 'Request Pricing';
 
   return (
     <>
@@ -212,14 +223,17 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
               <WaButton message={waAsk}>Ask on WhatsApp</WaButton>
             </div>
           </div>
-          <PhotoPrint
-            src={d.photo}
-            alt={`A scene from ${d.name}`}
-            caption={d.caption}
-            ratio="4 / 3"
-            priority
-            sizes="(max-width: 640px) 100vw, 50vw"
-          />
+          <div className="trip-hero-photo">
+            <PhotoPrint
+              src={d.photo}
+              alt={`A scene from ${d.name}`}
+              caption={d.caption}
+              ratio="4 / 3"
+              priority
+              sizes="(max-width: 640px) 100vw, 50vw"
+            />
+            {heroCredit ? <CreditLine credit={heroCredit} /> : null}
+          </div>
         </div>
       </section>
 
@@ -337,7 +351,8 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
               </div>
             </section>
 
-            {/* Day-wise plan */}
+            {/* Day-wise plan. Its own section, so its heading is an h2 (sized as
+                a card title): under "Trip options" it read as a fourth tier. */}
             {d.days ? (
               <section className="trip-block">
                 <div className="note">
@@ -345,7 +360,9 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
                   <span className="stamp">Standard plan</span>
                   <details className="fold" open>
                     <summary>
-                      <h3 style={{ fontSize: '1.25rem' }}>{d.daysTitle}</h3>
+                      <h2 className="trip-h3" style={{ fontSize: '1.25rem' }}>
+                        {d.daysTitle}
+                      </h2>
                       <IconChevron />
                     </summary>
                     <ul className="diary" style={{ marginTop: '0.75rem' }}>
@@ -366,7 +383,7 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
               <section className="trip-block">
                 <div className="note">
                   <i className="tape" aria-hidden="true" />
-                  <h3>Your days, in short</h3>
+                  <h2 className="trip-h3">Your days, in short</h2>
                   <p style={{ marginTop: '0.5rem' }}>{d.daysSummary}</p>
                 </div>
               </section>
@@ -375,7 +392,7 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
             {/* Included and not included */}
             <section className="trip-block grid-2 trip-incl">
               <div className="note" style={{ transform: 'rotate(-0.4deg)' }}>
-                <h3>What is included</h3>
+                <h2 className="trip-h3">What is included</h2>
                 <ul className="list-plain" style={{ marginTop: '0.6rem' }}>
                   {d.included.map((item) => (
                     <li key={item}>
@@ -386,7 +403,7 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
                 </ul>
               </div>
               <div className="note" style={{ transform: 'rotate(0.5deg)' }}>
-                <h3>What is not included</h3>
+                <h2 className="trip-h3">What is not included</h2>
                 <ul className="list-plain" style={{ marginTop: '0.6rem' }}>
                   {d.notIncluded.map((item) => (
                     <li key={item}>
@@ -402,9 +419,9 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
             <section className="trip-block">
               <div className="note">
                 <i className="tape" aria-hidden="true" />
-                <h3 className="hand" style={{ color: 'var(--leaf)', fontWeight: 700, fontSize: '1.15rem' }}>
+                <h2 className="hand" style={{ color: 'var(--leaf)', fontWeight: 700, fontSize: '1.15rem' }}>
                   Things to know
-                </h3>
+                </h2>
                 {d.thingsToKnow.map((item) => (
                   <p key={item} style={{ marginTop: '0.6rem' }}>
                     {item}
@@ -451,6 +468,18 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
               {more.some((m) => m.priceFrom) ? (
                 <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
               ) : null}
+              {/* A card is one big link, so a card photo's credit cannot sit
+                  inside it. It sits here, under the grid. */}
+              {moreCredits.length > 0 ? (
+                <div className="trip-more-credits">
+                  {moreCredits.map(({ name, credit }) => (
+                    <CreditLine key={credit.key} credit={credit} subject={name} />
+                  ))}
+                  <p className="photo-credit hand">
+                    <Link href="/credits/">All photo credits</Link>
+                  </p>
+                </div>
+              ) : null}
             </section>
 
             {/* Final CTA. It promises only what the price form asks for. */}
@@ -468,9 +497,13 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
                 ) : null}
                 {fareCaveat ? <p className="fare-caveat">{fareCaveat}</p> : null}
                 <p className="trip-close-text">Tell us how many people are going. We send the price and the full plan on WhatsApp.</p>
-                <PlanTripButton destination={d.name} className="btn btn-leaf">
-                  {f ? `Get My ${d.name} Price` : 'Request Pricing'}
-                </PlanTripButton>
+                {/* The same pair as the opening spread, so the page asks one way. */}
+                <div className="trip-close-actions">
+                  <PlanTripButton destination={d.name} className="btn btn-leaf">
+                    {priceLabel}
+                  </PlanTripButton>
+                  <WaButton message={waAsk}>Ask on WhatsApp</WaButton>
+                </div>
               </div>
             </section>
           </div>

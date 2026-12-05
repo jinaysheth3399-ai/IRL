@@ -5,7 +5,10 @@
   },
   "kashmir": {
     "source": "Wikimedia Commons",
-    "url": "https://commons.wikimedia.org/wiki/File%3AEmpty%20shikara%20on%20Dal%20Lake%2C%20Srinagar%2C%20India%202013-08-23%20(flickr%209967093983).jpg"
+    "url": "https://commons.wikimedia.org/wiki/File%3AEmpty%20shikara%20on%20Dal%20Lake%2C%20Srinagar%2C%20India%202013-08-23%20(flickr%209967093983).jpg",
+    "author": "Fulvio Spada",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   "ladakh": {
     "source": "Unsplash",
@@ -17,7 +20,10 @@
   },
   "andaman": {
     "source": "Wikimedia Commons",
-    "url": "https://commons.wikimedia.org/wiki/File%3AHavelock%20Island%2C%20Radhanagar%20Beach%20before%20sunset%2C%20Andaman%20Islands.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File%3AHavelock%20Island%2C%20Radhanagar%20Beach%20before%20sunset%2C%20Andaman%20Islands.jpg",
+    "author": "Vyacheslav Argenberg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
   },
   "himachal": {
     "source": "Unsplash",
@@ -25,11 +31,17 @@
   },
   "sikkim-darjeeling": {
     "source": "Wikimedia Commons",
-    "url": "https://commons.wikimedia.org/wiki/File%3AKanchenjunga%20range%20from%20tea%20gardens%20of%20darjeeling.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File%3AKanchenjunga%20range%20from%20tea%20gardens%20of%20darjeeling.jpg",
+    "author": "Souviknshm",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "meghalaya": {
     "source": "Wikimedia Commons",
-    "url": "https://commons.wikimedia.org/wiki/File%3ANohkalikai%20Falls%20Cherrapunjee%20Shillong%20Meghalaya%20India.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File%3ANohkalikai%20Falls%20Cherrapunjee%20Shillong%20Meghalaya%20India.jpg",
+    "author": "Sun-anda",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
   },
   "south-india": {
     "source": "Unsplash",
@@ -53,7 +65,10 @@
   },
   "sri-lanka": {
     "source": "Wikimedia Commons",
-    "url": "https://commons.wikimedia.org/wiki/File%3ASigiriya.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File%3ASigiriya.jpg",
+    "author": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "philippines": {
     "source": "Unsplash",
@@ -61,7 +76,10 @@
   },
   "cambodia": {
     "source": "Wikimedia Commons",
-    "url": "https://commons.wikimedia.org/wiki/File%3AAngkor%20Wat%20with%20its%20reflection%20(cropped).jpg"
+    "url": "https://commons.wikimedia.org/wiki/File%3AAngkor%20Wat%20with%20its%20reflection%20(cropped).jpg",
+    "author": "Satdeep Gill",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "south-africa": {
     "source": "Unsplash",
