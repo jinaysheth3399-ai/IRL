@@ -1,7 +1,17 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { PhotoPrint, PlanTripButton, SectionHead, TripCard, IconCheck, IconMinus, IconChevron } from '@/components/ui';
-import { destinations, getDestination, indiaTrips, worldTrips, waMessageFor } from '@/lib/destinations';
+import {
+  PhotoPrint,
+  PlanTripButton,
+  SectionHead,
+  TripCard,
+  WaButton,
+  IconCheck,
+  IconMinus,
+  IconChevron,
+  IconPlane,
+} from '@/components/ui';
+import { destinations, getDestination, indiaTrips, worldTrips } from '@/lib/destinations';
 import { fare, GROUP_NOTE, PRICES_VALID_UNTIL, PRICES_VALID_UNTIL_LABEL } from '@/lib/price';
 import { site, siteUrl } from '@/lib/site';
 import Link from 'next/link';
@@ -28,7 +38,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-const cardRotations = [-0.8, 0.6, -0.5, 0.7];
 const moreRotations = [-1.5, 1.2, -0.8];
 
 function splitDay(line: string) {
@@ -159,7 +168,12 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
   const planNote =
     ownNote ??
     d.daysSummary ??
-    `${d.duration}. Tell us your group size and month, and we send the full day-wise plan on WhatsApp.`;
+    `${d.duration}. Tell us how many people are going and we send the full day-wise plan on WhatsApp.`;
+
+  // The visible trail. The markup above keeps its own wording for search.
+  const crumbRegion = d.region === 'india' ? 'India trips' : 'World trips';
+  const waAsk = `Hi IRL, I want to know more about the ${d.name} trip.`;
+  const priceLabel = f ? 'Get My Exact Price' : 'Request Pricing';
 
   return (
     <>
@@ -167,29 +181,41 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(tripJsonLd).replace(/</g, BACKSLASH + 'u003c') }}
       />
-      {/* Opening spread: the album page for this trip */}
-      <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
-        <div className="container grid-2" style={{ alignItems: 'center', gap: '3rem' }}>
+      {/* Opening spread: where you are, what the trip is, and the two ways to ask.
+          The actions sit in the first screen on a laptop and on a phone. */}
+      <section className="section trip-hero">
+        <div className="container grid-2 trip-hero-grid">
           <div>
+            <nav className="trip-crumbs" aria-label="Breadcrumb">
+              <ol>
+                <li>
+                  <Link href={regionPath}>{crumbRegion}</Link>
+                </li>
+                <li aria-current="page">{d.name}</li>
+              </ol>
+            </nav>
             {/* Tells the phone action bar and the later prompt what this page is about. */}
             <h1 data-enquiry-destination={d.name}>
               {d.name} <span className="h1-sub">Tour Package from Kolhapur</span>
             </h1>
-            <p style={{ marginTop: '1rem', color: 'var(--cream-soft)', fontSize: '1.15rem' }}>{d.heroLine}</p>
+            <p className="trip-hero-line">{d.heroLine}</p>
             <span className="sr-only">Good for:</span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '1.5rem' }}>
+            <div className="trip-tags">
               {d.goodFor.map((g) => (
                 <span key={g} className="tag">
                   {g}
                 </span>
               ))}
             </div>
+            <div className="trip-actions">
+              <PlanTripButton destination={d.name}>{priceLabel}</PlanTripButton>
+              <WaButton message={waAsk}>Ask on WhatsApp</WaButton>
+            </div>
           </div>
           <PhotoPrint
             src={d.photo}
             alt={`A scene from ${d.name}`}
             caption={d.caption}
-            rotate={-1.5}
             ratio="4 / 3"
             priority
             sizes="(max-width: 640px) 100vw, 50vw"
@@ -197,248 +223,259 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
         </div>
       </section>
 
-      {/* Facts as ticket stubs, then the intro */}
-      <section className="section" style={{ paddingTop: '2.5rem' }}>
-        <div className="container">
-          {/* Two facts without a price, three with. The unpriced layout is the
-              shipping default, not a fallback. */}
-          <div className={f ? 'grid-3' : 'grid-2'} style={{ gap: '1rem' }}>
-            <p className="stub" style={{ transform: 'rotate(-0.6deg)', margin: 0 }}>
-              <span className="stub-label">Best time to go</span>
-              {d.bestTime}
-            </p>
-            <p className="stub" style={{ transform: 'rotate(0.8deg)', margin: 0 }}>
-              <span className="stub-label">Duration</span>
-              {d.duration}
-              {d.altDuration ? (
-                <>
-                  <br />
-                  {d.altDuration}
-                </>
-              ) : null}
-            </p>
-            {f ? (
-              <p className="stub stub-fare" style={{ transform: 'rotate(-0.4deg)', margin: 0 }}>
-                <span className="stub-label">From</span>
-                <span className="fare-amount">
-                  <span className="fare-cur">{f.currency}</span>
-                  <span className="fare-num">{f.amount}</span>
-                  <span className="fare-unit">{f.unit}</span>
+      {/* The body: one reading column, and beside it from 1100px a boarding pass
+          that stays in view. Narrower screens get the pass's facts inline, right
+          under the opening spread, where the fact stubs used to be. */}
+      <div className="section trip-body">
+        <div className="container trip-layout">
+          <aside className={f ? 'trip-pass has-fare' : 'trip-pass'} aria-label={`${d.name} trip summary`}>
+            <div className="trip-pass-head">
+              <p className="trip-pass-route hand">
+                <span className="trip-pass-code">
+                  KLH <IconPlane size={14} color="var(--leaf)" /> {d.code}
                 </span>
-                <span className="fare-basis">Based on {f.basis}</span>
-                <span className="fare-excl">
-                  <IconMinus />
-                  <span>Flights not included</span>
-                </span>
-                <span className="fare-stamp">Valid till {PRICES_VALID_UNTIL_LABEL}</span>
+                <span className="trip-pass-short">{d.durationShort}</span>
               </p>
-            ) : null}
-          </div>
-          <p style={{ marginTop: '1.75rem', fontSize: '1.1rem' }}>{d.intro}</p>
-          {/* With no brochure price on the page, asking for it is the first action. */}
-          {!f ? (
-            <div style={{ marginTop: '1.5rem' }}>
-              <PlanTripButton destination={d.name}>Request Pricing</PlanTripButton>
+              <p className="trip-pass-name">{d.name}</p>
             </div>
-          ) : null}
-          {fdCount > 0 ? (
-            <p style={{ marginTop: '1.25rem', color: 'var(--cream-soft)' }}>
-              Want fixed dates with flights from Mumbai included?{' '}
-              <Link href={`/group-tours/#${fdRegion}`}>See our {d.name} group tours</Link>.
-            </p>
-          ) : null}
-        </div>
-      </section>
-
-      {/* Trip options */}
-      <section className="section">
-        <div className="container">
-          <SectionHead title="Trip options" lead="Every trip is planned for your group. The exact price comes on WhatsApp." />
-          {d.tiers.length > 0 ? (
-            <div className="grid-3">
-              {d.tiers.map((t, i) => (
-                <div key={t.name} className="note" style={{ transform: `rotate(${cardRotations[i % cardRotations.length]}deg)` }}>
-                  <i className="tape" aria-hidden="true" />
-                  <h3>{t.name}</h3>
-                  <p style={{ marginTop: '0.5rem' }}>{t.note}</p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="note" style={{ maxWidth: '44rem', transform: 'rotate(-0.5deg)' }}>
-              <i className="tape" aria-hidden="true" />
-              <h3>Your plan</h3>
-              <p style={{ marginTop: '0.5rem' }}>{planNote}</p>
-            </div>
-          )}
-          {d.tiers.length > 0 && ownNote ? (
-            <p className="hand" style={{ color: 'var(--marigold)', fontSize: '1.15rem', marginTop: '1.5rem' }}>{ownNote}</p>
-          ) : null}
-          {/* The one message this section must land: nothing here is fixed. A
-              stamped paper note with its own headline, not a footnote. */}
-          <div className="note" style={{ maxWidth: '44rem', marginTop: '1.75rem', transform: 'rotate(-0.4deg)' }}>
-            <i className="tape" aria-hidden="true" />
-            <span className="stamp">We customize</span>
-            <h3>A starting point, not a fixed package.</h3>
-            <p style={{ marginTop: '0.5rem' }}>
-              Every {d.name} itinerary here is our standard plan. More days, better hotels, another route, special food.
-              Tell us what to change and we build the trip around your group.
-            </p>
-          </div>
-          <div style={{ marginTop: '1.75rem' }}>
-            <PlanTripButton destination={d.name}>Customize My {d.name} Trip</PlanTripButton>
-          </div>
-        </div>
-      </section>
-
-      {/* Day-wise plan */}
-      {d.days ? (
-        <section className="section">
-          <div className="container">
-            <div className="note" style={{ maxWidth: '56rem' }}>
-              <i className="tape" aria-hidden="true" />
-              <span className="stamp">Standard plan</span>
-              <details className="fold" open>
-                <summary>
-                  <h3 style={{ fontSize: '1.25rem' }}>{d.daysTitle}</h3>
-                  <IconChevron />
-                </summary>
-                <ul className="diary" style={{ marginTop: '0.75rem' }}>
-                  {d.days.map((line) => {
-                    const { label, rest } = splitDay(line);
-                    return (
-                      <li key={line}>
-                        {label ? <span className="d">{label}</span> : null}
-                        <span>{rest}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </details>
-            </div>
-          </div>
-        </section>
-      ) : d.daysSummary ? (
-        <section className="section">
-          <div className="container">
-            <div className="note" style={{ maxWidth: '56rem' }}>
-              <i className="tape" aria-hidden="true" />
-              <h3>Your days, in short</h3>
-              <p style={{ marginTop: '0.5rem' }}>{d.daysSummary}</p>
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* Included and not included */}
-      <section className="section">
-        <div className="container grid-2">
-          <div className="note" style={{ transform: 'rotate(-0.4deg)' }}>
-            <h3>What is included</h3>
-            <ul className="list-plain" style={{ marginTop: '0.6rem' }}>
-              {d.included.map((item) => (
-                <li key={item}>
-                  <IconCheck />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="note" style={{ transform: 'rotate(0.5deg)' }}>
-            <h3>What is not included</h3>
-            <ul className="list-plain" style={{ marginTop: '0.6rem' }}>
-              {d.notIncluded.map((item) => (
-                <li key={item}>
-                  <IconMinus />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Things to know */}
-      <section className="section">
-        <div className="container">
-          <div className="note" style={{ maxWidth: '56rem' }}>
-            <i className="tape" aria-hidden="true" />
-            <h3 className="hand" style={{ color: 'var(--kumkum-deep)', fontWeight: 700, fontSize: '1.15rem' }}>
-              Things to know
-            </h3>
-            {d.thingsToKnow.map((item) => (
-              <p key={item} style={{ marginTop: '0.6rem' }}>
-                {item}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Quick answers: the page's facts as questions, for people and for AI search */}
-      <section className="section">
-        <div className="container">
-          <SectionHead title={`${d.name}: quick answers`} />
-          <div style={{ maxWidth: '52rem', display: 'grid', gap: '1rem' }}>
-            {answers.map((qa, i) => (
-              <div key={qa.q} className="note" style={{ transform: `rotate(${i % 2 === 0 ? -0.35 : 0.4}deg)`, padding: '1.1rem 1.4rem' }}>
-                <details className="fold" open={i === 0}>
-                  <summary>
-                    <IconChevron />
-                    <h3 style={{ fontWeight: 700, fontSize: '1.08rem', fontFamily: 'inherit', letterSpacing: 0 }}>{qa.q}</h3>
-                  </summary>
-                  <p style={{ paddingTop: '0.6rem', paddingLeft: '1.65rem' }}>{qa.a}</p>
-                </details>
+            <dl className="trip-pass-facts">
+              <div>
+                <dt>Duration</dt>
+                <dd>
+                  {d.duration}
+                  {d.altDuration ? <span className="trip-pass-alt">{d.altDuration}</span> : null}
+                </dd>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <div>
+                <dt>Best time to go</dt>
+                <dd>{d.bestTime}</dd>
+              </div>
+              <div className="trip-pass-goodfor">
+                <dt>Good for</dt>
+                <dd>{d.goodFor.join(', ')}</dd>
+              </div>
+              {/* The fare stub. Only a published brochure rate reaches it, always
+                  with its group basis, the flights line and the valid-till stamp. */}
+              {f ? (
+                <div className="trip-pass-fare">
+                  <dt>From</dt>
+                  <dd>
+                    <span className="fare-amount">
+                      <span className="fare-cur">{f.currency}</span>
+                      <span className="fare-num">{f.amount}</span>
+                      <span className="fare-unit">{f.unit}</span>
+                    </span>
+                    <span className="fare-basis">Based on {f.basis}</span>
+                    <span className="fare-excl">
+                      <IconMinus />
+                      <span>Flights not included</span>
+                    </span>
+                    <span className="fare-stamp">Valid till {PRICES_VALID_UNTIL_LABEL}</span>
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+            {/* Paper, so the brand action is leaf, not lime. */}
+            <div className="trip-pass-actions">
+              <PlanTripButton destination={d.name} className="btn btn-leaf">
+                {priceLabel}
+              </PlanTripButton>
+              <WaButton message={waAsk}>Ask on WhatsApp</WaButton>
+            </div>
+          </aside>
 
-      {/* More pages from this album */}
-      <section className="section">
-        <div className="container">
-          <SectionHead title="More trips like this" />
-          <div className="grid-3">
-            {more.map((m, i) => (
-              <TripCard
-                key={m.slug}
-                slug={m.slug}
-                name={m.name}
-                durationShort={m.durationShort}
-                photo={m.photo}
-                code={m.code}
-                fare={fare(m.priceFrom)}
-                rotate={moreRotations[i % moreRotations.length]}
-              />
-            ))}
-          </div>
-          {more.some((m) => m.priceFrom) ? (
-            <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
-          ) : null}
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="section">
-        <div className="container">
-          <div className="note" style={{ maxWidth: '44rem', marginInline: 'auto', textAlign: 'center', padding: '2.5rem 2rem' }}>
-            <i className="tape" aria-hidden="true" />
-            <h2>{f ? 'Get your exact price.' : `Request the price for your ${d.name} trip.`}</h2>
-            {f ? (
-              <>
-                <p className="fare-recall hand">
-                  From {f.currency} {f.amount} {f.unit}, {f.basis}. Flights extra.
+          <div className="trip-main">
+            <section className="trip-block">
+              <p className="trip-intro">{d.intro}</p>
+              {fdCount > 0 ? (
+                <p className="trip-fd-link">
+                  Want fixed dates with flights from Mumbai included?{' '}
+                  <Link href={`/group-tours/#${fdRegion}`}>See our {d.name} group tours</Link>.
                 </p>
-                <div className="fare-rule" aria-hidden="true" />
-              </>
+              ) : null}
+            </section>
+
+            {/* The plan. Tiers share one card, a row each; without tiers the
+                heading already says "Your plan", so the card carries only the note. */}
+            <section className="trip-block">
+              <SectionHead
+                title={d.tiers.length > 0 ? 'Trip options' : 'Your plan'}
+                lead="Every trip is planned for your group. The exact price comes on WhatsApp."
+              />
+              {d.tiers.length > 0 ? (
+                <div className="note trip-tiers">
+                  <i className="tape" aria-hidden="true" />
+                  <ul>
+                    {d.tiers.map((t) => (
+                      <li key={t.name}>
+                        <h3>{t.name}</h3>
+                        <p>{t.note}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  {ownNote ? <p className="trip-tiers-note">{ownNote}</p> : null}
+                </div>
+              ) : (
+                <div className="note" style={{ transform: 'rotate(-0.4deg)' }}>
+                  <i className="tape" aria-hidden="true" />
+                  <p>{planNote}</p>
+                </div>
+              )}
+              {/* The one message this section must land: nothing here is fixed. A
+                  stamped paper note with its own headline, not a footnote. */}
+              <div className="note trip-custom" style={{ transform: 'rotate(0.35deg)' }}>
+                <i className="tape" aria-hidden="true" />
+                <span className="stamp">We customize</span>
+                <h3>A starting point, not a fixed package.</h3>
+                <p style={{ marginTop: '0.5rem' }}>
+                  Every {d.name} itinerary here is our standard plan. More days, better hotels, another route, special food.
+                  Tell us what to change and we build the trip around your group.
+                </p>
+              </div>
+              <div className="trip-custom-action">
+                <PlanTripButton destination={d.name}>Customize My {d.name} Trip</PlanTripButton>
+              </div>
+            </section>
+
+            {/* Day-wise plan */}
+            {d.days ? (
+              <section className="trip-block">
+                <div className="note">
+                  <i className="tape" aria-hidden="true" />
+                  <span className="stamp">Standard plan</span>
+                  <details className="fold" open>
+                    <summary>
+                      <h3 style={{ fontSize: '1.25rem' }}>{d.daysTitle}</h3>
+                      <IconChevron />
+                    </summary>
+                    <ul className="diary" style={{ marginTop: '0.75rem' }}>
+                      {d.days.map((line) => {
+                        const { label, rest } = splitDay(line);
+                        return (
+                          <li key={line}>
+                            {label ? <span className="d">{label}</span> : null}
+                            <span>{rest}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
+                </div>
+              </section>
+            ) : d.daysSummary ? (
+              <section className="trip-block">
+                <div className="note">
+                  <i className="tape" aria-hidden="true" />
+                  <h3>Your days, in short</h3>
+                  <p style={{ marginTop: '0.5rem' }}>{d.daysSummary}</p>
+                </div>
+              </section>
             ) : null}
-            {fareCaveat ? <p className="fare-caveat">{fareCaveat}</p> : null}
-            <p style={{ margin: '0.75rem auto 1.5rem' }}>Tell us your month and group size. We send the full plan on WhatsApp.</p>
-            <PlanTripButton destination={d.name}>{f ? `Get My ${d.name} Price` : 'Request Pricing'}</PlanTripButton>
+
+            {/* Included and not included */}
+            <section className="trip-block grid-2 trip-incl">
+              <div className="note" style={{ transform: 'rotate(-0.4deg)' }}>
+                <h3>What is included</h3>
+                <ul className="list-plain" style={{ marginTop: '0.6rem' }}>
+                  {d.included.map((item) => (
+                    <li key={item}>
+                      <IconCheck />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="note" style={{ transform: 'rotate(0.5deg)' }}>
+                <h3>What is not included</h3>
+                <ul className="list-plain" style={{ marginTop: '0.6rem' }}>
+                  {d.notIncluded.map((item) => (
+                    <li key={item}>
+                      <IconMinus />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+
+            {/* Things to know */}
+            <section className="trip-block">
+              <div className="note">
+                <i className="tape" aria-hidden="true" />
+                <h3 className="hand" style={{ color: 'var(--leaf)', fontWeight: 700, fontSize: '1.15rem' }}>
+                  Things to know
+                </h3>
+                {d.thingsToKnow.map((item) => (
+                  <p key={item} style={{ marginTop: '0.6rem' }}>
+                    {item}
+                  </p>
+                ))}
+              </div>
+            </section>
+
+            {/* Quick answers: the page's facts as questions, for people and for AI search */}
+            <section className="trip-block">
+              <SectionHead title={`${d.name}: quick answers`} />
+              <div className="trip-answers">
+                {answers.map((qa, i) => (
+                  <div key={qa.q} className="note" style={{ transform: `rotate(${i % 2 === 0 ? -0.35 : 0.4}deg)`, padding: '1.1rem 1.4rem' }}>
+                    <details className="fold" open={i === 0}>
+                      <summary>
+                        <IconChevron />
+                        <h3 style={{ fontWeight: 700, fontSize: '1.08rem', fontFamily: 'inherit', letterSpacing: 0 }}>{qa.q}</h3>
+                      </summary>
+                      <p style={{ paddingTop: '0.6rem', paddingLeft: '1.65rem' }}>{qa.a}</p>
+                    </details>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* More pages from this album: the trip lists' two-up grid on phones */}
+            <section className="trip-block">
+              <SectionHead title="More trips like this" />
+              <div className="grid-cards trip-more">
+                {more.map((m, i) => (
+                  <TripCard
+                    key={m.slug}
+                    slug={m.slug}
+                    name={m.name}
+                    durationShort={m.durationShort}
+                    photo={m.photo}
+                    code={m.code}
+                    fare={fare(m.priceFrom)}
+                    rotate={moreRotations[i % moreRotations.length]}
+                  />
+                ))}
+              </div>
+              {more.some((m) => m.priceFrom) ? (
+                <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
+              ) : null}
+            </section>
+
+            {/* Final CTA. It promises only what the price form asks for. */}
+            <section className="trip-block">
+              <div className="note trip-close">
+                <i className="tape" aria-hidden="true" />
+                <h2>{f ? 'Get your exact price.' : `Request the price for your ${d.name} trip.`}</h2>
+                {f ? (
+                  <>
+                    <p className="fare-recall hand">
+                      From {f.currency} {f.amount} {f.unit}, {f.basis}. Flights extra.
+                    </p>
+                    <div className="fare-rule" aria-hidden="true" />
+                  </>
+                ) : null}
+                {fareCaveat ? <p className="fare-caveat">{fareCaveat}</p> : null}
+                <p className="trip-close-text">Tell us how many people are going. We send the price and the full plan on WhatsApp.</p>
+                <PlanTripButton destination={d.name} className="btn btn-leaf">
+                  {f ? `Get My ${d.name} Price` : 'Request Pricing'}
+                </PlanTripButton>
+              </div>
+            </section>
           </div>
         </div>
-      </section>
+      </div>
     </>
   );
 }
