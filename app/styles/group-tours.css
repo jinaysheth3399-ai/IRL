@@ -346,6 +346,14 @@ a.fd-card.is-compact .fd-pass {
   min-height: 44px;
 }
 
+/* The slash and the region wrap together, never a slash alone at a line end. */
+.fd-kicker-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
 .fd-h1 {
   font-size: clamp(2.3rem, 5.6vw, 4.4rem);
 }
@@ -494,6 +502,21 @@ a.fd-card.is-compact .fd-pass {
   color: var(--cloud);
 }
 
+/* "Rs 51,999" is one unit: a narrow option wraps after "From", never inside the price. */
+.fd-switch-amt {
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .fd-switch-opt {
+    padding-inline: 0.75rem;
+  }
+
+  .fd-switch-from {
+    letter-spacing: 0.05em;
+  }
+}
+
 /* Chosen: the option turns to paper, like the card it opens. */
 .fd-switch > .fd-switch-input:nth-of-type(1):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(1),
 .fd-switch > .fd-switch-input:nth-of-type(2):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(2),
@@ -580,17 +603,203 @@ a.fd-card.is-compact .fd-pass {
   transform: translateY(3px);
 }
 
+/* Dates lead the single-plan card: nothing above them to rule off. */
+.fd-plan > .tape + .fd-fold {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Dates lead the card, so what the plan includes follows under a rule. */
+.fd-plan-body > .fd-plan-what,
+.fd-plan-stay {
+  border-top: 1px dashed rgba(20, 19, 14, 0.28);
+  padding-top: 0.85rem;
+}
+
+.fd-plan-stay > .fd-month {
+  margin-top: 0;
+}
+
 @media (min-width: 860px) {
   .fd-plan-body {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
   }
 
-  /* Side by side, the dates need no rule above them. */
-  .fd-plan-body > .fd-fold {
+  /* Side by side, neither column needs a rule above it. */
+  .fd-plan-body > .fd-fold,
+  .fd-plan-body > .fd-plan-what {
     border-top: 0;
     padding-top: 0;
   }
+}
+
+/* ---- Dates ---- */
+
+/* Two chips side by side on a 320 to 360 phone; the shared 8.6rem minimum
+   left a single column of 135 chips on the big Europe tours. */
+.fd-plan .fd-dates {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr));
+}
+
+.fd-plan .fd-amt {
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .fd-plan .fd-date {
+    padding-inline: 0.5rem;
+  }
+}
+
+/* The plan's one price, said once above its months. */
+.fd-oneprice {
+  margin-top: 0.7rem;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.fd-oneprice strong {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* A month's one price, beside its name. */
+.fd-month-amt {
+  margin-left: 0.75rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Day chips: the price is said above, so a chip is the day and its weekday. */
+.fd-plan .fd-dates.is-days {
+  grid-template-columns: repeat(auto-fill, minmax(2.9rem, 1fr));
+  gap: 0.4rem;
+}
+
+.fd-date.is-day {
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 44px;
+  padding: 0.3rem 0.15rem;
+  text-align: center;
+}
+
+.fd-dnum {
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.fd-dow {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+a.fd-date.is-day:hover .fd-dow,
+a.fd-date.is-day:focus-visible .fd-dow {
+  color: var(--leaf);
+}
+
+.fd-date.is-day.is-out .fd-dnum {
+  text-decoration: line-through;
+}
+
+/* Later months wait behind a native toggle (no script). The shared fold rules
+   reach into any summary under an open .fold, so these match their weight. */
+details.fd-alldates {
+  margin-top: 1rem;
+}
+
+details.fd-alldates > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.35rem 1rem 0.35rem 0.8rem;
+  border: 1px solid var(--leaf);
+  border-radius: 999px;
+  color: var(--leaf);
+  font-family: var(--font-hand), monospace;
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out;
+}
+
+details.fd-alldates > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.fd-alldates > summary:hover {
+  background-color: rgba(74, 112, 0, 0.09);
+}
+
+details.fd-alldates:not([open]) > summary .chev {
+  transform: rotate(90deg);
+}
+
+details.fd-alldates[open] > summary .chev {
+  transform: rotate(-90deg);
+}
+
+.fd-alldates-less,
+details.fd-alldates[open] .fd-alldates-more {
+  display: none;
+}
+
+details.fd-alldates[open] .fd-alldates-less {
+  display: inline;
+}
+
+/* ---- Included and not included (single-plan tours) ----
+   Each card only as tall as its own list: stretched to its neighbour, the
+   short card was screens of blank paper beside the long one. */
+.fd-incl {
+  align-items: start;
+}
+
+.fd-incl.is-long {
+  display: grid;
+  gap: 2rem;
+}
+
+.fd-incl.is-long > .note {
+  max-width: 56rem;
+}
+
+@media (min-width: 720px) {
+  .fd-incl.is-long .fd-incl-cols {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+
+  /* A city's group stays in one column; a plain list may split between lines. */
+  .fd-incl-cols > div:not(:only-child),
+  .fd-incl-cols li {
+    break-inside: avoid;
+  }
+
+  .fd-incl-cols > div > .fd-month:first-child {
+    margin-top: 0;
+    padding-top: 0.9rem;
+  }
+}
+
+/* Block headings inside notes are h2 for the page outline, at the note size. */
+.fd-note-h {
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  letter-spacing: -0.01em;
 }
 
 /* ==== Day-wise plan: an accordion of native details ==== */
@@ -672,7 +881,8 @@ a.fd-card.is-compact .fd-pass {
   a.fd-card .print,
   .fd-switch-opt,
   .fd-dayfold .chev,
-  .fd-fold .chev {
+  .fd-fold .chev,
+  details.fd-alldates > summary {
     transition: none;
   }
 

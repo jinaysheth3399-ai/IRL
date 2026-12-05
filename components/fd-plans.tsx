@@ -16,7 +16,8 @@ export function PlanSwitch({
   plans,
   children,
 }: {
-  plans: { name: string; from: string }[];
+  /** price: "Rs 53,999", or null for a plan priced on request. */
+  plans: { name: string; price: string | null }[];
   children: ReactNode[];
 }) {
   return (
@@ -37,7 +38,16 @@ export function PlanSwitch({
         {plans.map((p, i) => (
           <label key={p.name} className="fd-switch-opt" htmlFor={`fd-plan-${i}`}>
             <span className="fd-switch-name">{p.name}</span>
-            <span className="fd-switch-from hand">{p.from}</span>
+            <span className="fd-switch-from hand">
+              {/* The amount never leaves its currency: a narrow option wraps after "From". */}
+              {p.price ? (
+                <>
+                  From <span className="fd-switch-amt">{p.price}</span>
+                </>
+              ) : (
+                'Price on request'
+              )}
+            </span>
           </label>
         ))}
       </div>

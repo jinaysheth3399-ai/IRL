@@ -16,9 +16,12 @@ import {
   rupees,
   seasonLabel,
   shortDate,
+  weekday,
+  type FdDeparture,
   type FdPlan,
   type FdTour,
 } from '@/lib/fixed-departures';
+import { pageOpenGraph } from '@/lib/seo';
 import { siteUrl, site } from '@/lib/site';
 
 // Literal backslash for the JSON-LD escape, kept out of string literals.
@@ -43,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: { absolute: title },
     description,
-    openGraph: { title, description, images: t.photo ? [t.photo] : undefined },
+    openGraph: pageOpenGraph(`/group-tours/${t.slug}/`, { title, description, images: t.photo ? [t.photo] : undefined }),
   };
 }
 
@@ -71,38 +74,117 @@ function plainSight(name: string): string {
   return name.replace(/\s*\([^)]*\)/g, '').trim() || name;
 }
 
-function Dates({ tour, plan, open }: { tour: FdTour; plan: FdPlan; open: boolean }) {
+/** The distinct prices of the open dates in a list (null for a date priced on request). */
+function pricesOf(deps: FdDeparture[]): (number | null)[] {
+  return [...new Set(deps.filter((d) => !d.soldOut).map((d) => d.price ?? null))];
+}
+
+/**
+ * Months shown before "Show all N dates": three, or two when those two already
+ * fill the space (20 small day chips, or 12 chips that carry a price). The big
+ * Europe tours run 120 to 135 dates over 11 months, which was 10 to 14 phone
+ * screens of chips before the day plan.
+ */
+function shownMonths(months: { deps: FdDeparture[] }[], dayOnly: boolean): number {
+  if (months.length <= 3) return months.length;
+  return months[0].deps.length + months[1].deps.length >= (dayOnly ? 20 : 12) ? 2 : 3;
+}
+
+/** One date. A day chip ("18 / Tue") when every month of the plan has one price, said once; else the date and its price. */
+function DateChip({ tour, plan, d, dayOnly }: { tour: FdTour; plan: FdPlan; d: FdDeparture; dayOnly: boolean }) {
+  const day = Number(d.date.slice(8));
+  const spoken = `${weekday(d.date)} ${longDate(d.date)}`;
+  if (dayOnly) {
+    const face = (
+      <>
+        <span className="fd-dnum" aria-hidden="true">
+          {day}
+        </span>
+        <span className="fd-dow" aria-hidden="true">
+          {weekday(d.date)}
+        </span>
+      </>
+    );
+    return d.soldOut ? (
+      <li className="fd-date is-day is-out">
+        {face}
+        <span className="sr-only">{spoken}, sold out</span>
+      </li>
+    ) : (
+      <li>
+        <Link className="fd-date is-day" href={enquiryHref(tour, d.date, plan.name || undefined, d.price)}>
+          {face}
+          <span className="sr-only">
+            {spoken}
+            {d.price != null ? `, Rs ${rupees(d.price)}` : ''}
+          </span>
+        </Link>
+      </li>
+    );
+  }
+  return d.soldOut ? (
+    <li className="fd-date is-out">
+      <span className="fd-day">{shortDate(d.date)}</span>
+      <span className="fd-amt">Sold out</span>
+    </li>
+  ) : (
+    <li>
+      <Link className="fd-date" href={enquiryHref(tour, d.date, plan.name || undefined, d.price)}>
+        <span className="fd-day">{shortDate(d.date)}</span>
+        <span className="fd-amt">{d.price != null ? `Rs ${rupees(d.price)}` : 'Ask price'}</span>
+      </Link>
+    </li>
+  );
+}
+
+function Dates({ tour, plan }: { tour: FdTour; plan: FdPlan }) {
   const months = byMonth(plan.departures);
+  // When each month has one price, the chips carry only the day and the price
+  // is said once: above the months when the whole plan has one price, else
+  // beside each month.
+  const dayOnly = months.every((m) => pricesOf(m.deps).length <= 1);
+  const planPrices = pricesOf(plan.departures);
+  const onePrice = dayOnly && planPrices.length === 1 ? planPrices[0] : null;
+  const shown = shownMonths(months, dayOnly);
+  const month = (m: { month: string; deps: FdDeparture[] }) => {
+    const price = dayOnly && onePrice == null ? pricesOf(m.deps)[0] : null;
+    return (
+      <div key={m.month}>
+        <p className="fd-month hand">
+          {monthName(m.month)}
+          {price != null ? <span className="fd-month-amt">Rs {rupees(price)}</span> : null}
+        </p>
+        <ul className={dayOnly ? 'fd-dates is-days' : 'fd-dates'}>
+          {m.deps.map((d) => (
+            <DateChip key={d.date} tour={tour} plan={plan} d={d} dayOnly={dayOnly} />
+          ))}
+        </ul>
+      </div>
+    );
+  };
   return (
-    <details className="fold fd-fold" open={open}>
+    <details className="fold fd-fold" open>
       <summary>
         <IconChevron />
         <span className="fd-fold-title">Dates{plan.fromPrice != null ? ' and prices' : ''}</span>
       </summary>
-      <div className="fd-months">
-        {months.map((m) => (
-          <div key={m.month}>
-            <p className="fd-month hand">{monthName(m.month)}</p>
-            <ul className="fd-dates">
-              {m.deps.map((d) =>
-                d.soldOut ? (
-                  <li key={d.date} className="fd-date is-out">
-                    <span className="fd-day">{shortDate(d.date)}</span>
-                    <span className="fd-amt">Sold out</span>
-                  </li>
-                ) : (
-                  <li key={d.date}>
-                    <Link className="fd-date" href={enquiryHref(tour, d.date, plan.name || undefined, d.price)}>
-                      <span className="fd-day">{shortDate(d.date)}</span>
-                      <span className="fd-amt">{d.price != null ? `Rs ${rupees(d.price)}` : 'Ask price'}</span>
-                    </Link>
-                  </li>
-                ),
-              )}
-            </ul>
-          </div>
-        ))}
-      </div>
+      {onePrice != null ? (
+        <p className="fd-oneprice">
+          <strong>Rs {rupees(onePrice)}</strong> per person on every date, {fdBasis(tour)}.
+        </p>
+      ) : null}
+      <div className="fd-months">{months.slice(0, shown).map(month)}</div>
+      {months.length > shown ? (
+        // Native details: the later months open and close without script.
+        <details className="fd-alldates">
+          <summary>
+            <IconChevron />
+            <span className="fd-alldates-more">Show all {plan.departures.length} dates</span>
+            <span className="fd-alldates-less">Show fewer dates</span>
+          </summary>
+          <div className="fd-months">{months.slice(shown).map(month)}</div>
+        </details>
+      ) : null}
     </details>
   );
 }
@@ -127,6 +209,18 @@ function Hotels({ plan }: { plan: FdPlan }) {
   );
 }
 
+/** Lines in a plan's inclusions list, group titles counted. */
+function inclusionLines(plan: FdPlan): number {
+  return plan.includedGroups.length
+    ? plan.includedGroups.reduce((n, g) => n + g.items.length + (g.title ? 1 : 0), 0)
+    : plan.included.length;
+}
+
+/** A hand-placed tilt for a short note only; a long one sits straight. */
+function tilt(lines: number, deg: number) {
+  return lines <= 8 ? { transform: `rotate(${deg}deg)` } : undefined;
+}
+
 function Inclusions({ plan }: { plan: FdPlan }) {
   const groups = plan.includedGroups.length ? plan.includedGroups : [{ title: null, items: plan.included }];
   return (
@@ -149,9 +243,10 @@ function Inclusions({ plan }: { plan: FdPlan }) {
 }
 
 /**
- * One plan. On a multi-plan tour it leads with what the plan includes, says in
- * one line which sights it leaves out, then gives its dates; on a single-plan
- * tour it is the hotels and the dates, as the inclusions have their own notes.
+ * One plan. Dates come first, so "See All Dates" lands on dates and not on a
+ * hotel list. On a multi-plan tour what the plan includes follows, with one
+ * line for the sights it leaves out; on a single-plan tour the hotels follow,
+ * as the inclusions have their own notes.
  */
 function PlanCard({ tour, plan, multi }: { tour: FdTour; plan: FdPlan; multi: boolean }) {
   const name = plan.name || 'This plan';
@@ -170,6 +265,7 @@ function PlanCard({ tour, plan, multi }: { tour: FdTour; plan: FdPlan; multi: bo
       ) : null}
       {multi ? (
         <div className="fd-plan-body">
+          <Dates tour={tour} plan={plan} />
           <div className="fd-plan-what">
             <p className="fd-month hand">What is included</p>
             <Hotels plan={plan} />
@@ -199,12 +295,16 @@ function PlanCard({ tour, plan, multi }: { tour: FdTour; plan: FdPlan; multi: bo
               </details>
             ) : null}
           </div>
-          <Dates tour={tour} plan={plan} open />
         </div>
       ) : (
         <>
-          <Hotels plan={plan} />
-          <Dates tour={tour} plan={plan} open />
+          <Dates tour={tour} plan={plan} />
+          {plan.hotels.length ? (
+            <div className="fd-plan-stay">
+              <p className="fd-month hand">Where you stay</p>
+              <Hotels plan={plan} />
+            </div>
+          ) : null}
         </>
       )}
     </div>
@@ -280,12 +380,17 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
           <div>
             <nav className="hand fd-kicker" aria-label="Breadcrumb">
               <Link href="/group-tours/">Group tours</Link>
-              <span aria-hidden="true">/</span>
-              <Link href={`/group-tours/?region=${t.region}`}>{t.regionLabel}</Link>
+              {/* The slash travels with the item after it, so a wrap never leaves it dangling. */}
+              <span className="fd-kicker-step">
+                <span aria-hidden="true">/</span>
+                <Link href={`/group-tours/?region=${t.region}`}>{t.regionLabel}</Link>
+              </span>
             </nav>
             <h1
               className={`fd-h1${h1Size}`}
               data-enquiry-destination={t.label}
+              // The price sheet reads this first, so its basis matches the hero fare's.
+              data-enquiry-basis={basis}
               data-enquiry-nights={t.nights}
               data-enquiry-kind="group"
             >
@@ -419,7 +524,7 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
             <PlanSwitch
               plans={t.plans.map((p) => ({
                 name: p.name,
-                from: p.fromPrice != null ? `From Rs ${rupees(p.fromPrice)}` : 'Price on request',
+                price: p.fromPrice != null ? `Rs ${rupees(p.fromPrice)}` : null,
               }))}
             >
               {t.plans.map((p) => (
@@ -448,7 +553,8 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
             <div className="note fd-itin">
               <i className="tape" aria-hidden="true" />
               <span className="stamp">Fixed plan</span>
-              <h3 className="fd-itin-title">Your {t.days} days</h3>
+              {/* Each block below is its own section of the page, so its heading is an h2 (styled small). */}
+              <h2 className="fd-itin-title">Your {t.days} days</h2>
               {dayNote ? <p className="fd-itin-note">{dayNote}</p> : null}
               <ol className="fd-days">
                 {main.itinerary.map((d, i) => (
@@ -482,7 +588,7 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
           <div className="container">
             <div className="note" style={{ maxWidth: '56rem' }}>
               <i className="tape" aria-hidden="true" />
-              <h3>Flights</h3>
+              <h2 className="fd-note-h">Flights</h2>
               {main.flightNote.map((line) => (
                 <p key={line} style={{ marginTop: '0.5rem' }}>
                   {line}
@@ -517,16 +623,24 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
         </section>
       ) : null}
 
-      {/* Included and not included (single-plan tours; plans carry their own) */}
+      {/* Included and not included (single-plan tours; plans carry their own).
+          Each card is as tall as its own list, and only a short card is tilted:
+          on a card 6,000px tall even half a degree swings its corners 25px
+          sideways, off the screen edge on a phone. */}
       {!multi ? (
         <section className="section">
-          <div className="container grid-2">
-            <div className="note" style={{ transform: 'rotate(-0.4deg)' }}>
-              <h3>What is included</h3>
-              <Inclusions plan={main} />
+          {/* A long list (the Europe tours run 60 lines) stacks the two notes and
+              flows into two columns on wider screens, rather than standing
+              beside a short card and a column of empty night. */}
+          <div className={inclusionLines(main) > 16 ? 'container fd-incl is-long' : 'container grid-2 fd-incl'}>
+            <div className="note" style={tilt(inclusionLines(main), -0.4)}>
+              <h2 className="fd-note-h">What is included</h2>
+              <div className="fd-incl-cols">
+                <Inclusions plan={main} />
+              </div>
             </div>
-            <div className="note" style={{ transform: 'rotate(0.5deg)' }}>
-              <h3>What is not included</h3>
+            <div className="note" style={tilt(main.excluded.length, 0.5)}>
+              <h2 className="fd-note-h">What is not included</h2>
               <ul className="list-plain" style={{ marginTop: '0.6rem' }}>
                 {main.excluded.map((item) => (
                   <li key={item}>
@@ -545,9 +659,9 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
         <div className="container">
           <div className="note" style={{ maxWidth: '56rem' }}>
             <i className="tape" aria-hidden="true" />
-            <h3 className="hand" style={{ color: 'var(--kumkum-deep)', fontWeight: 700, fontSize: '1.15rem' }}>
+            <h2 className="hand" style={{ color: 'var(--kumkum-deep)', fontWeight: 700, fontSize: '1.15rem' }}>
               Payment and cancellation
-            </h3>
+            </h2>
             {main.policy.length ? (
               main.policy.map((g) => (
                 <div key={g.title ?? 'policy'} style={{ marginTop: '0.8rem' }}>

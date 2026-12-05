@@ -89,34 +89,169 @@ async function readErp() {
 
 // ---- text ------------------------------------------------------------------
 
-/** House voice: no em or en dashes, no trade jargon, no "Ex-BOM". */
+/** House voice: no em or en dashes, no trade jargon, no "Ex-BOM", one spelling per place. */
 function plain(s) {
-  return s
-    .replace(/\(SIC\)/g, '(shared coach)')
-    .replace(/\bSIC\b/g, 'shared coach')
-    .replace(/\s*[–—-]\s*NPF excluded/gi, ' (national park fee extra)')
-    .replace(/\(NPF\)/g, '')
-    .replace(/\bNPF\b/g, 'national park fee')
-    .replace(/\(\s*Ex-?\s*Mumbai\s*\)/gi, '(from Mumbai)')
-    .replace(/\bEx-?\s*(BOM|Mumbai)\b/gi, 'from Mumbai')
-    .replace(/\bat D-(\d+)\b/g, '$1 days before departure')
-    .replace(/(\d)\s*[–—]\s*(\d)/g, '$1 to $2')
-    .replace(/\s+[–—]\s+/g, ', ')
-    .replace(/[–—]/g, '-')
-    .replace(/[ \t]{2,}/g, ' ')
-    .replace(/ ,/g, ',')
-    .trim();
+  return undash(
+    s
+      .replace(/\(SIC\)/g, '(shared coach)')
+      .replace(/\bSIC\b/g, 'shared coach')
+      .replace(/\s*[–—-]\s*NPF excluded/gi, ' (national park fee extra)')
+      .replace(/\(NPF\)/g, '')
+      .replace(/\bNPF\b/g, 'national park fee')
+      // "Ex-Mumbai", "ex-Bangalore": trade shorthand for where the flights leave from.
+      .replace(/\s*\(\s*Ex-?\s*(?:BOM|Mumbai)\s*\)/gi, ' from Mumbai')
+      .replace(/\bEx-?\s*(?:BOM|Mumbai)\b/gi, 'from Mumbai')
+      .replace(/\bEx-?\s*(?:BLR|Bangalore|Bengaluru)\b/gi, 'from Bengaluru')
+      .replace(/\bEx-?\s*(Delhi|New Delhi|Chennai|Hyderabad|Kolkata|Pune|Ahmedabad|Kochi)\b/gi, (_, c) => `from ${c[0].toUpperCase()}${c.slice(1)}`)
+      .replace(/\bBangalore\b/g, 'Bengaluru')
+      .replace(/\bTromso\b/g, 'Tromsø')
+      .replace(/\bHalong Bay\b/g, 'Ha Long Bay')
+      .replace(/\bHalong cruise\b/g, 'Ha Long Bay cruise')
+      // "Non Stop Direct ... (Roundtrip)": say it once, and say "return".
+      .replace(/\bNon[\s-]?Stop Direct\b/gi, 'Non-stop')
+      .replace(/\s*\(\s*round\s*-?\s*trip\s*\)/gi, ', return')
+      // "For direct joiners": trade words for guests who book their own flights.
+      .replace(/\bFor direct joiners\s*[-,:]\s*(?:flights and\s+)?/gi, 'If you book your own flights, ')
+      .replace(/\bdirect joiners?\b/gi, 'guests who book their own flights')
+      .replace(/\bmust be arranged independently\b/gi, 'you arrange them yourself')
+      .replace(/\bat D-(\d+)\b/g, '$1 days before departure')
+      .replace(/(\d)\s*[–—]\s*(\d)/g, '$1 to $2')
+      .replace(/\s+[–—]\s+/g, ', ')
+      .replace(/[–—]/g, '-')
+      // "(shared coach) (national park fee extra)" reads as one bracket.
+      .replace(/\)\s*\(/g, ', ')
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/ ,/g, ',')
+      .trim(),
+  );
+}
+
+/**
+ * A hyphen with a space either side is a dash in disguise. Between numbers it
+ * is a range ("08:00 to 14:30"). In a heading or a list line, one of them
+ * splits a label from what follows ("Domestic flight: Hanoi to Da Nang"). In
+ * prose, or when there are two (an aside), commas read better.
+ */
+function undash(s) {
+  const t = s.replace(/(\d)\s+-\s+(\d)/g, '$1 to $2');
+  const parts = t.split(/\s+-\s+/);
+  if (parts.length === 1) return t;
+  if (parts.length > 2 || /[.!?]\s/.test(t)) return parts.join(', ');
+  return parts.join(': ');
 }
 
 /** Lines that carry an amount are the supplier's money, never ours to print. */
 const hasMoney = (l) => /₹|\bINR\b|you can earn/i.test(l);
 const dropMoney = (text) => text.split('\n').filter((l) => !hasMoney(l)).join('\n');
 
+/** Machine fields (keys, codes, dates) are never reworded. */
+const MACHINE = new Set(['key', 'slug', 'region', 'status', 'fromCode', 'toCode', 'date', 'firstDate', 'lastDate', 'months', 'photo', 'gallery']);
+
 function deepPlain(v) {
   if (typeof v === 'string') return plain(v);
   if (Array.isArray(v)) return v.map(deepPlain);
-  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deepPlain(x)]));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, MACHINE.has(k) ? x : deepPlain(x)]));
   return v;
+}
+
+/** "Saver, Popular and Premium" */
+const andList = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+
+// ---- dates in day titles ---------------------------------------------------
+
+// A day plan is numbered (Day 1, Day 2...). A supplier who also writes the
+// calendar date into the title ("18 Feb - Arrival in Tokyo") ties it to one
+// departure, and on every other date it is wrong: the Japan Hanami plan said
+// 18 to 24 Feb while its only departure was 20 Feb. The date comes from the
+// departure the visitor picks, so it is taken out of every title.
+const MON = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?';
+const DOM = '\\d{1,2}(?:st|nd|rd|th)?';
+const WEEKDAY = '(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?\\.?,?\\s+)?';
+const A_DATE = `${WEEKDAY}(?:${DOM}\\s+${MON}|${MON}\\s+${DOM}|\\d{1,2}[/.]\\d{1,2}(?:[/.]\\d{2,4})?)\\b(?:,?\\s+\\d{4})?`;
+const LEADING_DATE = new RegExp(`^\\s*${A_DATE}\\s*(?:[-–—:|,.]\\s*|\\s+)`, 'i');
+const TRAILING_DATE = new RegExp(`\\s*[(\\[]\\s*${A_DATE}\\s*[)\\]]\\s*$`, 'i');
+
+function undateTitle(title) {
+  const out = title.replace(LEADING_DATE, '').replace(TRAILING_DATE, '').trim();
+  return out || title;
+}
+
+// ---- star levels -----------------------------------------------------------
+
+/** The lowest hotel level a text names ("4-star", "4 Star", "4★", "3-4 star"), or null. */
+function starLevel(text) {
+  let low = null;
+  for (const m of String(text ?? '').matchAll(/\b(\d)(?:\s*(?:-|to|\/)\s*\d)?\s*(?:★|-?\s*stars?\b)/gi)) {
+    low = low == null ? Number(m[1]) : Math.min(low, Number(m[1]));
+  }
+  return low;
+}
+
+const hotelLevels = (hotels) => hotels.map((h) => starLevel(`${h.hotel} ${h.room ?? ''}`)).filter((n) => n != null);
+
+/** The lowest level a line may promise: the hotel in the city it names, else the plan's lowest. */
+function floorFor(line, plan, planFloor) {
+  const m = /^\s*\d+N\s+([^,(]+)/.exec(line);
+  const inCity = m ? hotelLevels(plan.hotels.filter((h) => h.city.trim().toLowerCase() === m[1].trim().toLowerCase())) : [];
+  return inCity.length ? Math.min(...inCity) : planFloor;
+}
+
+const sentences = (text) => text.split(/(?<=[.!?])\s+/);
+
+/**
+ * A star promise must hold for every hotel it covers. "Stay in good 4-star
+ * hotels" on a tour with a 3-star night in Oslo and a 2-star one in Rovaniemi
+ * is not true, so the line goes (the hotel list on the page states each
+ * hotel's level). Nothing is reworded into a new claim. Returns what it took
+ * out, for the log; starClashes() below is the gate that checks the result.
+ */
+function dropStarClaims(tour) {
+  const dropped = [];
+  const all = tour.plans.flatMap((p) => hotelLevels(p.hotels));
+  if (!all.length) return dropped;
+  const tourFloor = Math.min(...all);
+  const keep = (text, floor) => {
+    const claim = starLevel(text);
+    if (claim == null || claim <= floor) return true;
+    dropped.push(text);
+    return false;
+  };
+  tour.highlights = tour.highlights.filter((h) => keep(h, tourFloor));
+  tour.description = sentences(tour.description).filter((s) => keep(s, tourFloor)).join(' ');
+  if (tour.hotelsLine && !keep(tour.hotelsLine, tourFloor)) tour.hotelsLine = null;
+  for (const p of tour.plans) {
+    const levels = hotelLevels(p.hotels);
+    const planFloor = levels.length ? Math.min(...levels) : tourFloor;
+    p.included = p.included.filter((line) => keep(line, floorFor(line, p, planFloor)));
+    p.includedGroups = p.includedGroups.map((g) => ({ ...g, items: g.items.filter((line) => keep(line, floorFor(line, p, planFloor))) }));
+    p.itinerary = p.itinerary.map((d) => ({
+      ...d,
+      paragraphs: d.paragraphs.map((para) => sentences(para).filter((s) => keep(s, planFloor)).join(' ')).filter(Boolean),
+    }));
+  }
+  return dropped;
+}
+
+/** Every star promise still in the tour that a listed hotel contradicts. */
+function starClashes(tour) {
+  const all = tour.plans.flatMap((p) => hotelLevels(p.hotels));
+  if (!all.length) return [];
+  const tourFloor = Math.min(...all);
+  const out = [];
+  const check = (text, floor) => {
+    const claim = starLevel(text);
+    if (claim != null && claim > floor) out.push(text);
+  };
+  for (const h of tour.highlights) check(h, tourFloor);
+  for (const s of sentences(tour.description)) check(s, tourFloor);
+  if (tour.hotelsLine) check(tour.hotelsLine, tourFloor);
+  for (const p of tour.plans) {
+    const levels = hotelLevels(p.hotels);
+    const planFloor = levels.length ? Math.min(...levels) : tourFloor;
+    for (const line of [...p.included, ...p.includedGroups.flatMap((g) => g.items)]) check(line, floorFor(line, p, planFloor));
+    for (const d of p.itinerary) for (const para of d.paragraphs) for (const s of sentences(para)) check(s, planFloor);
+  }
+  return out;
 }
 
 const slugify = (s) =>
@@ -188,7 +323,7 @@ function buildPlan(t, plan, planNames, markup, today) {
       meals: s.extras.filter(sections.isMealLine),
     })),
     sights: (sights?.items ?? []).map((i) => ({ name: i.name, included: i.status == null ? !/^not included$/i.test(sights.note ?? '') : /^included$/i.test(i.status) })),
-    itinerary: itinerary ?? [],
+    itinerary: (itinerary ?? []).map((d) => ({ ...d, title: undateTitle(d.title) })),
     included: incGroups ? [] : (inc?.included ?? []),
     includedGroups: incGroups ?? [],
     excluded: inc?.excluded ?? [],
@@ -216,6 +351,92 @@ function originOf(t) {
   const text = [t.description ?? '', ...t.plans.flatMap((p) => p.sections.filter((s) => /^flight/i.test(s.title)).map((s) => s.text))].join('\n');
   const found = ORIGINS.find((o) => o.test.test(text));
   return found ? { from: found.city, fromCode: found.code } : { from: 'Mumbai', fromCode: 'BOM' };
+}
+
+/**
+ * Airport codes for the tour card's route ("BOM ✈ SGN"), the same ticket
+ * grammar as the trip cards' "KLH ✈ SXR". Where a city has more than one
+ * airport and the flights do not say which, the city's own IATA code is used
+ * (TYO, LON, PAR). A city missing here shows its name on the card instead.
+ */
+const AIRPORTS = [
+  { test: /kansai/i, code: 'KIX' },
+  { test: /haneda/i, code: 'HND' },
+  { test: /narita/i, code: 'NRT' },
+  { test: /\btokyo\b/i, code: 'TYO' },
+  { test: /\bosaka\b/i, code: 'OSA' },
+  { test: /\bphuket\b/i, code: 'HKT' },
+  { test: /\bkrabi\b/i, code: 'KBV' },
+  { test: /\bbangkok\b/i, code: 'BKK' },
+  { test: /ho chi minh|saigon/i, code: 'SGN' },
+  { test: /\bhanoi\b/i, code: 'HAN' },
+  { test: /da nang/i, code: 'DAD' },
+  { test: /phu quoc/i, code: 'PQC' },
+  { test: /\bparo\b/i, code: 'PBH' },
+  { test: /copenhagen/i, code: 'CPH' },
+  { test: /\boslo\b/i, code: 'OSL' },
+  { test: /stockholm/i, code: 'STO' },
+  { test: /helsinki/i, code: 'HEL' },
+  { test: /\blondon\b/i, code: 'LON' },
+  { test: /edinburgh/i, code: 'EDI' },
+  { test: /\bparis\b/i, code: 'PAR' },
+  { test: /\brome\b/i, code: 'ROM' },
+  { test: /\bmilan\b/i, code: 'MIL' },
+  { test: /zurich/i, code: 'ZRH' },
+  { test: /geneva/i, code: 'GVA' },
+  { test: /amsterdam/i, code: 'AMS' },
+  { test: /frankfurt/i, code: 'FRA' },
+  { test: /munich/i, code: 'MUC' },
+  { test: /vienna/i, code: 'VIE' },
+  { test: /prague/i, code: 'PRG' },
+  { test: /budapest/i, code: 'BUD' },
+  { test: /barcelona/i, code: 'BCN' },
+  { test: /madrid/i, code: 'MAD' },
+  { test: /lisbon/i, code: 'LIS' },
+];
+const airportOf = (place) => AIRPORTS.find((a) => a.test.test(place ?? ''))?.code ?? null;
+
+/**
+ * The airport the group lands at: the onward flight's last stop, else "into
+ * X" or a code chain ("BLR-SIN-NRT") in the flight note, else the first city
+ * of the route. Null when none of those is a known airport.
+ */
+function arrivalCode(plans, route) {
+  for (const p of plans) {
+    const onward = p.flights.find((leg) => !/return/i.test(leg.label)) ?? p.flights[0];
+    const last = onward?.segments[onward.segments.length - 1]?.route.split(/→|->/).pop() ?? '';
+    const code = /\(([A-Z]{3})\)/.exec(last)?.[1] ?? /^\s*([A-Z]{3})\s*$/.exec(last)?.[1] ?? (last ? airportOf(last) : null);
+    if (code) return code;
+    for (const line of p.flightNote) {
+      const into = /\binto\s+([^,()]+?)\s*(?:\(([A-Z]{3})\))?\s*(?=,|\bout\b|\)|$)/i.exec(line);
+      if (into) {
+        const c = into[2] ?? airportOf(into[1]);
+        if (c) return c;
+      }
+      const chain = /\b[A-Z]{3}(?:-[A-Z]{3})+\b/.exec(line)?.[0];
+      if (chain) return chain.split('-').pop();
+    }
+  }
+  return airportOf(route[0]?.city);
+}
+
+/**
+ * The tags at the top of a tour page speak for the whole tour, so each must
+ * hold for every plan. One that only some plans carry says which ("Sightseeing
+ * except Combo plan"), as the Combo plan on the Phuket tours has no sightseeing.
+ */
+function tourFeatures(plans, fallback) {
+  if (plans.length < 2) return plans[0]?.features ?? fallback;
+  const all = [...new Set(plans.flatMap((p) => p.features))];
+  return all.map((f) => {
+    const have = plans.filter((p) => p.features.includes(f)).map((p) => p.name);
+    if (have.length === plans.length) return f;
+    const base = f.replace(/\s+included$/i, '');
+    const missing = plans.filter((p) => !p.features.includes(f)).map((p) => p.name);
+    return missing.length <= have.length
+      ? `${base} except ${andList(missing)} plan${missing.length > 1 ? 's' : ''}`
+      : `${base} in ${andList(have)} plan${have.length > 1 ? 's' : ''} only`;
+  });
 }
 
 function buildTour(t, settings, today, cutoff) {
@@ -258,9 +479,13 @@ function buildTour(t, settings, today, cutoff) {
       // The supplier lists these under Mumbai departures, but a few fly from
       // elsewhere (Japan Hanami flies from Bengaluru). Read it off the flights.
       ...originOf(t),
+      toCode: arrivalCode(plans, route),
       airline,
-      flightsIncluded: (t.features ?? []).some((f) => /flights?/i.test(f)),
-      features: (t.features ?? []).map((f) => (/^flights$/i.test(f) ? 'Flights Included' : f)),
+      // The price basis says "flights included", so every plan must include them.
+      flightsIncluded: plans.length
+        ? plans.every((p) => p.features.some((f) => /flights?/i.test(f)))
+        : (t.features ?? []).some((f) => /flights?/i.test(f)),
+      features: tourFeatures(plans, (t.features ?? []).map((f) => (/^flights$/i.test(f) ? 'Flights Included' : f))),
       group: t.card?.group ?? null,
       tourManager: (t.features ?? []).some((f) => /tour manager/i.test(f)) || (t.card?.tags ?? []).some((x) => /tour manager/i.test(x)),
       hotelsLine: t.card?.hotels ?? null,
@@ -327,6 +552,7 @@ const names = config.names ?? {};
 const tours = [];
 const skipped = [];
 const unnamed = [];
+const starsDropped = [];
 const slugs = new Set();
 const labels = new Set();
 
@@ -346,6 +572,7 @@ for (const t of source) {
     continue;
   }
   const tour = deepPlain(built.tour);
+  for (const line of dropStarClaims(tour)) starsDropped.push(`${tour.key}: ${line}`);
   const name = names[tour.key] ?? `${PLACE[tour.region] ?? tour.regionLabel}: ${tour.supplierTitle.replace(/^\d+N\s+/, '')}`;
   if (!names[tour.key]) unnamed.push(`${tour.key}  (shown for now as "${name}")`);
   const cut = name.indexOf(': ');
@@ -387,6 +614,14 @@ for (const t of tours) {
   if (t.status === 'draft' && (prices.length || t.fromPrice != null) && !config.hold.includes(t.key) && !config.hold.includes(t.slug)) {
     throw new Error(`Refusing to write: draft "${t.title}" has a price.`);
   }
+  // A day title must not carry a calendar date: the visitor's departure sets the dates.
+  for (const p of t.plans) {
+    const dated = p.itinerary.find((d) => LEADING_DATE.test(d.title) || TRAILING_DATE.test(d.title));
+    if (dated) throw new Error(`Refusing to write: "${t.title}" has a dated day title ("${dated.title}").`);
+  }
+  // A star promise a listed hotel contradicts is not true.
+  const clash = starClashes(t)[0];
+  if (clash) throw new Error(`Refusing to write: "${t.title}" promises more stars than its hotels ("${clash}").`);
 }
 
 writeFileSync(join(ROOT, 'data/fixed-departures.json'), json + '\n');
@@ -432,6 +667,10 @@ console.log(`\nLIVE (${live.length})`);
 for (const t of live) console.log(`  ${t.regionLabel.padEnd(14)} ${t.title.padEnd(44)} ${rupees(t.fromPrice).padEnd(14)} ${t.firstDate} to ${t.lastDate}  /group-tours/${t.slug}/`);
 console.log(`\nDRAFT, built but not published (${tours.length - live.length})`);
 for (const t of tours.filter((x) => x.status !== 'live')) console.log(`  ${t.regionLabel.padEnd(14)} ${t.title.padEnd(52)} ${t.draftReason}`);
+if (starsDropped.length) {
+  console.log(`\nSTAR CLAIMS TAKEN OUT, a listed hotel is below them (${starsDropped.length})`);
+  for (const s of starsDropped) console.log(`  ${s}`);
+}
 if (unnamed.length) {
   console.log(`\nNEEDS A NAME in data/fixed-departures.config.json (${unnamed.length})`);
   for (const u of unnamed) console.log(`  ${u}`);

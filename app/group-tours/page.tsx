@@ -4,6 +4,7 @@ import { PlanTripButton, SectionHead, IconCheck } from '@/components/ui';
 import { GroupTourCard } from '@/components/fd';
 import { FdFilters } from '@/components/fd-filters';
 import { fdAsOf, fdBasis, groupTours, groupToursByRegion, monthName, type FdTour } from '@/lib/fixed-departures';
+import { pageOpenGraph } from '@/lib/seo';
 import { siteUrl } from '@/lib/site';
 
 const listJsonLd = {
@@ -29,10 +30,16 @@ const listJsonLd = {
   ],
 };
 
+const title = 'Group Tours with Fixed Dates from Mumbai';
+// Not every plan includes sightseeing (the Phuket Combo plan is flights and
+// hotels only), so the summary promises only what every tour has.
+const description =
+  'Fixed departure group tours booked from Kolhapur: Thailand, Japan, Europe and more. Flights and hotels set, most from Mumbai. Pick a date and we hold your seats.';
+
 export const metadata: Metadata = {
-  title: 'Group Tours with Fixed Dates from Mumbai',
-  description:
-    'Fixed departure group tours booked from Kolhapur: Thailand, Japan and more. Flights from Mumbai, hotels and sightseeing set. Pick a date and we hold your seats.',
+  title,
+  description,
+  openGraph: pageOpenGraph('/group-tours/', { title: `${title} | IRL`, description }),
 };
 
 const promises = [
@@ -88,7 +95,8 @@ export default function GroupToursPage() {
         <div className="container">
           <h1 className="fd-list-h1">Group tours with fixed dates</h1>
           <p className="fd-list-lead">
-            Pick a date and we hold your seats, with the flights, hotels and sightseeing already arranged.
+            Pick a date and we hold your seats. The flights and hotels are already arranged, and each tour lists
+            what else is in.
           </p>
           <FdFilters
             regions={regions.map((r) => ({ key: r.key, label: r.label, count: r.tours.length }))}
