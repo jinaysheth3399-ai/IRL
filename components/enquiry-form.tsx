@@ -44,6 +44,73 @@ function formatDate(value: string): string {
   return y && m && d ? `${d}/${m}/${y}` : value;
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "2027-01-05" becomes "5 Jan 2027". */
+function dayMonthYear(ymd: string): string {
+  const [y, m, d] = ymd.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+/** 264999 becomes "2,64,999": Indian grouping, without leaning on the browser's locale data. */
+function inr(n: number): string {
+  const s = String(Math.round(n));
+  if (s.length <= 3) return s;
+  return `${s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',')},${s.slice(-3)}`;
+}
+
+/** What a group tour date chip says the visitor tapped: the plan, the date and the price shown for it. */
+export type TourPick = { plan?: string; date?: string; price?: number };
+
+/**
+ * Reads an enquiry link's query (see enquiryHref on the group tour page). Every
+ * value is checked, because the address can be edited by hand: a date must be
+ * real and not passed, and a price only counts alongside its date.
+ */
+export function readEnquiryQuery(q: URLSearchParams): TourPick & { destination?: string; nights?: number } {
+  const destination = q.get('destination')?.trim() || undefined;
+  const n = Number(q.get('nights'));
+  const nights = Number.isInteger(n) && n >= 1 && n <= 60 ? n : undefined;
+  const rawPlan = q.get('plan')?.trim() ?? '';
+  const plan = /^[\p{L}\p{N} &+']{1,40}$/u.test(rawPlan) ? rawPlan : undefined;
+  const rawDate = q.get('date') ?? '';
+  const date = /^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/.test(rawDate) && rawDate >= localToday() ? rawDate : undefined;
+  const p = Number(q.get('price'));
+  const price = date && Number.isInteger(p) && p > 0 && p < 1e8 ? p : undefined;
+  return { destination, nights, plan, date, price };
+}
+
+/** The pieces of the ticket line, only those that are known. */
+function ticketWhen(p: TourPick): string {
+  return [p.plan ? `${p.plan} plan` : '', p.date ? dayMonthYear(p.date) : ''].filter(Boolean).join(' · ');
+}
+
+/**
+ * "Saver plan · 5 Jan 2027 / Rs 63,999 per person" in the ticket voice, so the
+ * visitor sees the departure they tapped. Nothing at all when nothing is known.
+ */
+export function TicketLine({ pick, className }: { pick: TourPick; className: string }) {
+  const when = ticketWhen(pick);
+  if (!when && !pick.price) return null;
+  return (
+    <p className={className}>
+      {when ? <span>{when}</span> : null}
+      {when && pick.price ? <span className="sr-only">, </span> : null}
+      {pick.price ? <span className="ticket-fare">Rs {inr(pick.price)} per person</span> : null}
+    </p>
+  );
+}
+
+/** "Plan: Saver. Price shown: Rs 63,999 per person for 5 Jan 2027." Only what is known; empty when nothing is. */
+function pickNote(p: TourPick): string {
+  return [
+    p.plan ? `Plan: ${p.plan}.` : '',
+    p.price ? `Price shown: Rs ${inr(p.price)} per person${p.date ? ` for ${dayMonthYear(p.date)}` : ''}.` : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
 /**
  * The one enquiry form. Plan My Trip and Contact both render this so the fields,
  * the WhatsApp message, and the CRM payload can never drift apart. `source` only
@@ -59,8 +126,11 @@ export function EnquiryForm({
   /** The short version used in the price sheet: name, number, travellers. */
   compact?: boolean;
   /** What the visitor was looking at when they asked, so they are not asked again. */
-  preset?: { destination?: string; date?: string; nights?: number };
+  preset?: TourPick & { destination?: string; nights?: number; kind?: 'group' };
 }) {
+  // The plan, date and price a group tour link carried. The full form reads it
+  // from the address once mounted; the sheet is handed it.
+  const [pick, setPick] = useState<TourPick & { destination?: string }>(compact && preset ? preset : {});
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [destination, setDestination] = useState(NOT_SURE);
@@ -93,19 +163,21 @@ export function EnquiryForm({
     // Arriving from a destination page ("Get My Kashmir Price") preselects it,
     // so nobody re-picks something they already chose. Read from the URL rather
     // than useSearchParams: this is a static export and the value is optional.
-    const query = new URLSearchParams(window.location.search);
-    const wanted = query.get('destination');
-    if (wanted && (destinations.some((d) => d.name === wanted) || groupTourNames.includes(wanted))) setDestination(wanted);
+    const query = readEnquiryQuery(new URLSearchParams(window.location.search));
+    const wanted = query.destination;
+    if (wanted && (destinations.some((d) => d.name === wanted) || groupTourNames.includes(wanted))) {
+      setDestination(wanted);
+      // The plan and price only mean something next to the tour they came with.
+      setPick({ destination: wanted, plan: query.plan, date: query.date, price: query.price });
+    }
 
     // A group tour page sends its departure date and length along, so tapping
     // "16 Dec" there does not mean typing 16 Dec again here.
-    const date = query.get('date');
-    if (date && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date) && date >= localToday()) {
+    if (query.date) {
       setDateMode('fixed');
-      setTravelDate(date);
+      setTravelDate(query.date);
     }
-    const n = Number(query.get('nights'));
-    if (Number.isInteger(n) && n >= 1 && n <= 60) setNights(String(n));
+    if (query.nights) setNights(String(query.nights));
   }, []);
 
   // The sheet can open on a page that already holds the full form.
@@ -125,22 +197,41 @@ export function EnquiryForm({
     return found;
   }
 
+  /** Takes the visitor (and a screen reader) to the first field that needs fixing,
+   *  which in the scrolling sheet may be out of sight above the pinned button. */
+  function focusFirst(found: Record<string, string>) {
+    const field = ['name', 'phone', 'travelDate'].find((k) => found[k]);
+    if (field) document.getElementById(id(field === 'travelDate' ? 'date' : field))?.focus();
+  }
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (pending) return;
 
     const found = validate();
     setErrors(found);
-    if (Object.keys(found).length > 0) return;
+    if (Object.keys(found).length > 0) {
+      focusFirst(found);
+      return;
+    }
 
     const fixed = dateMode === 'fixed';
     const when = fixed ? formatDate(travelDate) : 'Flexible';
+    // The plan and price the visitor tapped, while they still describe this
+    // request: same tour, and for the price, the same date.
+    const stillPicked = compact || (!!pick.destination && pick.destination === destination);
+    const sameDate = fixed && !!pick.date && pick.date === travelDate;
+    const note = stillPicked
+      ? pickNote({ plan: pick.plan, date: sameDate ? pick.date : undefined, price: sameDate ? pick.price : undefined })
+      : '';
+    const seat = preset?.kind === 'group' || groupTourNames.includes(destination);
     // Only what the visitor actually filled in: the short form has no nights
     // field, and "Nights: ." reads like a broken message.
     const message = [
-      'Hi IRL, I want to plan a trip.',
+      seat ? 'Hi IRL, I want a seat on a group tour.' : 'Hi IRL, I want to plan a trip.',
       `Name: ${name}.`,
       `Destination: ${destination}.`,
+      note,
       `Travel date: ${when}.`,
       nights ? `Nights: ${nights}.` : '',
       pax ? `Travellers: ${pax}.` : '',
@@ -164,20 +255,30 @@ export function EnquiryForm({
         date: fixed ? travelDate : undefined,
         nights: Number(nights) || undefined,
         travellers: Number(pax) || undefined,
+        message: note || undefined,
       },
       source,
     );
     setPending(false);
 
-    if (!result.ok && result.fieldErrors && Object.keys(result.fieldErrors).length > 0) {
-      setErrors(result.fieldErrors);
-      return;
+    // Only a complaint about a field the visitor can see and fix keeps them on
+    // the form. One about a field this form does not show (the page address, a
+    // date the short form fills in by itself) would leave them stuck with no
+    // message, so it is treated like any other failure to save.
+    if (!result.ok && result.fieldErrors) {
+      const fixable = ['name', 'phone', ...(fixed && !compact ? ['travelDate'] : [])];
+      const shown = Object.fromEntries(Object.entries(result.fieldErrors).filter(([k]) => fixable.includes(k)));
+      if (Object.keys(shown).length > 0) {
+        setErrors(shown);
+        focusFirst(shown);
+        return;
+      }
     }
 
     // WhatsApp is already open, so the enquiry has reached us either way. Any
     // remaining failure is ours to fix, not something to alarm the visitor with.
     setDeduped(result.ok ? result.deduped : false);
-    setNotice(result.ok ? '' : (result.message ?? ''));
+    setNotice(result.ok ? '' : (result.message ?? 'We could not save your details automatically.'));
     track('enquiry_submit', { destination, form: compact ? 'price-sheet' : source });
     setSubmitted(true);
   }
@@ -206,6 +307,18 @@ export function EnquiryForm({
 
   return (
     <form onSubmit={onSubmit} noValidate>
+      {/* The sheet shows its own ticket line above its title. */}
+      {!compact && pick.destination === destination ? (
+        <TicketLine
+          className="ticket-line form-ticket"
+          pick={{
+            plan: pick.plan,
+            date: dateMode === 'fixed' && pick.date === travelDate ? pick.date : undefined,
+            price: dateMode === 'fixed' && pick.date === travelDate ? pick.price : undefined,
+          }}
+        />
+      ) : null}
+
       <div className="field">
         <label htmlFor={id('name')}>Your name</label>
         <input
@@ -352,14 +465,24 @@ export function EnquiryForm({
         </div>
       </div>
 
-      <button
-        type="submit"
-        className="btn btn-wa"
-        style={{ width: '100%', justifyContent: 'center' }}
-        disabled={pending}
-      >
-        {pending ? 'Sending...' : compact ? 'Get My Price on WhatsApp' : 'Send My Trip Request on WhatsApp'}
-      </button>
+      {/* In the sheet this row stays pinned to the bottom of the card while the
+          fields scroll, so an open keyboard never hides the button. */}
+      <div className="form-submit">
+        <button
+          type="submit"
+          className="btn btn-wa"
+          style={{ width: '100%', justifyContent: 'center' }}
+          disabled={pending}
+        >
+          {pending
+            ? 'Sending...'
+            : !compact
+              ? 'Send My Trip Request on WhatsApp'
+              : preset?.kind === 'group'
+                ? 'Hold My Seat on WhatsApp'
+                : 'Get My Price on WhatsApp'}
+        </button>
+      </div>
     </form>
   );
 }

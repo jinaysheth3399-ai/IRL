@@ -15,6 +15,9 @@ export type EnquiryValues = {
   date?: string; // YYYY-MM-DD, only meaningful when datesNotFixed is false
   nights?: number;
   travellers?: number;
+  /** Anything else known about the request, such as the group tour plan and the
+   *  price the visitor saw. The CRM files it as "Message:" on the lead. */
+  message?: string;
 };
 
 export type EnquiryResult =
@@ -49,6 +52,8 @@ export async function submitEnquiry(
         travelDate: v.datesNotFixed ? null : (v.date ?? null),
         nights: v.nights ?? null,
         pax: v.travellers ?? null,
+        // Optional; the CRM caps it at 5000 characters. Left out when empty.
+        message: v.message?.trim().slice(0, 5000) || undefined,
         // The page, with the visit's ad tags put back on (see lib/track.ts).
         pageUrl: typeof window !== 'undefined' ? pageUrlWithSource() : null,
         submittedAt: new Date().toISOString(),

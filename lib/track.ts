@@ -49,7 +49,9 @@ export function pageUrlWithSource(): string {
   } catch {
     // No stored source.
   }
-  return url.toString().slice(0, 900);
+  // The CRM rejects a pageUrl over 500 characters with a 400, which would
+  // stall the form, so a long ad tag is cut short rather than sent whole.
+  return url.toString().slice(0, 500);
 }
 
 /** Report an action. Names are GA4-style; the Meta Pixel gets its standard events where one fits. */
