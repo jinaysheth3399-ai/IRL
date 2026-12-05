@@ -75,10 +75,34 @@
   margin-top: 2.75rem;
 }
 
-/* The hero's "See All Trips" jumps here. The header is sticky, so leave room
-   for it above the heading on phones, where the section padding is smallest. */
-.home-trips {
-  scroll-margin-top: 1.75rem;
+/* The hero's "See All Trips" jumps to .home-trips. The room for the sticky
+   header comes from the html scroll-padding in globals.css. */
+
+/* Photo credit under the trip grids (PhotoCreditLine): the fare footnote's
+   ticket voice, on night. The link is a 44px tap target. */
+.photo-credit {
+  max-width: none;
+  margin-top: 0.4rem;
+  font-family: var(--font-hand), monospace;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cloud);
+}
+
+.photo-credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  vertical-align: middle;
+}
+
+/* "Read all seven reasons" stands alone under the list: a 44px tap target. */
+.home-more-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* ---- Home: reviews heading with the Google rating beside it ---- */
@@ -99,7 +123,9 @@
 /* The rating as a proof stub: paper, punched left edge (from .stub), leaf stars
    because green on paper is leaf, mono meta in the ticket voice. Stars and
    number on one line, the source under them. A link, so it lifts like the
-   other paper links. */
+   other paper links. The stub's own padding, restated: the night stamp's
+   padding in globals.css comes later and would put the stars on the punched
+   strip. The hairline is the paper note's ink one, not the night stamp's lime. */
 a.rating-stamp.home-rating {
   display: inline-grid;
   grid-template-columns: auto 1fr;
@@ -107,15 +133,18 @@ a.rating-stamp.home-rating {
   align-items: center;
   gap: 0.3rem 0.6rem;
   min-height: 3rem;
-  padding-block: 0.65rem;
+  padding: 0.65rem 1.2rem 0.65rem 1.9rem;
+  border-color: rgba(20, 19, 14, 0.18);
   text-decoration: none;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease-out;
 }
 
 a.rating-stamp.home-rating:hover,
 a.rating-stamp.home-rating:focus-visible {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lift);
+  border-color: var(--leaf);
 }
 
 .home-rating .rating-stars {
@@ -148,10 +177,11 @@ a.rating-stamp.home-rating:focus-visible {
   text-underline-offset: 3px;
 }
 
-/* Phones: the three reviews stack, and a full-width 4:3 photo on each made the
-   section over two screens tall. Here the face moves beside the name, as a
-   small framed portrait, and the words lead. Desktop keeps the large photo. */
-@media (max-width: 640px) {
+/* Phones and tablets in portrait: below 981px the three reviews stack (.grid-3
+   is one column), and a full-width 4:3 photo on each made the section over two
+   screens tall. Here the face moves beside the name, as a small framed
+   portrait, and the words lead. Three columns keep the large photo. */
+@media (max-width: 980px) {
   .home-reviews .note {
     display: grid;
     grid-template-columns: 4.25rem minmax(0, 1fr);
@@ -247,7 +277,7 @@ a.rating-stamp.home-rating:focus-visible {
   min-width: 0;
 }
 
-/* Passes in one row share a height, so every "Request price" lines up. The
+/* Passes in one row share a height, so every "Request Pricing" lines up. The
    paper itself stretches, so the link's hit area never runs onto bare night. */
 .trip-item > a.print-link {
   flex: 1 0 auto;

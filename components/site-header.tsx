@@ -55,29 +55,74 @@ export function Header() {
 
   useEffect(() => {
     if (!open) return;
+    const header = headerRef.current;
+    if (!header) return;
+
+    // Everything the header can reach while the menu is open: the bar above the
+    // drawer (logo, WhatsApp, the toggle) and the drawer itself. Hidden ones
+    // (the desktop nav on a phone) have no layout box and are skipped.
+    const reachable = () =>
+      Array.from(header.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')).filter(
+        (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden',
+      );
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false);
         toggleRef.current?.focus();
+        return;
+      }
+      // The page behind is inert, so Tab past the last drawer link would leave
+      // the site for the browser's own controls. Wrap round instead.
+      if (e.key !== 'Tab') return;
+      const items = reachable();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !header.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !header.contains(active))) {
+        e.preventDefault();
+        first.focus();
       }
     };
 
     // The drawer hangs from the header, and above the page top the announcement
     // bar pushes the header down. Its height is the room left below the header,
-    // so the last line (the opening hours) never runs off the screen.
+    // so the last line (the opening hours) never runs off the screen. Wide
+    // enough for the full nav row, the drawer has no toggle to close it, so it
+    // closes itself.
+    const wide = window.matchMedia('(min-width: 1024px)');
     const fit = () => {
-      const header = headerRef.current;
-      if (header) header.style.setProperty('--drawer-top', `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
+      if (wide.matches) {
+        setOpen(false);
+        return;
+      }
+      header.style.setProperty('--drawer-top', `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
     };
 
+    // The rest of the page sits under the scrim: out of reach for Tab, for a
+    // screen reader's reading order and for taps, until the menu closes. Only
+    // what this menu made inert is handed back.
+    const behind = Array.from(document.body.children).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el !== header && !el.contains(header) && !el.inert,
+    );
+
     fit();
+    behind.forEach((el) => {
+      el.inert = true;
+    });
     document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', onKeyDown);
     window.addEventListener('resize', fit);
     drawerRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
 
     return () => {
+      behind.forEach((el) => {
+        el.inert = false;
+      });
       document.body.style.overflow = '';
       document.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('resize', fit);

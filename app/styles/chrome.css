@@ -188,7 +188,17 @@ body:has(.site-header.menu-open) .cta-bar {
   vertical-align: top;
 }
 
-.site-footer h3.footer-follow {
+/* Column headings are h2, so the footer never hangs under the last heading of
+   the page above it, and a page with no h2 of its own does not jump from h1 to
+   h3. Sized as the small lime labels they always were. */
+.site-footer .footer-head {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+  color: var(--lime);
+}
+
+.site-footer .footer-follow {
   margin-top: 1rem;
 }
 
