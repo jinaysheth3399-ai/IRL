@@ -6,8 +6,14 @@ import { site } from '@/lib/site';
 import { fare, PRICES_VALID_UNTIL_LABEL } from '@/lib/price';
 import { SeasonNow } from '@/components/season-now';
 import { GroupTourCard } from '@/components/fd';
+import { RatingStamp } from '@/components/rating';
 import { groupTours } from '@/lib/fixed-departures';
 
+// Four of each list on the home page, in the data's own order (no ranking is
+// implied); the full lists are one tap away.
+const HOME_TRIPS_PER_LIST = 4;
+const homeIndia = indiaTrips.slice(0, HOME_TRIPS_PER_LIST);
+const homeWorld = worldTrips.slice(0, HOME_TRIPS_PER_LIST);
 
 export default function HomePage() {
   return (
@@ -52,33 +58,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Destination grids */}
-      <section className="section" id="india">
-        <div className="container">
-          <SectionHead title="Where do you want to go?" lead="Every trip below is planned person to person. Ask for the price and we send it on WhatsApp." />
-          <h3 className="hand" style={{ color: 'var(--marigold)', fontSize: '1.4rem', marginBottom: '1.2rem' }}>
-            India Trips
-          </h3>
-          <div className="grid-cards">
-            {indiaTrips.map((d) => (
-              <TripCard key={d.slug} slug={d.slug} name={d.name} durationShort={d.durationShort} photo={d.photo} code={d.code} fare={fare(d.priceFrom)} />
-            ))}
-          </div>
-          <h3 className="hand" style={{ color: 'var(--marigold)', fontSize: '1.4rem', margin: '2.5rem 0 1.2rem' }}>
-            World Trips
-          </h3>
-          <div className="grid-cards">
-            {worldTrips.map((d) => (
-              <TripCard key={d.slug} slug={d.slug} name={d.name} durationShort={d.durationShort} photo={d.photo} code={d.code} fare={fare(d.priceFrom)} />
-            ))}
-          </div>
-          {[...indiaTrips, ...worldTrips].some((d) => d.priceFrom) ? (
-            <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
-          ) : null}
-        </div>
-      </section>
-
-      {/* Group tours: the trips with a date and a price already on them */}
+      {/* Group tours first: these trips already carry a date and a price, so they
+          answer "when" and "how much" before the open-ended grids below. */}
       {groupTours.length > 0 ? (
         <section className="section" id="group-tours">
           <div className="container">
@@ -94,7 +75,7 @@ export default function HomePage() {
                   <GroupTourCard key={t.slug} tour={t} />
                 ))}
             </div>
-            <p style={{ marginTop: '1.75rem' }}>
+            <p className="home-see-all">
               <Link className="btn btn-ghost" href="/group-tours/">
                 See All Group Tours
               </Link>
@@ -103,12 +84,49 @@ export default function HomePage() {
         </section>
       ) : null}
 
+      {/* Destination grids: a taste of each list, in data order, with the way
+          through to the full list. The hero's "See All Trips" lands here. */}
+      <section className="section home-trips" id="india">
+        <div className="container">
+          <SectionHead title="Where do you want to go?" lead="Every trip below is planned person to person. Ask for the price and we send it on WhatsApp." />
+          <h3 className="hand home-trips-label">India Trips</h3>
+          <div className="grid-cards">
+            {homeIndia.map((d) => (
+              <TripCard key={d.slug} slug={d.slug} name={d.name} durationShort={d.durationShort} photo={d.photo} code={d.code} fare={fare(d.priceFrom)} />
+            ))}
+          </div>
+          <p className="home-see-all">
+            <Link className="btn btn-ghost" href="/india-trips/">
+              See All {indiaTrips.length} India Trips
+            </Link>
+          </p>
+          <h3 className="hand home-trips-label home-trips-label-next">World Trips</h3>
+          <div className="grid-cards">
+            {homeWorld.map((d) => (
+              <TripCard key={d.slug} slug={d.slug} name={d.name} durationShort={d.durationShort} photo={d.photo} code={d.code} fare={fare(d.priceFrom)} />
+            ))}
+          </div>
+          <p className="home-see-all">
+            <Link className="btn btn-ghost" href="/world-trips/">
+              See All {worldTrips.length} World Trips
+            </Link>
+          </p>
+          {[...homeIndia, ...homeWorld].some((d) => d.priceFrom) ? (
+            <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
+          ) : null}
+        </div>
+      </section>
+
       {/* Reviews: proof early, before the how-it-works explanation. They used to
-          sit eight phone screens down, after most visitors had left. */}
+          sit eight phone screens down, after most visitors had left. The Google
+          stamp sits by the heading so the rating is read with the words. */}
       <section className="section">
         <div className="container">
-          <SectionHead title="What our travellers say" lead="Real guests, in their own words." />
-          <div className="grid-3">
+          <div className="home-reviews-head">
+            <SectionHead title="What our travellers say" lead="Real guests, in their own words." />
+            <RatingStamp className="stub home-rating" />
+          </div>
+          <div className="grid-3 home-reviews">
             {guestReviews.map((r, i) => (
               <figure key={r.name} className="note" style={{ transform: `rotate(${[-0.6, 0.7, -0.4][i]}deg)` }}>
                 <i className="tape" aria-hidden="true" />
@@ -130,13 +148,11 @@ export default function HomePage() {
               </figure>
             ))}
           </div>
-          <p style={{ marginTop: '1.75rem', display: 'flex', flexWrap: 'wrap', gap: '0.9rem' }}>
+          {/* The Google link is the rating stamp above, so one button is enough here. */}
+          <p className="home-see-all">
             <Link className="btn btn-ghost" href="/reviews/">
               Read All Reviews
             </Link>
-            <a className="btn btn-ghost" href={site.google.reviews} target="_blank" rel="noopener noreferrer">
-              Our Reviews on Google
-            </a>
           </p>
         </div>
       </section>

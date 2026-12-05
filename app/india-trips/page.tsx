@@ -10,7 +10,10 @@ export const metadata: Metadata = {
     'Kashmir, Ladakh, Kerala, Andaman, Himachal and more. Eight trips across India, planned person to person from Kolhapur. Get your exact price on WhatsApp.',
 };
 
-const rotations = [-3.2, 2.4, -1.6, 3, -2.4, 1.5, -3.6, 2.8];
+/** The first sentence of a best-time note, without its full stop: "October to May". */
+function shortSeason(bestTime: string): string {
+  return bestTime.split('. ')[0].replace(/\.$/, '');
+}
 
 export default function IndiaTripsPage() {
   return (
@@ -28,18 +31,26 @@ export default function IndiaTripsPage() {
 
       <section className="section" style={{ paddingTop: '2.5rem' }}>
         <div className="container">
-          <div className="grid-cards">
-            {indiaTrips.map((d, i) => (
-              <TripCard
-                key={d.slug}
-                slug={d.slug}
-                name={d.name}
-                durationShort={d.durationShort}
-                photo={d.photo}
-                rotate={rotations[i % rotations.length]}
-                code={d.code}
-                fare={fare(d.priceFrom)}
-              />
+          {/* Unlike the home grid, each pass here says when to go and who it suits,
+              so the list helps a visitor choose. The price action sits under the
+              pass, not inside it: one link cannot hold another. */}
+          <div className="grid-cards trip-list">
+            {indiaTrips.map((d) => (
+              <div key={d.slug} className="trip-item">
+                <TripCard
+                  slug={d.slug}
+                  name={d.name}
+                  durationShort={d.durationShort}
+                  photo={d.photo}
+                  code={d.code}
+                  fare={fare(d.priceFrom)}
+                  season={shortSeason(d.bestTime)}
+                  suits={d.goodFor.slice(0, 3)}
+                />
+                <PlanTripButton destination={d.name} className="trip-ask">
+                  Request price<span className="sr-only"> for {d.name}</span>
+                </PlanTripButton>
+              </div>
             ))}
           </div>
           {indiaTrips.some((d) => d.priceFrom) ? (

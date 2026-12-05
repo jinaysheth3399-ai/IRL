@@ -1,2 +1,349 @@
 /* home: area styles, loaded after globals.css so equal-specificity rules here win.
-   Owned by one area of the site; see app/layout.tsx for the load order. */
+   Owned by one area of the site; see app/layout.tsx for the load order.
+   Covers the home page, the India and World list pages, the trip pass facts
+   and the season block. */
+
+/* ---- Phone hero ----
+   The desktop hero is untouched. On phones the old hero was 92vh tall with its
+   words pinned to the bottom, so the headline started about 540px down and both
+   buttons sat behind the fixed bottom bar. Here the hero is only as tall as the
+   space between the header (about 7.7rem with the announcement bar) and the
+   bottom bar (about 4.1rem), less a small margin, and never taller than 34rem,
+   so the next section peeks in above the bar. */
+@media (max-width: 760px) {
+  .hero {
+    min-height: min(calc(100vh - 12.5rem), 34rem);
+    min-height: min(calc(100svh - 12.5rem - env(safe-area-inset-bottom)), 34rem);
+  }
+
+  .hero .hero-inner {
+    padding-block: 2.5rem 1.5rem;
+  }
+
+  /* Bigger than the shared clamp gives a phone, so the line fills the width the
+     empty sky used to take. "You travel." stays on one line down to 320px. */
+  .hero h1 {
+    font-size: clamp(2.9rem, 14.5vw, 4.25rem);
+  }
+
+  .hero .hero-sub {
+    margin-top: 0.8rem;
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
+  .hero .hero-actions {
+    margin-top: 1.4rem;
+    gap: 0.7rem;
+  }
+
+  /* Side by side when they fit, each full width when they do not. */
+  .hero .hero-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 1.1rem;
+  }
+
+  /* Crop the plain sky off the top of the photo: the box starts above the hero
+     (clipped by its overflow), so the peaks land near the header, not halfway
+     down the screen. */
+  .hero .hero-photo {
+    top: -20%;
+  }
+
+  /* The words now sit higher on the photo, over the peaks, so the scrim
+     darkens sooner than the desktop one does. */
+  .hero .hero-photo::after {
+    background:
+      linear-gradient(180deg, rgba(11, 13, 9, 0.6) 0%, rgba(11, 13, 9, 0.3) 22%, rgba(11, 13, 9, 0.72) 52%, rgba(11, 13, 9, 0.92) 85%, var(--night) 100%);
+  }
+}
+
+/* ---- Home: "see all" rows and the destination grids ---- */
+
+.home-see-all {
+  margin-top: 1.5rem;
+}
+
+.home-trips-label {
+  color: var(--lime);
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.home-trips-label-next {
+  margin-top: 2.75rem;
+}
+
+/* The hero's "See All Trips" jumps here. The header is sticky, so leave room
+   for it above the heading on phones, where the section padding is smallest. */
+.home-trips {
+  scroll-margin-top: 1.75rem;
+}
+
+/* ---- Home: reviews heading with the Google rating beside it ---- */
+
+.home-reviews-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.home-reviews-head .section-head {
+  margin-bottom: 0;
+}
+
+/* The rating as a proof stub: paper, punched left edge (from .stub), leaf stars
+   because green on paper is leaf, mono meta in the ticket voice. Stars and
+   number on one line, the source under them. A link, so it lifts like the
+   other paper links. */
+a.rating-stamp.home-rating {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  justify-content: start;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  min-height: 3rem;
+  padding-block: 0.65rem;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+a.rating-stamp.home-rating:hover,
+a.rating-stamp.home-rating:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.home-rating .rating-stars {
+  color: var(--leaf);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+
+.home-rating .rating-num {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-rating .rating-meta {
+  grid-column: 1 / -1;
+  font-family: var(--font-hand), monospace;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(74, 112, 0, 0.5);
+  text-underline-offset: 3px;
+}
+
+/* Phones: the three reviews stack, and a full-width 4:3 photo on each made the
+   section over two screens tall. Here the face moves beside the name, as a
+   small framed portrait, and the words lead. Desktop keeps the large photo. */
+@media (max-width: 640px) {
+  .home-reviews .note {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    grid-template-areas:
+      'quote quote'
+      'photo byline';
+    column-gap: 0.85rem;
+    align-items: center;
+  }
+
+  .home-reviews blockquote {
+    grid-area: quote;
+  }
+
+  .home-reviews .review-photo {
+    grid-area: photo;
+    width: 4.25rem;
+    height: 4.25rem;
+    aspect-ratio: 1;
+    object-position: center 25%;
+    margin: 0.9rem 0 0;
+  }
+
+  .home-reviews .review-byline {
+    grid-area: byline;
+    margin-top: 0.9rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* A review without a photo lets the byline take the full row. */
+  .home-reviews .note:not(:has(.review-photo)) .review-byline {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- Trip pass (TripCard): route and duration row ---- */
+
+.pass-top {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.15rem 0.6rem;
+  min-width: 0;
+}
+
+.pass-top .pass-route {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+/* ---- Trip pass facts: best time and who it suits (list pages only) ---- */
+
+.pass-facts {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.45rem;
+  /* Pulled to .pass-meta's padding edge so this dashed rule matches its own. */
+  margin: 0.55rem -0.35rem 0;
+  padding: 0.55rem 0.35rem 0.15rem;
+  border-top: 1px dashed rgba(20, 19, 14, 0.3);
+}
+
+.pass-fact {
+  display: grid;
+  gap: 0.05rem;
+  min-width: 0;
+}
+
+.pass-fact-k {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+
+.pass-fact-v {
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---- List pages: pass plus its price action ---- */
+
+.trip-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Passes in one row share a height, so every "Request price" lines up. The
+   paper itself stretches, so the link's hit area never runs onto bare night. */
+.trip-item > a.print-link {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.trip-item > a.print-link > span[aria-hidden] {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.trip-item .print.pass {
+  flex: 1 0 auto;
+}
+
+/* Secondary, on night: a lime hairline box rather than a filled button, so the
+   pass stays the main thing to tap. */
+a.trip-ask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin-top: 0.7rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1.5px rgba(166, 212, 32, 0.5);
+  color: var(--lime);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.trip-ask svg {
+  flex: none;
+}
+
+a.trip-ask:hover {
+  background-color: rgba(166, 212, 32, 0.12);
+  box-shadow: inset 0 0 0 1.5px var(--lime);
+}
+
+/* Two columns stay on phones; a narrower gap gives each pass more room. */
+@media (max-width: 640px) {
+  .trip-list {
+    gap: 1.6rem 0.9rem;
+  }
+
+  .pass-fact-v {
+    font-size: 0.9rem;
+  }
+}
+
+/* ---- Season block: destination links as real tap targets ---- */
+
+.season-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.season-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--leaf);
+  font-weight: 700;
+  text-decoration-color: rgba(74, 112, 0, 0.45);
+  text-underline-offset: 4px;
+}
+
+.season-links a:hover {
+  text-decoration-color: var(--leaf);
+}
+
+/* Focus on paper is leaf, as on the form fields: lime does not read on paper. */
+.season-links a:focus-visible {
+  outline-color: var(--leaf);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.rating-stamp.home-rating,
+  a.trip-ask {
+    transition: none;
+  }
+
+  a.rating-stamp.home-rating:hover,
+  a.rating-stamp.home-rating:focus-visible {
+    transform: none;
+  }
+}
