@@ -1,5 +1,6 @@
 import { destinations } from '@/lib/destinations';
 import { founder } from '@/lib/content';
+import { groupTours, routeLine, seasonLabel } from '@/lib/fixed-departures';
 import { site, siteUrl } from '@/lib/site';
 
 // Rendered once at build, like robots.txt and sitemap.xml, so it always lists
@@ -47,7 +48,7 @@ export function GET() {
     '- Flights: IRL books flights from any airport to anywhere in the world, including Kolhapur, Pune, Mumbai, Belagavi and Goa.',
     '- Visas: IRL helps with visas for its international trips and checks the current rule for your dates before you pay.',
     '- Food: pure vegetarian and Jain food can be arranged. IRL checks the food options at each hotel before booking it.',
-    '- Prices: each trip page shows one "from" price per person, the group size it assumes and the date it is valid until. Flights are not included. The exact price for your group is sent on WhatsApp.',
+    '- Prices: custom trips are priced for your group and dates. Ask for the price on a trip page and IRL sends it on WhatsApp. Group tours with fixed dates show a per person price on their own pages.',
     '',
     '## Trips in India',
     '',
@@ -57,6 +58,18 @@ export function GET() {
     '',
     ...world.map(tripLine),
     '',
+    ...(groupTours.length
+      ? [
+          '## Group tours with fixed dates',
+          '',
+          `- [All group tours](${siteUrl}/group-tours/): fixed departure dates with flights, hotels and sightseeing arranged. Prices and seats change often and are confirmed on WhatsApp.`,
+          ...groupTours.map(
+            (t) =>
+              `- [${t.title}](${siteUrl}/group-tours/${t.slug}/): ${t.nights} nights, ${routeLine(t)}. Departures ${seasonLabel(t)}${t.flightsIncluded ? `, flights from ${t.from} included` : ''}.`,
+          ),
+          '',
+        ]
+      : []),
     '## Planning and booking',
     '',
     `- [Plan my trip](${siteUrl}/plan-my-trip/): the enquiry form. Tell IRL where, when and how many people; a person replies on WhatsApp.`,

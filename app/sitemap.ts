@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { destinations } from '@/lib/destinations';
+import { groupTours } from '@/lib/fixed-departures';
 import { siteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -19,6 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/india-trips/', 0.9),
     page('/world-trips/', 0.9),
     ...destinations.map((d) => page(`/trips/${d.slug}/`, 0.8)),
+    // Live group tours only: a draft has no page, so it has no entry.
+    ...(groupTours.length ? [page('/group-tours/', 0.9)] : []),
+    ...groupTours.map((t) => page(`/group-tours/${t.slug}/`, 0.8)),
     page('/plan-my-trip/', 0.7),
     page('/digital-franchise/', 0.7),
     page('/how-it-works/', 0.6),

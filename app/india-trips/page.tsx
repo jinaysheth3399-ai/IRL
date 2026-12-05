@@ -40,7 +40,9 @@ export default function IndiaTripsPage() {
               />
             ))}
           </div>
-          <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
+          {indiaTrips.some((d) => d.priceFrom) ? (
+            <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
+          ) : null}
         </div>
       </section>
 

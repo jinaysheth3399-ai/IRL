@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { waLink } from '@/lib/site';
 import { destinations } from '@/lib/destinations';
 import { submitEnquiry } from '@/lib/submit-enquiry';
+// Titles only (a few hundred bytes). The full group tour data stays server-side.
+import groupTourNames from '@/data/fixed-departure-names.json';
 
 const NOT_SURE = 'Not sure, suggest me';
 
@@ -70,8 +72,19 @@ export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) 
     // Arriving from a destination page ("Get My Kashmir Price") preselects it,
     // so nobody re-picks something they already chose. Read from the URL rather
     // than useSearchParams: this is a static export and the value is optional.
-    const wanted = new URLSearchParams(window.location.search).get('destination');
-    if (wanted && destinations.some((d) => d.name === wanted)) setDestination(wanted);
+    const query = new URLSearchParams(window.location.search);
+    const wanted = query.get('destination');
+    if (wanted && (destinations.some((d) => d.name === wanted) || groupTourNames.includes(wanted))) setDestination(wanted);
+
+    // A group tour page sends its departure date and length along, so tapping
+    // "16 Dec" there does not mean typing 16 Dec again here.
+    const date = query.get('date');
+    if (date && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date) && date >= localToday()) {
+      setDateMode('fixed');
+      setTravelDate(date);
+    }
+    const n = Number(query.get('nights'));
+    if (Number.isInteger(n) && n >= 1 && n <= 60) setNights(String(n));
   }, []);
 
   const id = (field: string) => `${source}-${field}`;
@@ -217,6 +230,13 @@ export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) 
               <option key={d.slug}>{d.name}</option>
             ))}
           </optgroup>
+          {groupTourNames.length > 0 ? (
+            <optgroup label="Group tours (fixed dates)">
+              {groupTourNames.map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </optgroup>
+          ) : null}
         </select>
       </div>
 

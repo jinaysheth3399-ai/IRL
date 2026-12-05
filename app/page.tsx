@@ -5,6 +5,8 @@ import { trustStrip, howItWorksShort, seasons, whyTrust, guestReviews } from '@/
 import { site } from '@/lib/site';
 import { fare, PRICES_VALID_UNTIL_LABEL } from '@/lib/price';
 import { SeasonNow } from '@/components/season-now';
+import { GroupTourCard } from '@/components/fd';
+import { groupTours } from '@/lib/fixed-departures';
 
 
 export default function HomePage() {
@@ -53,7 +55,7 @@ export default function HomePage() {
       {/* Destination grids */}
       <section className="section" id="india">
         <div className="container">
-          <SectionHead title="Where do you want to go?" lead="Every trip below is planned person to person. From prices are group rates, and your exact price comes on WhatsApp." />
+          <SectionHead title="Where do you want to go?" lead="Every trip below is planned person to person. Ask for the price and we send it on WhatsApp." />
           <h3 className="hand" style={{ color: 'var(--marigold)', fontSize: '1.4rem', marginBottom: '1.2rem' }}>
             India Trips
           </h3>
@@ -70,9 +72,36 @@ export default function HomePage() {
               <TripCard key={d.slug} slug={d.slug} name={d.name} durationShort={d.durationShort} photo={d.photo} code={d.code} fare={fare(d.priceFrom)} />
             ))}
           </div>
-          <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
+          {[...indiaTrips, ...worldTrips].some((d) => d.priceFrom) ? (
+            <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
+          ) : null}
         </div>
       </section>
+
+      {/* Group tours: the trips with a date and a price already on them */}
+      {groupTours.length > 0 ? (
+        <section className="section" id="group-tours">
+          <div className="container">
+            <SectionHead
+              title="Group tours with fixed dates"
+              lead="Flights, hotels and sightseeing already arranged. Pick a date and we hold your seats."
+            />
+            <div className="grid-cards">
+              {[...groupTours]
+                .sort((a, b) => a.firstDate.localeCompare(b.firstDate))
+                .slice(0, 4)
+                .map((t) => (
+                  <GroupTourCard key={t.slug} tour={t} />
+                ))}
+            </div>
+            <p style={{ marginTop: '1.75rem' }}>
+              <Link className="btn btn-ghost" href="/group-tours/">
+                See All Group Tours
+              </Link>
+            </p>
+          </div>
+        </section>
+      ) : null}
 
       {/* How it works, short */}
       <section className="section">

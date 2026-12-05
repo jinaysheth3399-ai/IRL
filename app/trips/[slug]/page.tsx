@@ -4,6 +4,8 @@ import { PhotoPrint, PlanTripButton, SectionHead, TripCard, IconCheck, IconMinus
 import { destinations, getDestination, indiaTrips, worldTrips, waMessageFor } from '@/lib/destinations';
 import { fare, GROUP_NOTE, PRICES_VALID_UNTIL, PRICES_VALID_UNTIL_LABEL } from '@/lib/price';
 import { site, siteUrl } from '@/lib/site';
+import Link from 'next/link';
+import { groupTours, REGION_FOR_DESTINATION } from '@/lib/fixed-departures';
 
 // Literal backslash for the JSON-LD escape; kept out of string literals so no
 // build step can eat it.
@@ -45,6 +47,10 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
   const more = [1, 2, 3].map((o) => pool[(idx + o) % pool.length]);
 
   const f = fare(d.priceFrom);
+
+  // Thailand has group tours with fixed dates and flights. Say so here, once.
+  const fdRegion = REGION_FOR_DESTINATION[d.slug];
+  const fdCount = fdRegion ? groupTours.filter((t) => t.region === fdRegion).length : 0;
 
   /* Kashmir's groupNote IS the shared caveat, verbatim. The CTA now carries it
      against the number, so Trip options must not print the same sentence twice.
@@ -179,6 +185,18 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
             ) : null}
           </div>
           <p style={{ marginTop: '1.75rem', fontSize: '1.1rem' }}>{d.intro}</p>
+          {/* With no brochure price on the page, asking for it is the first action. */}
+          {!f ? (
+            <div style={{ marginTop: '1.5rem' }}>
+              <PlanTripButton destination={d.name}>Request Pricing</PlanTripButton>
+            </div>
+          ) : null}
+          {fdCount > 0 ? (
+            <p style={{ marginTop: '1.25rem', color: 'var(--cream-soft)' }}>
+              Want fixed dates with flights from Mumbai included?{' '}
+              <Link href={`/group-tours/#${fdRegion}`}>See our {d.name} group tours</Link>.
+            </p>
+          ) : null}
         </div>
       </section>
 
@@ -325,7 +343,9 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
               />
             ))}
           </div>
-          <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
+          {more.some((m) => m.priceFrom) ? (
+            <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
+          ) : null}
         </div>
       </section>
 
@@ -334,7 +354,7 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
         <div className="container">
           <div className="note" style={{ maxWidth: '44rem', marginInline: 'auto', textAlign: 'center', padding: '2.5rem 2rem' }}>
             <i className="tape" aria-hidden="true" />
-            <h2>Get your exact price in one message.</h2>
+            <h2>{f ? 'Get your exact price.' : `Request the price for your ${d.name} trip.`}</h2>
             {f ? (
               <>
                 <p className="fare-recall hand">
@@ -345,7 +365,7 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
             ) : null}
             {fareCaveat ? <p className="fare-caveat">{fareCaveat}</p> : null}
             <p style={{ margin: '0.75rem auto 1.5rem' }}>Tell us your month and group size. We send the full plan on WhatsApp.</p>
-            <PlanTripButton destination={d.name}>Get My {d.name} Price</PlanTripButton>
+            <PlanTripButton destination={d.name}>{f ? `Get My ${d.name} Price` : 'Request Pricing'}</PlanTripButton>
           </div>
         </div>
       </section>

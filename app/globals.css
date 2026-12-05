@@ -619,7 +619,7 @@ a.print-link:hover .caption {
   color: var(--paper);
   font-weight: 600;
   font-size: 0.95rem;
-  padding: 0.5rem 0.6rem;
+  padding: 0.5rem 0.55rem;
   border-radius: 6px;
   transition: color 0.25s ease-out, background-color 0.25s ease-out;
 }
@@ -1930,4 +1930,249 @@ details.fold[open] summary .chev {
   font-weight: 700;
   font-size: 1.15rem;
   color: var(--ink);
+}
+
+/* ==== Group tours (fixed departures) ====
+   Everything below sits on paper notes, so green is Deep Leaf, never lime
+   (The Leaf Translation Rule), and every small label is the mono ticket voice. */
+
+.fd-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.fd-jump a {
+  text-decoration: none;
+  transition: border-color 0.2s ease-out, color 0.2s ease-out;
+}
+
+.fd-jump a:hover,
+.fd-jump a:focus-visible {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.fd-jump-n {
+  opacity: 0.65;
+  margin-left: 0.25rem;
+}
+
+.fd-region {
+  color: var(--lime);
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.fd-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cloud);
+  margin-bottom: 0.75rem;
+}
+
+.fd-kicker a {
+  color: var(--lime);
+}
+
+.fd-highlights {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.15rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.fd-plans {
+  align-items: start;
+}
+
+.fd-plans:not(.grid-2) {
+  max-width: 56rem;
+}
+
+.fd-plan > * + * {
+  margin-top: 1rem;
+}
+
+.fd-plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.fd-plan-from {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+
+.fd-hotels {
+  list-style: none;
+  color: var(--ink);
+}
+
+.fd-hotels li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed rgba(20, 19, 14, 0.28);
+  align-items: baseline;
+}
+
+.fd-hotels li:last-child {
+  border-bottom: none;
+}
+
+.fd-nights,
+.fd-month {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+
+.fd-month {
+  margin-top: 0.9rem;
+}
+
+.fd-meal {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.fd-sights li.is-off {
+  color: var(--ink-soft);
+}
+
+.fd-fold {
+  border-top: 1px dashed rgba(20, 19, 14, 0.28);
+  padding-top: 0.85rem;
+}
+
+.fd-fold-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.fd-dates {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.fd-date {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(20, 19, 14, 0.35);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-hand), monospace;
+  transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
+}
+
+a.fd-date:hover,
+a.fd-date:focus-visible {
+  border-color: var(--leaf);
+  background-color: rgba(74, 112, 0, 0.09);
+}
+
+.fd-day {
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fd-amt {
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--leaf);
+  font-weight: 700;
+}
+
+.fd-date.is-out {
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+.fd-date.is-out .fd-day {
+  text-decoration: line-through;
+}
+
+.fd-date.is-out .fd-amt {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.fd-days {
+  list-style: none;
+  margin-top: 0.75rem;
+  color: var(--ink);
+}
+
+.fd-days li {
+  padding: 0.9rem 0;
+  border-bottom: 1px dashed rgba(20, 19, 14, 0.28);
+}
+
+.fd-days li:last-child {
+  border-bottom: none;
+}
+
+.fd-days li > p + p {
+  margin-top: 0.45rem;
+}
+
+.fd-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  align-items: baseline;
+}
+
+.fd-day-head .d {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  white-space: nowrap;
+}
+
+.fd-meals {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.fd-bullets {
+  margin: 0.3rem 0 0 1.2rem;
+  color: var(--ink);
+}
+
+.fd-bullets li {
+  padding: 0.15rem 0;
+}
+
+@media (max-width: 480px) {
+  .fd-hotels li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
 }

@@ -1,11 +1,9 @@
-// Shared page content. Copy of record supplied by the owner (2026-08-08), prices removed site-wide.
-
-import { PRICES_VALID_UNTIL_LABEL } from '@/lib/price';
+// Shared page content. Copy of record supplied by the owner (2026-08-08).
 
 export const announcements = [
-  // Reads the same date as the price stamps, so the bar can never promise a
-  // different deadline from the prices underneath it.
-  `Planning a Diwali trip? Prices are valid till ${PRICES_VALID_UNTIL_LABEL}. Book early.`,
+  // Undated on purpose: the last line here named Diwali and a price deadline,
+  // and stayed up five weeks after both had passed.
+  'New: group tours with fixed dates. Flights from Mumbai included.',
   'Office in Kolhapur. Walk in any day, 10 am to 7 pm.',
 ];
 

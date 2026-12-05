@@ -1,0 +1,100 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PlanTripButton, SectionHead, IconCheck } from '@/components/ui';
+import { GroupTourCard } from '@/components/fd';
+import { fdAsOf, groupTours, groupToursByRegion } from '@/lib/fixed-departures';
+
+export const metadata: Metadata = {
+  title: 'Group Tours with Fixed Dates from Mumbai',
+  description:
+    'Fixed departure group tours booked from Kolhapur: Thailand, Japan and more. Flights from Mumbai, hotels and sightseeing set. Pick a date and we hold your seats.',
+};
+
+const promises = [
+  'The date is fixed. So is the flight.',
+  'One price per person covers what the page lists.',
+  'The group size is written on every trip, so you know who you travel with.',
+  'Booked through our Kolhapur office, with one person to call.',
+];
+
+export default function GroupToursPage() {
+  const regions = groupToursByRegion();
+  const anyPrice = groupTours.some((t) => t.fromPrice != null);
+
+  return (
+    <>
+      <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
+        <div className="container">
+          <h1>Group tours with fixed dates</h1>
+          <p style={{ marginTop: '1rem', color: 'var(--cream-soft)', fontSize: '1.15rem', maxWidth: '62ch' }}>
+            These trips leave on set dates with the flights, hotels and sightseeing already arranged. You pick a date,
+            we hold your seats. Flights are from Mumbai unless the trip says otherwise, and we can arrange your travel from
+            Kolhapur to the airport.
+          </p>
+          {regions.length > 1 ? (
+            <nav className="fd-jump" aria-label="Jump to a region">
+              {regions.map((r) => (
+                <a key={r.key} className="tag" href={`#${r.key}`}>
+                  {r.label} <span className="fd-jump-n">{r.tours.length}</span>
+                </a>
+              ))}
+            </nav>
+          ) : null}
+        </div>
+      </section>
+
+      {regions.map((r) => (
+        <section key={r.key} className="section" id={r.key} style={{ paddingTop: '2.5rem' }}>
+          <div className="container">
+            <h2 className="hand fd-region">{r.label}</h2>
+            <div className="grid-cards">
+              {r.tours.map((t) => (
+                <GroupTourCard key={t.slug} tour={t} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <section className="section" style={{ paddingTop: '1.5rem' }}>
+        <div className="container">
+          {anyPrice ? (
+            <p className="fare-footnote">
+              Prices and seats are as on {fdAsOf}. Both change often, so we confirm them on WhatsApp before you pay.
+              Prices are per person on twin sharing. GST and TCS are extra as applicable.
+            </p>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container grid-2" style={{ alignItems: 'center' }}>
+          <div>
+            <SectionHead title="How a fixed date trip is different" />
+            <ul className="list-plain" style={{ maxWidth: '46rem' }}>
+              {promises.map((line) => (
+                <li key={line} style={{ paddingBlock: '0.45rem' }}>
+                  <IconCheck color="var(--marigold)" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="note" style={{ textAlign: 'center', padding: '2.25rem 1.75rem' }}>
+            <i className="tape" aria-hidden="true" />
+            <h2>Want your own dates?</h2>
+            <p style={{ margin: '0.75rem auto 1.5rem' }}>
+              Every trip can also be built just for your family, on the dates you choose.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem', justifyContent: 'center' }}>
+              <PlanTripButton />
+              <Link className="btn btn-ghost" href="/world-trips/" style={{ color: 'var(--ink)' }}>
+                See World Trips
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

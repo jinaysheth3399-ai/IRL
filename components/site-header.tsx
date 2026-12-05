@@ -11,6 +11,7 @@ const navItems = [
   { href: '/', label: 'Home', code: 'KLH' },
   { href: '/india-trips/', label: 'India Trips', code: 'IND' },
   { href: '/world-trips/', label: 'World Trips', code: 'WLD' },
+  { href: '/group-tours/', label: 'Group Tours', code: 'GRP' },
   { href: '/how-it-works/', label: 'How It Works', code: 'PLN' },
   { href: '/reviews/', label: 'Reviews', code: 'REV' },
   { href: '/about/', label: 'About Us', code: 'IRL' },
@@ -58,8 +59,10 @@ export function Header() {
           </Link>
 
           <nav className="site-nav" aria-label="Main">
-            {navItems.map((item) => (
-              <Link key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>
+            {/* Home is the logo on desktop; the drawer below still lists it. Nine
+                links do not fit beside the WhatsApp button at 1220px. */}
+            {navItems.filter((item) => item.href !== '/').map((item) => (
+              <Link key={item.href} href={item.href} aria-current={pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href)) ? 'page' : undefined}>
                 {item.label}
               </Link>
             ))}

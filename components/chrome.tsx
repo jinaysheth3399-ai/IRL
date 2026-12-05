@@ -53,6 +53,8 @@ export function Footer() {
               <br />
               <Link href="/world-trips/">World Trips</Link>
               <br />
+              <Link href="/group-tours/">Group Tours</Link>
+              <br />
               <Link href="/how-it-works/">How It Works</Link>
               <br />
               <Link href="/reviews/">Reviews</Link>

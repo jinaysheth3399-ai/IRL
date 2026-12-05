@@ -1,0 +1,5 @@
+{
+  "_readme": "Manual switches for the group tour pages. Slugs only. forceLive: publish a tour that has no markup in the ERP yet (it shows 'Request pricing' instead of a price). hold: keep a priced tour off the site.",
+  "forceLive": [],
+  "hold": []
+}
