@@ -294,9 +294,106 @@
   }
 }
 
+/* ---- Reviews at tablet width ----
+   Between 641 and 980px the grid is one column, and each photo ran the full
+   card width: about 730x550px a face, two screens of photos. Here the photo
+   sits beside the words at a fixed portrait size instead. Phones keep the
+   photo on top (it is small there), desktop keeps three columns. */
+@media (min-width: 641px) and (max-width: 980px) {
+  .reviews-grid .note {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'photo quote'
+      'photo byline';
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+
+  .reviews-grid .review-photo {
+    grid-area: photo;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0;
+  }
+
+  .reviews-grid blockquote {
+    grid-area: quote;
+  }
+
+  .reviews-grid .review-byline {
+    grid-area: byline;
+  }
+
+  /* A review without a photo lets the words take the full width. */
+  .reviews-grid .note:not(:has(.review-photo)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'quote'
+      'byline';
+  }
+}
+
 /* ---- FAQ: the questions hang from the same left edge as the title ---- */
 .faq-list {
   max-width: 52rem;
   display: grid;
   gap: 1rem;
+}
+
+/* A question is a heading (h2, one level under the page title) that keeps the
+   look of the line of text it replaced. */
+.faq-q {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: inherit;
+  color: inherit;
+  text-wrap: wrap;
+}
+
+/* ---- Card headings that are h2 in the outline but card titles in look:
+   the reasons on Why Us, the steps on How It Works. ---- */
+.h3-look {
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  letter-spacing: -0.01em;
+}
+
+/* ---- Photo credits (/credits/) ---- */
+.credits-lead {
+  margin-top: 1rem;
+  color: var(--cloud);
+}
+
+.credits-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: 2.25rem 1.75rem;
+  margin-top: 2.25rem;
+}
+
+.credits-grid > li {
+  min-width: 0;
+}
+
+.credits-name {
+  margin-top: 1rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  letter-spacing: -0.01em;
+}
+
+.credits-name a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.credits-name a:hover {
+  text-decoration: underline;
+}
+
+.credits-other {
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
 }

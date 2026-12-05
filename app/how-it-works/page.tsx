@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { PlanTripButton } from '@/components/ui';
 import { howItWorksFull } from '@/lib/content';
+import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'How It Works',
   description:
     'Six simple steps from one WhatsApp message to your full trip. A real person in Kolhapur plans it, books it, and answers your call during the trip.',
+  openGraph: pageOpenGraph('/how-it-works/'),
 };
 
 const rotations = [-1, 0.8, -0.7, 1.1, -0.9, 0.6];
@@ -36,7 +38,9 @@ export default function HowItWorksPage() {
                 <p className="hand" style={{ color: 'var(--kumkum-deep)', fontWeight: 700, fontSize: '1.05rem' }}>
                   Step {i + 1}
                 </p>
-                <h3 style={{ margin: '0.25rem 0 0.5rem' }}>{step.title}</h3>
+                <h2 className="h3-look" style={{ margin: '0.25rem 0 0.5rem' }}>
+                  {step.title}
+                </h2>
                 <p>{step.text}</p>
               </li>
             ))}

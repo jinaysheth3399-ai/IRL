@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { PlanTripButton } from '@/components/ui';
 import { whyBookPoints } from '@/lib/content';
+import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: { absolute: 'Why Book With IRL' },
   description: 'Seven plain reasons families from Kolhapur and nearby towns book their trips with IRL.',
+  openGraph: pageOpenGraph('/why-us/'),
 };
 
 const rotations = [-0.8, 0.6, -0.5, 0.7, -0.6, 0.8, -0.4];
@@ -30,7 +32,9 @@ export default function WhyUsPage() {
                 <p className="hand" style={{ color: 'var(--kumkum-deep)', fontWeight: 700, fontSize: '1.05rem' }}>
                   Reason {i + 1}
                 </p>
-                <h3 style={{ margin: '0.25rem 0 0.5rem' }}>{point.title}</h3>
+                <h2 className="h3-look" style={{ margin: '0.25rem 0 0.5rem' }}>
+                  {point.title}
+                </h2>
                 <p>{point.text}</p>
               </div>
             ))}

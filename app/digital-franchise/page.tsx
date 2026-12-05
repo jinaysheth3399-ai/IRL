@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SectionHead, IconCheck, IconChevron } from '@/components/ui';
 import { FranchiseForm } from '@/components/franchise-form';
 import { siteUrl } from '@/lib/site';
+import { pageOpenGraph } from '@/lib/seo';
 import {
   askedQuestions,
   notNeeded,
@@ -20,12 +21,12 @@ export const metadata: Metadata = {
   description:
     'Turn your network into a travel business. Become an IRL Digital Franchise Partner: 7 day destination training, a dedicated relationship manager and full backend support. No office needed.',
   alternates: { canonical: './' },
-  openGraph: {
+  openGraph: pageOpenGraph('/digital-franchise/', {
     title: 'Turn your network into a travel business | IRL Digital Franchise Partner',
     description:
       'You bring the customer. IRL handles itineraries, hotels, transfers and on-ground execution. Training and a dedicated relationship manager included.',
     images: ['/photos/hero.jpg'],
-  },
+  }),
 };
 
 /* The FAQ answers are genuine questions the brochure anticipates, so they ship

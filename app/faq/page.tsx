@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { IconChevron, WaButton } from '@/components/ui';
 import { faqs } from '@/lib/content';
 import { defaultWaMessage } from '@/lib/site';
+import { pageOpenGraph } from '@/lib/seo';
 
 // Google no longer shows FAQ rich results, but AI assistants read this markup
 // when someone asks how booking with IRL works.
@@ -14,6 +15,7 @@ const faqJsonLd = {
 export const metadata: Metadata = {
   title: { absolute: 'FAQ | Questions everyone asks' },
   description: 'Plain answers to the twelve questions travellers ask us most, from advance and payments to food and visas.',
+  openGraph: pageOpenGraph('/faq/'),
 };
 
 export default function FaqPage() {
@@ -31,7 +33,7 @@ export default function FaqPage() {
               <details className="fold" open={i === 0}>
                 <summary>
                   <IconChevron />
-                  <span style={{ fontWeight: 700, fontSize: '1.08rem' }}>{f.q}</span>
+                  <h2 className="faq-q">{f.q}</h2>
                 </summary>
                 <p style={{ paddingTop: '0.6rem', paddingLeft: '1.65rem' }}>{f.a}</p>
               </details>
