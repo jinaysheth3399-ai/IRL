@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
 import { WaButton, IconPhone } from '@/components/ui';
 import { site, defaultWaMessage } from '@/lib/site';
+import { pageOpenGraph } from '@/lib/seo';
 import { EnquiryForm } from '@/components/enquiry-form';
+import { NoScriptNote, groupTourBases } from '@/components/plan-form';
 
 export const metadata: Metadata = {
   title: 'Contact IRL Kolhapur',
   description:
     'Call, WhatsApp, email, or walk into the IRL office in Kolhapur. Open Monday to Sunday, 10 am to 7 pm. Come plan your trip face to face.',
+  // Title and description come from the two above.
+  openGraph: pageOpenGraph('/contact/'),
 };
 
 const factLabel = { color: 'var(--kumkum-deep)', fontWeight: 700, fontSize: '1.02rem' } as const;
@@ -94,7 +98,8 @@ export default function ContactPage() {
         <div className="note contact-form-card">
           <i className="tape" aria-hidden="true" />
           <h2>Or tell us your trip here.</h2>
-          <EnquiryForm source="contact" />
+          <NoScriptNote />
+          <EnquiryForm source="contact" bases={groupTourBases()} />
         </div>
 
         <div className="print contact-map">

@@ -27,6 +27,25 @@ export type EnquiryResult =
 const ENDPOINT = process.env.NEXT_PUBLIC_CRM_INTAKE_URL;
 const SECRET = process.env.NEXT_PUBLIC_INTAKE_SECRET;
 
+/**
+ * A mobile number as people paste or type it, cut down to the 10 digits the
+ * CRM wants: "+91 98765 43210", "098765-43210" and "0091 9876543210" all become
+ * "9876543210". Anything else comes back as its digits, for the form to reject.
+ */
+export function normalisePhone(raw: string): string {
+  const d = (raw || '').replace(/\D/g, '');
+  if (d.length === 14 && d.startsWith('0091')) return d.slice(4);
+  if (d.length === 12 && d.startsWith('91')) return d.slice(2);
+  if (d.length === 11 && d.startsWith('0')) return d.slice(1);
+  return d;
+}
+
+/** The CRM's own rule for an Indian mobile number, after normalisePhone. */
+export const MOBILE = /^[6-9]\d{9}$/;
+
+/** Room for a country code, spaces and dashes around the 10 digits. */
+export const PHONE_MAX_LENGTH = 20;
+
 export async function submitEnquiry(
   v: EnquiryValues,
   form: 'plan-my-trip' | 'contact',
@@ -46,7 +65,7 @@ export async function submitEnquiry(
       body: JSON.stringify({
         form,
         name: v.name?.trim() ?? '',
-        phone: (v.whatsapp || '').replace(/\D/g, ''),
+        phone: normalisePhone(v.whatsapp),
         destination: v.destination?.trim() || 'Not sure, suggest me',
         flexibleDates: v.datesNotFixed === true,
         travelDate: v.datesNotFixed ? null : (v.date ?? null),
