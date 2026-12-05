@@ -25,7 +25,9 @@ export function GroupTourCard({
 }) {
   const priced = tour.fromPrice != null;
   const season = seasonLabel(tour);
-  const city = tour.route[0]?.city ?? tour.regionLabel;
+  // Airport codes, like the trip cards' "KLH ✈ SXR": "Ho Chi Minh City" cut to
+  // "HO CHI MINH CI…" on a narrow pass. A city without a known code shows its name.
+  const city = tour.toCode ?? tour.route[0]?.city ?? tour.regionLabel;
   const spoken = priced ? `From Rs ${rupees(tour.fromPrice!)} per person, ${fdBasis(tour)}` : 'Price on request';
   return (
     <Link

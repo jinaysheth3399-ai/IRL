@@ -23,12 +23,13 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "HKT",
    "airline": "Akasa Air",
    "flightsIncluded": true,
    "features": [
     "Flights Included",
     "Stay Included",
-    "Sightseeing Included"
+    "Sightseeing except Combo plan"
    ],
    "group": "Small Group of 10 people",
    "tourManager": false,
@@ -71,11 +72,11 @@
      ],
      "sights": [
       {
-       "name": "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
        "included": false
       },
       {
-       "name": "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
        "included": false
       },
       {
@@ -85,7 +86,7 @@
      ],
      "itinerary": [],
      "included": [
-      "Non Stop Direct Akasa Air Flights (from Mumbai) (Roundtrip)",
+      "Non-stop Akasa Air Flights from Mumbai, return",
       "2N Phuket, 4 Star Hotel",
       "2N Krabi, Apple a Day (4 Star)",
       "4N Stay",
@@ -111,9 +112,9 @@
       {
        "title": "Cancellation Policy",
        "items": [
-        "15% chargeable - If cancelled 46+ days from travel",
-        "30% chargeable - If cancelled between 25-45 days from travel",
-        "100% chargeable - If cancelled within 25 days from travel"
+        "15% chargeable: If cancelled 46+ days from travel",
+        "30% chargeable: If cancelled between 25-45 days from travel",
+        "100% chargeable: If cancelled within 25 days from travel"
        ]
       }
      ],
@@ -206,11 +207,11 @@
      ],
      "sights": [
       {
-       "name": "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
-       "name": "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
@@ -272,11 +273,11 @@
       }
      ],
      "included": [
-      "Non Stop Direct Akasa Air Flights (from Mumbai) (Roundtrip)",
+      "Non-stop Akasa Air Flights from Mumbai, return",
       "2N Phuket, Patong Lodge (3 Star)",
       "2N Krabi, Sunda Resort (3 Star)",
-      "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
-      "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+      "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
+      "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
       "Phuket City Tour (shared coach)",
       "Airport & inter-hotel transfers (shared coach)",
       "Free E-SIM & Travel Insurance",
@@ -301,9 +302,9 @@
       {
        "title": "Cancellation Policy",
        "items": [
-        "15% chargeable - If cancelled 46+ days from travel",
-        "30% chargeable - If cancelled between 25-45 days from travel",
-        "100% chargeable - If cancelled within 25 days from travel"
+        "15% chargeable: If cancelled 46+ days from travel",
+        "30% chargeable: If cancelled between 25-45 days from travel",
+        "100% chargeable: If cancelled within 25 days from travel"
        ]
       }
      ],
@@ -397,11 +398,11 @@
      ],
      "sights": [
       {
-       "name": "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
-       "name": "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
@@ -463,11 +464,11 @@
       }
      ],
      "included": [
-      "Non Stop Direct Akasa Air Flights (from Mumbai) (Roundtrip)",
+      "Non-stop Akasa Air Flights from Mumbai, return",
       "2N Phuket, 4 Star Hotel",
       "2N Krabi, Apple a Day (4 Star)",
-      "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
-      "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+      "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
+      "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
       "Phuket City Tour (shared coach)",
       "Airport & inter-hotel transfers (shared coach)",
       "Free E-SIM & Travel Insurance",
@@ -492,9 +493,9 @@
       {
        "title": "Cancellation Policy",
        "items": [
-        "15% chargeable - If cancelled 46+ days from travel",
-        "30% chargeable - If cancelled between 25-45 days from travel",
-        "100% chargeable - If cancelled within 25 days from travel"
+        "15% chargeable: If cancelled 46+ days from travel",
+        "30% chargeable: If cancelled between 25-45 days from travel",
+        "100% chargeable: If cancelled within 25 days from travel"
        ]
       }
      ],
@@ -588,11 +589,11 @@
      ],
      "sights": [
       {
-       "name": "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
-       "name": "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
@@ -654,11 +655,11 @@
       }
      ],
      "included": [
-      "Non Stop Direct Akasa Air Flights (from Mumbai) (Roundtrip)",
+      "Non-stop Akasa Air Flights from Mumbai, return",
       "2N Phuket, Zenseana Resort & Spa (5 Star)",
       "2N Krabi, Grand Mercure Krabi (5 Star)",
-      "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
-      "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+      "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
+      "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
       "Phuket City Tour (shared coach)",
       "Airport & inter-hotel transfers (Private)",
       "Free E-SIM & Travel Insurance",
@@ -683,9 +684,9 @@
       {
        "title": "Cancellation Policy",
        "items": [
-        "15% chargeable - If cancelled 46+ days from travel",
-        "30% chargeable - If cancelled between 25-45 days from travel",
-        "100% chargeable - If cancelled within 25 days from travel"
+        "15% chargeable: If cancelled 46+ days from travel",
+        "30% chargeable: If cancelled between 25-45 days from travel",
+        "100% chargeable: If cancelled within 25 days from travel"
        ]
       }
      ],
@@ -782,6 +783,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "KIX",
    "airline": "Air India",
    "flightsIncluded": true,
    "features": [
@@ -934,7 +936,7 @@
       }
      ],
      "included": [
-      "Air India Flights from Mumbai via Delhi (Roundtrip)",
+      "Air India Flights from Mumbai via Delhi, return",
       "4N Osaka, RIHGA Royal Hotel Osaka (4 Star)",
       "3N Tokyo, Mercure Tokyo Haneda (4 Star)",
       "All Meals Included",
@@ -1140,12 +1142,13 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "HKT",
    "airline": "Akasa Air",
    "flightsIncluded": true,
    "features": [
     "Flights Included",
     "Stay Included",
-    "Sightseeing Included"
+    "Sightseeing except Combo plan"
    ],
    "group": "Small Group of 10 people",
    "tourManager": false,
@@ -1188,11 +1191,11 @@
      ],
      "sights": [
       {
-       "name": "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
        "included": false
       },
       {
-       "name": "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
        "included": false
       },
       {
@@ -1202,7 +1205,7 @@
      ],
      "itinerary": [],
      "included": [
-      "Non Stop Direct Akasa Air Flights (from Mumbai) (Roundtrip)",
+      "Non-stop Akasa Air Flights from Mumbai, return",
       "3N Phuket, 4 Star Hotel",
       "2N Krabi, Apple a Day (4 Star)",
       "5N Stay",
@@ -1228,9 +1231,9 @@
       {
        "title": "Cancellation Policy",
        "items": [
-        "15% chargeable - If cancelled 46+ days from travel",
-        "30% chargeable - If cancelled between 25-45 days from travel",
-        "100% chargeable - If cancelled within 25 days from travel"
+        "15% chargeable: If cancelled 46+ days from travel",
+        "30% chargeable: If cancelled between 25-45 days from travel",
+        "100% chargeable: If cancelled within 25 days from travel"
        ]
       }
      ],
@@ -1347,11 +1350,11 @@
      ],
      "sights": [
       {
-       "name": "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
-       "name": "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
@@ -1423,11 +1426,11 @@
       }
      ],
      "included": [
-      "Non Stop Direct Akasa Air Flights (from Mumbai) (Roundtrip)",
+      "Non-stop Akasa Air Flights from Mumbai, return",
       "3N Phuket, Patong Lodge (3 Star)",
       "2N Krabi, Sunda Resort (3 Star)",
-      "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
-      "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+      "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
+      "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
       "Phuket City Tour (shared coach)",
       "Airport & inter-hotel transfers (shared coach)",
       "Free E-SIM & Travel Insurance",
@@ -1452,9 +1455,9 @@
       {
        "title": "Cancellation Policy",
        "items": [
-        "15% chargeable - If cancelled 46+ days from travel",
-        "30% chargeable - If cancelled between 25-45 days from travel",
-        "100% chargeable - If cancelled within 25 days from travel"
+        "15% chargeable: If cancelled 46+ days from travel",
+        "30% chargeable: If cancelled between 25-45 days from travel",
+        "100% chargeable: If cancelled within 25 days from travel"
        ]
       }
      ],
@@ -1572,11 +1575,11 @@
      ],
      "sights": [
       {
-       "name": "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
-       "name": "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
@@ -1648,11 +1651,11 @@
       }
      ],
      "included": [
-      "Non Stop Direct Akasa Air Flights (from Mumbai) (Roundtrip)",
+      "Non-stop Akasa Air Flights from Mumbai, return",
       "3N Phuket, 4 Star Hotel",
       "2N Krabi, Apple a Day (4 Star)",
-      "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
-      "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+      "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
+      "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
       "Phuket City Tour (shared coach)",
       "Airport & inter-hotel transfers (shared coach)",
       "Free E-SIM & Travel Insurance",
@@ -1677,9 +1680,9 @@
       {
        "title": "Cancellation Policy",
        "items": [
-        "15% chargeable - If cancelled 46+ days from travel",
-        "30% chargeable - If cancelled between 25-45 days from travel",
-        "100% chargeable - If cancelled within 25 days from travel"
+        "15% chargeable: If cancelled 46+ days from travel",
+        "30% chargeable: If cancelled between 25-45 days from travel",
+        "100% chargeable: If cancelled within 25 days from travel"
        ]
       }
      ],
@@ -1797,11 +1800,11 @@
      ],
      "sights": [
       {
-       "name": "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
-       "name": "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
@@ -1873,11 +1876,11 @@
       }
      ],
      "included": [
-      "Non Stop Direct Akasa Air Flights (from Mumbai) (Roundtrip)",
+      "Non-stop Akasa Air Flights from Mumbai, return",
       "3N Phuket, Zenseana Resort & Spa (5 Star)",
       "2N Krabi, Grand Mercure Krabi (5 Star)",
-      "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
-      "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+      "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
+      "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
       "Phuket City Tour (shared coach)",
       "Airport & inter-hotel transfers (Private)",
       "Free E-SIM & Travel Insurance",
@@ -1902,9 +1905,9 @@
       {
        "title": "Cancellation Policy",
        "items": [
-        "15% chargeable - If cancelled 46+ days from travel",
-        "30% chargeable - If cancelled between 25-45 days from travel",
-        "100% chargeable - If cancelled within 25 days from travel"
+        "15% chargeable: If cancelled 46+ days from travel",
+        "30% chargeable: If cancelled between 25-45 days from travel",
+        "100% chargeable: If cancelled within 25 days from travel"
        ]
       }
      ],
@@ -2025,6 +2028,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "HKT",
    "airline": "Akasa Air",
    "flightsIncluded": true,
    "features": [
@@ -2071,11 +2075,11 @@
      ],
      "sights": [
       {
-       "name": "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
-       "name": "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+       "name": "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
        "included": true
       },
       {
@@ -2147,11 +2151,11 @@
       }
      ],
      "included": [
-      "Non Stop Direct Akasa Air Flights (from Mumbai) (Roundtrip)",
+      "Non-stop Akasa Air Flights from Mumbai, return",
       "3N Phuket, 4 Star Hotel",
       "2N Krabi, Apple a Day (4 Star)",
-      "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)",
-      "Krabi 4 Island Tour with Lunch (shared coach) (national park fee extra)",
+      "Phi Phi Island Tour with Lunch (shared coach, national park fee extra)",
+      "Krabi 4 Island Tour with Lunch (shared coach, national park fee extra)",
       "Phuket City Tour (shared coach)",
       "Airport & inter-hotel transfers (shared coach)",
       "Free E-SIM & Travel Insurance",
@@ -2176,9 +2180,9 @@
       {
        "title": "Cancellation Policy",
        "items": [
-        "15% chargeable - If cancelled 46+ days from travel",
-        "30% chargeable - If cancelled between 25-45 days from travel",
-        "100% chargeable - If cancelled within 25 days from travel"
+        "15% chargeable: If cancelled 46+ days from travel",
+        "30% chargeable: If cancelled between 25-45 days from travel",
+        "100% chargeable: If cancelled within 25 days from travel"
        ]
       }
      ],
@@ -2251,6 +2255,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "KIX",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -2264,10 +2269,9 @@
    ],
    "group": "Group of 40 people",
    "tourManager": true,
-   "hotelsLine": "4★ Hotels",
+   "hotelsLine": null,
    "description": "A seven-night Japan odyssey beginning in Osaka and closing in Tokyo. Three Osaka days opening with Osaka Castle, Umeda Sky and Dotonbori river cruise; a Kyoto cultural day for Arashiyama Bamboo Grove, Tenryuji, Kinkakuji and Nara; a Shinkansen day-trip west to Hiroshima for the Peace Memorial Park and Miyajima Island with the floating torii gate; a central-Japan night in Shizuoka for Mt Fuji views; then three Tokyo days for Senso-ji, teamLab Planets, Shibuya Crossing, Tokyo Skytree, Kimono Tea Experience and Akihabara. Daily lunches and dinners, English/Hindi tour manager throughout.",
    "highlights": [
-    "Stay in good 4-star hotels across Tokyo, Hamamatsu and Osaka",
     "Mt Fuji + Lake Ashi cruise + Hakone Ropeway from Tokyo",
     "Shinkansen (Economy Reserve) transfer between Hamamatsu and Osaka",
     "Full-day Osaka city tour, Osaka Castle, Umeda Sky and Dotonbori river cruise",
@@ -2298,7 +2302,7 @@
        "hotel": "Holiday Inn Osaka Namba by IHG (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -2307,7 +2311,7 @@
        "hotel": "Daiwa Roynet Hotel Numazu (3 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -2316,7 +2320,7 @@
        "hotel": "Mercure Tokyo Haneda Airport (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -2476,7 +2480,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -2558,6 +2562,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "TYO",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -2611,7 +2616,7 @@
        "hotel": "Mercure Tokyo Hibiya (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -2620,7 +2625,7 @@
        "hotel": "Grand Mercure Lake Hamana Resort & Spa (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -2629,7 +2634,7 @@
        "hotel": "Novotel Nara (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -2900,6 +2905,7 @@
    ],
    "from": "Bengaluru",
    "fromCode": "BLR",
+   "toCode": "NRT",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -2914,21 +2920,21 @@
    "group": "Group of 25 people",
    "tourManager": true,
    "hotelsLine": "3★ Hotels",
-   "description": "A six-night early cherry blossom (Hanami) journey through Japan ex-Bangalore, covering Tokyo, the Mount Fuji region, Hiroshima and Osaka with a day trip to Kyoto. Witness the early-blooming Kawazu cherry blossoms before the main Sakura season, travel on two Shinkansen bullet trains, and explore Senso-ji Temple, Tokyo Skytree, TeamLab Planets, Mt Fuji 5th Station, Oshino Hakkai, Hakone Ropeway and Owakudani Valley, the Peace Memorial Park and Miyajima's floating torii, Kyoto's Arashiyama Bamboo Grove and Kinkaku-ji, and Osaka Castle with Umeda Sky Building. Return Economy flights on Singapore Airlines, premium 3-4 star hotels, Indian meals throughout, Indian tour manager, local guides, Japan tourist visa and travel insurance included.",
+   "description": "A six-night early cherry blossom (Hanami) journey through Japan from Bengaluru, covering Tokyo, the Mount Fuji region, Hiroshima and Osaka with a day trip to Kyoto. Witness the early-blooming Kawazu cherry blossoms before the main Sakura season, travel on two Shinkansen bullet trains, and explore Senso-ji Temple, Tokyo Skytree, TeamLab Planets, Mt Fuji 5th Station, Oshino Hakkai, Hakone Ropeway and Owakudani Valley, the Peace Memorial Park and Miyajima's floating torii, Kyoto's Arashiyama Bamboo Grove and Kinkaku-ji, and Osaka Castle with Umeda Sky Building. Return Economy flights on Singapore Airlines, premium 3-4 star hotels, Indian meals throughout, Indian tour manager, local guides, Japan tourist visa and travel insurance included.",
    "highlights": [
-    "Witness Japan's early-blooming Kawazu Cherry Blossoms - a unique Hanami experience",
+    "Witness Japan's early-blooming Kawazu Cherry Blossoms: a unique Hanami experience",
     "Two Shinkansen bullet train journeys (Mishima-Hiroshima and Hiroshima-Osaka)",
-    "Return Economy flights ex-Bangalore on Singapore Airlines",
-    "Explore Tokyo - Asakusa Senso-ji Temple, Nakamise Street and Tokyo Skytree (350m Deck)",
+    "Return Economy flights from Bengaluru on Singapore Airlines",
+    "Explore Tokyo: Asakusa Senso-ji Temple, Nakamise Street and Tokyo Skytree (350m Deck)",
     "Immersive digital art at TeamLab Planets Tokyo in Toyosu",
     "Scenic Sumida River cruise and the iconic Shibuya Scramble Crossing with Hachiko Statue",
     "Mt Fuji 5th Station (weather permitting) and Oshino Hakkai spring-fed ponds",
     "Hakone Ropeway and Owakudani Valley with its active volcanic terrain",
     "Ferry to Miyajima Island and the floating torii of Itsukushima Shrine",
-    "Hiroshima Peace Memorial Park and Atomic Bomb Dome - landmarks of peace and remembrance",
-    "Kyoto cultural capital - Arashiyama Bamboo Grove and Kinkaku-ji (Golden Pavilion)",
-    "Osaka vibrant districts - Shinsaibashi, Dotonbori, Osaka Castle and Umeda Sky Building",
-    "7 Breakfasts, 7 Lunches and 7 Dinners - Indian vegetarian and non-vegetarian meals throughout",
+    "Hiroshima Peace Memorial Park and Atomic Bomb Dome: landmarks of peace and remembrance",
+    "Kyoto cultural capital: Arashiyama Bamboo Grove and Kinkaku-ji (Golden Pavilion)",
+    "Osaka vibrant districts: Shinsaibashi, Dotonbori, Osaka Castle and Umeda Sky Building",
+    "7 Breakfasts, 7 Lunches and 7 Dinners: Indian vegetarian and non-vegetarian meals throughout",
     "Indian Tour Manager accompanying the group plus local English-speaking guides",
     "Japan tourist visa, travel insurance (up to 69 years) and all tips included",
     "Luggage transfer from Tokyo to Osaka (one bag per person) and 2 x 500ml water bottles per day"
@@ -2952,7 +2958,7 @@
        "hotel": "Mercure Tokyo Haneda Airport (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -2961,7 +2967,7 @@
        "hotel": "Daiwa Roynet Hotel Numazu (3 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -2970,7 +2976,7 @@
        "hotel": "RIHGA Royal Hotel Hiroshima (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -2979,7 +2985,7 @@
        "hotel": "Moxy Osaka Umeda (3 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -2987,7 +2993,7 @@
      "itinerary": [
       {
        "day": "Day 1",
-       "title": "18 Feb - Arrival in Tokyo",
+       "title": "Arrival in Tokyo",
        "paragraphs": [
         "Upon arrival at Narita International Airport, meet your English-speaking guide and begin your Japan Hanami journey. Proceed to the historic Asakusa Senso-ji Temple and explore traditional Nakamise Shopping Street lined with local snacks and souvenirs. Later, enjoy panoramic views of Tokyo from the Tokyo Skytree 350m Observation Deck. Thereafter, transfer to your hotel for check-in. In the evening, enjoy dinner at an Indian restaurant before returning to the hotel.",
         "Overnight: Tokyo (Mercure Tokyo Haneda or similar)"
@@ -2996,16 +3002,16 @@
       },
       {
        "day": "Day 2",
-       "title": "19 Feb - Tokyo City Tour",
+       "title": "Tokyo City Tour",
        "paragraphs": [
-        "After breakfast, meet your guide and proceed for a full-day exploration of Tokyo. Visit the futuristic Odaiba Area before experiencing the immersive digital art installations at TeamLab Planets Tokyo in Toyosu. Enjoy lunch at an Indian restaurant and continue with a scenic Sumida River Cruise. Later, visit the iconic Shibuya Scramble Crossing and the famous Hachiko Statue, followed by free time in Akihabara - Tokyo's renowned electronics and anime district. After dinner at an Indian restaurant, return to the hotel.",
+        "After breakfast, meet your guide and proceed for a full-day exploration of Tokyo. Visit the futuristic Odaiba Area before experiencing the immersive digital art installations at TeamLab Planets Tokyo in Toyosu. Enjoy lunch at an Indian restaurant and continue with a scenic Sumida River Cruise. Later, visit the iconic Shibuya Scramble Crossing and the famous Hachiko Statue, followed by free time in Akihabara, Tokyo's renowned electronics and anime district. After dinner at an Indian restaurant, return to the hotel.",
         "Overnight: Tokyo (Mercure Tokyo Haneda or similar)"
        ],
        "meals": "Breakfast, Lunch, Dinner"
       },
       {
        "day": "Day 3",
-       "title": "20 Feb - Tokyo to Hakone to Numazu",
+       "title": "Tokyo to Hakone to Numazu",
        "paragraphs": [
         "Following breakfast, depart for the Mount Fuji region. Visit the picturesque village of Oshino Hakkai, famous for its crystal-clear spring-fed ponds and traditional Japanese scenery. After lunch at an Indian restaurant, proceed to Mt Fuji 5th Station (weather permitting) to enjoy breathtaking views of Japan's most iconic mountain. Continue to Hakone and experience the Hakone Ropeway, offering spectacular views of the surrounding landscape and volcanic terrain. Visit Owakudani Valley, known for its active volcanic activity and stunning vistas. Thereafter, proceed to Numazu, enjoy dinner at an Indian restaurant and check in to your hotel.",
         "Overnight: Numazu (Daiwa Roynet Hotel Numazu or similar)"
@@ -3014,36 +3020,36 @@
       },
       {
        "day": "Day 4",
-       "title": "21 Feb - Numazu to Kawazu to Hiroshima",
+       "title": "Numazu to Kawazu to Hiroshima",
        "paragraphs": [
-        "After breakfast, proceed to Kawazu - one of Japan's most famous cherry blossom viewing destinations during the early Hanami season. Enjoy the beautiful scenery and seasonal early-blooming Kawazu-zakura blooms before having lunch at an Indian restaurant. Later, transfer to Mishima Station and board the Shinkansen Bullet Train to Hiroshima, experiencing Japan's world-famous high-speed rail network. Upon arrival, enjoy dinner before transferring to your hotel for check-in.",
+        "After breakfast, proceed to Kawazu, one of Japan's most famous cherry blossom viewing destinations during the early Hanami season. Enjoy the beautiful scenery and seasonal early-blooming Kawazu-zakura blooms before having lunch at an Indian restaurant. Later, transfer to Mishima Station and board the Shinkansen Bullet Train to Hiroshima, experiencing Japan's world-famous high-speed rail network. Upon arrival, enjoy dinner before transferring to your hotel for check-in.",
         "Overnight: Hiroshima (Rihga Royal Hotel Hiroshima or similar)"
        ],
        "meals": "Breakfast, Lunch, Dinner"
       },
       {
        "day": "Day 5",
-       "title": "22 Feb - Hiroshima to Miyajima to Osaka",
+       "title": "Hiroshima to Miyajima to Osaka",
        "paragraphs": [
-        "After breakfast, proceed to Miyajima Island via ferry and visit the iconic Itsukushima Shrine renowned for its floating torii gate. Following lunch at an Indian restaurant, visit Hiroshima Peace Memorial Park and the Atomic Bomb Dome - important landmarks dedicated to peace and remembrance. Later, board the Shinkansen Bullet Train to Osaka. Upon arrival, enjoy dinner at an Indian restaurant before checking in to your hotel.",
+        "After breakfast, proceed to Miyajima Island via ferry and visit the iconic Itsukushima Shrine renowned for its floating torii gate. Following lunch at an Indian restaurant, visit Hiroshima Peace Memorial Park and the Atomic Bomb Dome, important landmarks dedicated to peace and remembrance. Later, board the Shinkansen Bullet Train to Osaka. Upon arrival, enjoy dinner at an Indian restaurant before checking in to your hotel.",
         "Overnight: Osaka (Moxy Osaka Umeda or similar)"
        ],
        "meals": "Breakfast, Lunch, Dinner"
       },
       {
        "day": "Day 6",
-       "title": "23 Feb - Osaka to Kyoto to Osaka",
+       "title": "Osaka to Kyoto to Osaka",
        "paragraphs": [
-        "After breakfast, travel to Kyoto - Japan's cultural capital. Visit the enchanting Arashiyama Bamboo Grove where towering bamboo stalks create a unique natural atmosphere. Continue to Kinkaku-ji Temple (Golden Pavilion), one of Kyoto's most celebrated landmarks. Following lunch at an Indian restaurant, return to Osaka and spend time exploring the vibrant shopping and entertainment districts of Shinsaibashi and Dotonbori. Enjoy dinner at an Indian restaurant before returning to your hotel.",
+        "After breakfast, travel to Kyoto, Japan's cultural capital. Visit the enchanting Arashiyama Bamboo Grove where towering bamboo stalks create a unique natural atmosphere. Continue to Kinkaku-ji Temple (Golden Pavilion), one of Kyoto's most celebrated landmarks. Following lunch at an Indian restaurant, return to Osaka and spend time exploring the vibrant shopping and entertainment districts of Shinsaibashi and Dotonbori. Enjoy dinner at an Indian restaurant before returning to your hotel.",
         "Overnight: Osaka (Moxy Osaka Umeda or similar)"
        ],
        "meals": "Breakfast, Lunch, Dinner"
       },
       {
        "day": "Day 7",
-       "title": "24 Feb - Departure from Osaka",
+       "title": "Departure from Osaka",
        "paragraphs": [
-        "After breakfast and hotel check-out, enjoy a final sightseeing tour of Osaka. Visit Osaka Castle - one of Japan's most famous historical landmarks - followed by a visit to the Umeda Sky Building for panoramic city views. Thereafter, transfer privately to Kansai International Airport for your onward flight home, carrying wonderful memories of your Hanami journey in Japan."
+        "After breakfast and hotel check-out, enjoy a final sightseeing tour of Osaka. Visit Osaka Castle, one of Japan's most famous historical landmarks, followed by a visit to the Umeda Sky Building for panoramic city views. Thereafter, transfer privately to Kansai International Airport for your onward flight home, carrying wonderful memories of your Hanami journey in Japan."
        ],
        "meals": "Breakfast, Lunch, Dinner"
       }
@@ -3053,7 +3059,7 @@
       {
        "title": "Throughout the tour",
        "items": [
-        "Return Economy flights on Singapore Airlines ex-Bangalore via Singapore (BLR-SIN-NRT outbound, KIX-SIN-BLR return)",
+        "Return Economy flights on Singapore Airlines from Bengaluru via Singapore (BLR-SIN-NRT outbound, KIX-SIN-BLR return)",
         "7 Breakfasts + 7 Lunches + 7 Dinners"
        ]
       },
@@ -3062,14 +3068,14 @@
        "items": [
         "Arrival transfer from Narita International Airport to Tokyo hotel",
         "Meet and greet by English-speaking local guide on arrival",
-        "Asakusa Senso-ji Temple - historic Buddhist temple in Tokyo",
-        "Nakamise Shopping Street - traditional snacks and souvenirs",
+        "Asakusa Senso-ji Temple: historic Buddhist temple in Tokyo",
+        "Nakamise Shopping Street: traditional snacks and souvenirs",
         "Tokyo Skytree 350m Observation Deck with panoramic city views",
         "Odaiba waterfront entertainment district",
-        "TeamLab Planets Tokyo (Toyosu) - immersive digital art installations",
+        "TeamLab Planets Tokyo (Toyosu): immersive digital art installations",
         "Sumida River scenic cruise",
         "Shibuya Scramble Crossing and Hachiko Statue",
-        "Free time at Akihabara - electronics and anime district",
+        "Free time at Akihabara: electronics and anime district",
         "Breakfast Included",
         "Lunch at an Indian restaurant",
         "Dinner at an Indian restaurant",
@@ -3084,10 +3090,10 @@
        "title": "Shizuoka · 1 night",
        "items": [
         "Private coach transfer Tokyo to Mt Fuji region to Numazu",
-        "Oshino Hakkai village - crystal-clear spring-fed ponds and traditional scenery",
-        "Mt Fuji 5th Station (weather permitting) - breathtaking views of Japan's iconic mountain",
+        "Oshino Hakkai village: crystal-clear spring-fed ponds and traditional scenery",
+        "Mt Fuji 5th Station (weather permitting): breathtaking views of Japan's iconic mountain",
         "Hakone Ropeway with spectacular views of the volcanic landscape",
-        "Owakudani Valley - active volcanic activity and stunning vistas",
+        "Owakudani Valley: active volcanic activity and stunning vistas",
         "Dinner at an Indian restaurant in Numazu"
        ]
       },
@@ -3095,7 +3101,7 @@
        "title": "Hiroshima · 1 night",
        "items": [
         "Private coach transfer Numazu to Kawazu",
-        "Kawazu early-blooming cherry blossom viewing - Japan's famous Hanami destination",
+        "Kawazu early-blooming cherry blossom viewing: Japan's famous Hanami destination",
         "Transfer to Mishima Station",
         "Shinkansen Bullet Train Mishima to Hiroshima (2nd Class Reserved Seat)",
         "Dinner on arrival in Hiroshima",
@@ -3108,39 +3114,39 @@
         "Ferry transfer to Miyajima Island",
         "Itsukushima Shrine with famous floating torii gate",
         "Hiroshima Peace Memorial Park",
-        "Atomic Bomb Dome - landmark of peace and remembrance",
+        "Atomic Bomb Dome: landmark of peace and remembrance",
         "Shinkansen Bullet Train Hiroshima to Osaka (2nd Class Reserved Seat)",
         "Private coach day trip Osaka to Kyoto",
-        "Arashiyama Bamboo Grove - towering bamboo stalks forming a natural corridor",
-        "Kinkaku-ji Temple (Golden Pavilion) - UNESCO World Heritage Zen temple",
-        "Shinsaibashi shopping district - vibrant Osaka retail area",
-        "Dotonbori entertainment district - nightlife and street food",
-        "Osaka Castle - one of Japan's most famous historical landmarks",
+        "Arashiyama Bamboo Grove: towering bamboo stalks forming a natural corridor",
+        "Kinkaku-ji Temple (Golden Pavilion): UNESCO World Heritage Zen temple",
+        "Shinsaibashi shopping district: vibrant Osaka retail area",
+        "Dotonbori entertainment district: nightlife and street food",
+        "Osaka Castle: one of Japan's most famous historical landmarks",
         "Umeda Sky Building Floating Garden Observatory with panoramic city views",
         "Private departure transfer to Kansai International Airport",
         "Breakfast Included (2 days)",
-        "Lunch at an Indian restaurant (3 days - Miyajima, Kyoto, Osaka departure)",
-        "Dinner at an Indian restaurant (3 days - Osaka arrival, Osaka city, Osaka departure)"
+        "Lunch at an Indian restaurant (3 days: Miyajima, Kyoto, Osaka departure)",
+        "Dinner at an Indian restaurant (3 days: Osaka arrival, Osaka city, Osaka departure)"
        ]
       }
      ],
      "excluded": [
       "5% GST and 2% TCS on the total invoice amount",
       "Insurance difference as applicable above the age of 69 years",
-      "Any expenses of a personal nature - telephone calls, laundry, porterage, mineral water beyond included, or any other services not mentioned above",
+      "Any expenses of a personal nature: telephone calls, laundry, porterage, mineral water beyond included, or any other services not mentioned above",
       "Excess baggage charges and meals other than those mentioned in the program",
       "Cost of extension of the validity of air tickets",
       "Any increase in airfare, airport taxes, fuel surcharges or government levies post-booking",
       "Fluctuations in foreign exchange rate leading to a rise in land arrangement costs prior to departure",
       "Pre or post-tour hotel accommodation and services not included in the itinerary",
       "Charges for optional activities, excursions or services not mentioned in the itinerary",
-      "For direct joiners - flights and airport transfers are not included and must be arranged independently",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself",
       "Any services not explicitly mentioned in the inclusions"
      ],
      "policy": [],
      "flights": [],
      "flightNote": [
-      "Return Economy flights on Singapore Airlines ex-Bangalore via Singapore (BLR-SIN-NRT outbound, KIX-SIN-BLR return)"
+      "Return Economy flights on Singapore Airlines from Bengaluru via Singapore (BLR-SIN-NRT outbound, KIX-SIN-BLR return)"
      ],
      "features": [
       "Flights Included",
@@ -3198,6 +3204,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "TYO",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -3211,10 +3218,9 @@
    ],
    "group": "Group of 40 people",
    "tourManager": true,
-   "hotelsLine": "4★ Hotels",
+   "hotelsLine": null,
    "description": "A nine-night Japan odyssey weaving Tokyo, the sacred slopes of Mt Fuji, the medieval fortress of Matsumoto, the snow-wall drama of the Tateyama Kurobe Alpine Route, the thatched-roof UNESCO village of Shirakawa-go, and three Osaka days closing with Kyoto. Three days in Tokyo for Skytree, teamLab Planets, Ashikaga Flower Park and the Kuranomachi canal boats; a night in Hakone with Owakudani Valley, Hakone Ropeway and Lake Ashi cruise; the Snow Walls of Yuki-no-Otani on the Alpine Route; Shirakawa-go gassho farmhouses; the SCMaglev & Railway Park; three Osaka nights for Osaka Castle, Umeda Sky and a Kyoto day with Arashiyama Bamboo Grove, Kinkakuji and Fushimi Inari.",
    "highlights": [
-    "Stay in 4-star hotels across Tokyo, Hakone, Matsumoto, Toyama and Osaka",
     "Ashikaga Flower Park, the wisteria tunnel voted one of the world's most beautiful spring sights",
     "Tokyo Skytree 350m + Senso-ji Temple + teamLab Planets Toyosu + Akihabara Electric Town",
     "Mt Fuji 5th Station + Oshino Hakkai spring village + Hakone Ropeway + Lake Ashi cruise",
@@ -3250,7 +3256,7 @@
        "hotel": "Mercure Tokyo Hibiya (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -3259,7 +3265,7 @@
        "hotel": "The Prince Hakone Lake Ashinoko (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -3268,7 +3274,7 @@
        "hotel": "Hotel Buena Vista (3 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -3277,7 +3283,7 @@
        "hotel": "ANA Crowne Plaza Toyama by IHG (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -3286,7 +3292,7 @@
        "hotel": "Aloft by Marriott Osaka Umeda (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -3480,7 +3486,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
      ],
@@ -3577,6 +3583,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "KIX",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -3590,7 +3597,7 @@
    ],
    "group": "Group of 40 people",
    "tourManager": true,
-   "hotelsLine": "4★ Hotels",
+   "hotelsLine": null,
    "description": "A seven-night fixed-departure Japan tour from Osaka taking in Kyoto's cultural heart, Osaka's urban energy, Hiroshima's Miyajima Island with its iconic floating torii gate and the Peace Memorial Park, the Mt. Fuji region via Hakone Ropeway and Oshino Hakkai, and three full days in Tokyo covering Asakusa Senso-ji, Tokyo Skytree, teamLab Planets, Shibuya Scramble Crossing, Akihabara and the cherry blossoms at Chidorigafuchi. Includes two Shinkansen bullet train legs (Shin-Osaka → Hiroshima and Hiroshima → Mishima), Indian meals throughout, Indian Tour Manager accompanying the group, and return flights on Singapore Airlines.",
    "highlights": [
     "7 nights' accommodation, 3 nights in Osaka, 1 night in Shizuoka and 3 nights in Tokyo",
@@ -3625,7 +3632,7 @@
        "hotel": "Holiday Inn & Suites Shin Osaka by IHG (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -3634,7 +3641,7 @@
        "hotel": "Daiwa Roynet Hotel Numazu (3 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -3643,7 +3650,7 @@
        "hotel": "Mercure Tokyo Haneda Airport (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -3913,6 +3920,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "TYO",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -3960,7 +3968,7 @@
        "hotel": "Mercure Tokyo Hibiya (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -3969,7 +3977,7 @@
        "hotel": "The Prince Hakone Lake Ashinoko (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -3978,7 +3986,7 @@
        "hotel": "Aloft by Marriott Osaka Umeda (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -4201,6 +4209,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "ROM",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -4265,7 +4274,7 @@
        "hotel": "Hotel Pineta Palace (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -4274,7 +4283,7 @@
        "hotel": "Hotel Park (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -4283,7 +4292,7 @@
        "hotel": "Zeus Essence Dolce by Wyndham Milan Malpensa (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -4292,7 +4301,7 @@
        "hotel": "Hilton Garden Inn Zurich Limmattal (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -4301,7 +4310,7 @@
        "hotel": "Hotel Continental (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -4432,7 +4441,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -4970,6 +4979,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "ZRH",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -5033,7 +5043,7 @@
        "hotel": "Hilton Garden Inn Zurich Limmattal (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -5042,7 +5052,7 @@
        "hotel": "Hotel Continental (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -5051,7 +5061,7 @@
        "hotel": "City Residence Paris CDG Airport (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -5060,7 +5070,7 @@
        "hotel": "Hotel Twenty-Three Amsterdam Airport (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -5205,7 +5215,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -5415,6 +5425,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "ROM",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -5480,7 +5491,7 @@
        "hotel": "Hotel Pineta Palace (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -5489,7 +5500,7 @@
        "hotel": "Hotel Park (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -5498,7 +5509,7 @@
        "hotel": "Zeus Essence Dolce by Wyndham Milan Malpensa (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -5507,7 +5518,7 @@
        "hotel": "Hilton Garden Inn Zurich Limmattal (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -5516,7 +5527,7 @@
        "hotel": "Hotel Continental (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -5525,7 +5536,7 @@
        "hotel": "City Residence Paris CDG Airport (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -5534,7 +5545,7 @@
        "hotel": "Hotel Twenty-Three Amsterdam Airport (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -5727,7 +5738,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -5961,6 +5972,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "LON",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -6024,7 +6036,7 @@
        "hotel": "Copthorne Hotel Slough-Windsor (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6033,7 +6045,7 @@
        "hotel": "Mercure Paris Roissy Charles de Gaulle (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6042,7 +6054,7 @@
        "hotel": "Hampton by Hilton Amsterdam Airport Schiphol (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6051,7 +6063,7 @@
        "hotel": "Crowne Plaza Frankfurt Congress Hotel by IHG (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6060,7 +6072,7 @@
        "hotel": "Radisson Hotel & Suites Zurich (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6069,7 +6081,7 @@
        "hotel": "Hotel Alpenkönig (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6078,7 +6090,7 @@
        "hotel": "Hotel De La Ville (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6087,7 +6099,7 @@
        "hotel": "Hotel Park (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6096,7 +6108,7 @@
        "hotel": "Simon Hotel Aprilia (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -6206,7 +6218,7 @@
       },
       {
        "day": "Day 8",
-       "title": "Amsterdam Sightseeing, Keukenhof or Madurodam & Canal Cruise - Drive to Frankfurt via Cologne",
+       "title": "Amsterdam Sightseeing, Keukenhof or Madurodam & Canal Cruise: Drive to Frankfurt via Cologne",
        "paragraphs": [
         "After breakfast, check out and begin your day exploring the wonderful attractions of the Netherlands, a country famous for its picturesque canals, colourful flowers and charming historic towns.",
         "During the spring flowering season, visit the magnificent Keukenhof Gardens, one of the world's most celebrated flower gardens.",
@@ -6225,7 +6237,7 @@
       },
       {
        "day": "Day 9",
-       "title": "The Black Forest & Rhine Falls (including Boat Ride) - Enter Switzerland",
+       "title": "The Black Forest & Rhine Falls (including Boat Ride): Enter Switzerland",
        "paragraphs": [
         "After breakfast, travel through the region's scenic landscapes, characterised by dense woodlands, charming settlements and beautiful countryside.",
         "Continue through Germany's enchanting Black Forest, famous for its dense woodlands and charming villages, and enjoy a live demonstration of the region's traditional cuckoo clocks.",
@@ -6438,7 +6450,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -6596,6 +6608,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "ROM",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -6662,7 +6675,7 @@
        "hotel": "Hotel Pineta Palace (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6671,7 +6684,7 @@
        "hotel": "Hotel Park (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6680,7 +6693,7 @@
        "hotel": "Zeus Essence Dolce by Wyndham Milan Malpensa (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6689,7 +6702,7 @@
        "hotel": "Hilton Garden Inn Zurich Limmattal (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6698,7 +6711,7 @@
        "hotel": "Hotel Continental (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -6707,7 +6720,7 @@
        "hotel": "City Residence Paris CDG Airport (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -6874,7 +6887,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -7476,6 +7489,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "BCN",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -7538,7 +7552,7 @@
        "hotel": "Holiday Inn Barcelona-Sant Cugat by IHG (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -7547,7 +7561,7 @@
        "hotel": "Hotel Eurostars Acteón (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -7556,7 +7570,7 @@
        "hotel": "Exe Gran Hotel Solúcar (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -7565,7 +7579,7 @@
        "hotel": "Eurostars Lisboa Parque (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -7574,7 +7588,7 @@
        "hotel": "TRYP by Wyndham Porto Expo Hotel (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -7583,7 +7597,7 @@
        "hotel": "Crisol Regio (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -7592,7 +7606,7 @@
        "hotel": "Hotel Exe Plaza (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -7801,7 +7815,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -7999,6 +8013,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "MAD",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -8061,7 +8076,7 @@
        "hotel": "Hotel Exe Plaza (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -8070,7 +8085,7 @@
        "hotel": "Exe Gran Hotel Solúcar (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -8079,7 +8094,7 @@
        "hotel": "Hotel Granada by Pierre & Vacances (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -8088,7 +8103,7 @@
        "hotel": "Hotel Eurostars Acteón (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -8097,7 +8112,7 @@
        "hotel": "Holiday Inn Barcelona-Sant Cugat by IHG (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -8105,7 +8120,7 @@
      "itinerary": [
       {
        "day": "Day 1",
-       "title": "Arrival in Madrid - Your Spanish Story Begins",
+       "title": "Arrival in Madrid: Your Spanish Story Begins",
        "paragraphs": [
         "Welcome to Spain. Upon arrival at Madrid airport, meet your Tour Manager and begin your Spanish adventure with a comfortable transfer to the hotel.",
         "Madrid, the vibrant capital of Spain, effortlessly combines royal grandeur, lively plazas and a world-famous tapas culture. As you drive through the city, catch glimpses of elegant boulevards, historic buildings and bustling neighbourhoods that make Madrid one of Europe's most captivating capitals.",
@@ -8115,7 +8130,7 @@
       },
       {
        "day": "Day 2",
-       "title": "Royal Madrid - Palace, Plaza Mayor & the Prado Museum",
+       "title": "Royal Madrid: Palace, Plaza Mayor & the Prado Museum",
        "paragraphs": [
         "After breakfast, discover the timeless elegance of Madrid on a guided city tour. Admire the majestic Royal Palace from outside, one of Europe's grandest royal residences, before continuing to the elegant Plaza Mayor, surrounded by centuries-old arcades and vibrant cafés.",
         "Visit the bustling Puerta del Sol, the symbolic heart of Spain, where history and modern city life come together. The highlight of the day is the world-renowned Prado Museum, home to masterpieces by Velázquez, Goya and El Greco, whose works have shaped Spanish art for centuries.",
@@ -8245,7 +8260,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -8447,6 +8462,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "MUC",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -8460,10 +8476,9 @@
    ],
    "group": "Group of 40 people",
    "tourManager": true,
-   "hotelsLine": "4★ Hotels",
+   "hotelsLine": null,
    "description": "Seven nights of Alpine and Austrian classics. Start in Munich, cross the Alps to Innsbruck for the Swarovski Crystal Museum, then to Salzburg, Mirabell Garden, the Old Town, day trips to Krimml Waterfalls, Hallstatt, and Zell am See. End in Vienna with Schönbrunn Palace, Belvedere, and the historic city core. Daily Indian dinners and continental breakfasts.",
    "highlights": [
-    "7 Nights in 4-Star Hotels",
     "7 Breakfasts, 6 Lunches & 7 Dinners",
     "Indian Meals, Veg, Non-Veg & Jain",
     "Luxury AC Coach Throughout",
@@ -8508,7 +8523,7 @@
        "hotel": "Tulip Inn München Messe (3 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -8517,7 +8532,7 @@
        "hotel": "Hotel Alpenkönig (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -8526,7 +8541,7 @@
        "hotel": "Numa Salzburg Vogelweider (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -8535,7 +8550,7 @@
        "hotel": "Rainers Hotel Vienna (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -8679,7 +8694,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -8969,6 +8984,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "VIE",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -8985,7 +9001,6 @@
    "hotelsLine": "3★ Hotels",
    "description": "Seven nights across the imperial capitals of Central Europe. Explore Vienna's Schönbrunn Palace and Belvedere, cross into Budapest for the Hungarian Parliament and an evening Danube cruise, then discover Prague, Charles Bridge, Prague Castle, the Vltava River, with an orientation of Bratislava en route. End with an evening in Munich. Daily Indian dinners and continental breakfasts, luxury AC coach, English/Hindi tour manager.",
    "highlights": [
-    "7 Nights in 4-Star Hotels",
     "7 Breakfasts, 6 Lunches & 7 Dinners",
     "Indian Meals, Veg, Non-Veg & Jain",
     "Luxury AC Coach Throughout",
@@ -9030,7 +9045,7 @@
        "hotel": "Rainers Hotel Vienna (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -9039,7 +9054,7 @@
        "hotel": "Leonardo Hotel Budapest (3 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -9048,7 +9063,7 @@
        "hotel": "Hotel Duo & Wellness (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -9057,7 +9072,7 @@
        "hotel": "Tulip Inn München Messe (3 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -9200,7 +9215,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -9494,6 +9509,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "LON",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -9558,7 +9574,7 @@
        "hotel": "Copthorne Hotel Slough-Windsor (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -9567,7 +9583,7 @@
        "hotel": "The Alan (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -9576,7 +9592,7 @@
        "hotel": "Sandman Signature Glasgow Hotel (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -9585,7 +9601,7 @@
        "hotel": "Mercure Birmingham West Hotel (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -9594,7 +9610,7 @@
        "hotel": "Moxy Slough (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -9604,7 +9620,7 @@
        "day": "Day 1",
        "title": "Fly into London, the financial, political and cultural heart of Britain.",
        "paragraphs": [
-        "Welcome to London - capital of England and United Kingdom. On arrival, you will be met by your Tour Manager/Local Representative outside the customs area, who will welcome you and take you to your hotel (Check-in time is after 3.00 pm). Overnight in London."
+        "Welcome to London, capital of England and United Kingdom. On arrival, you will be met by your Tour Manager/Local Representative outside the customs area, who will welcome you and take you to your hotel (Check-in time is after 3.00 pm). Overnight in London."
        ],
        "meals": "Packed Dinner"
       },
@@ -9631,7 +9647,7 @@
        "day": "Day 4",
        "title": "From Manchester on towards scenic drive north to the Lake District along with cruise on Lake Windermere & Glasgow Scottish Whiskey Experience",
        "paragraphs": [
-        "Devote the day to a scenic wonderland of mountains and tranquil waters - inspiration to a host of English poets. Appreciate the scenic beauty of the English Lake District on a relaxing cruise on Lake Windermere admiring the magnificent views of rugged mountains, secluded bays and wooded islands. After the cruise we head over to Glasgow! With a population of 600,000 people, Glasgow is Scotland’s largest city, and the fifth most-visited city in the United Kingdom. Proceed your journey through meadows of beautiful classic capital of Scotland, where we do a Panoramic city tour of Glasgow with Glasgow Cathedral, George Square, St Vincent Place. Our day ends by visiting a local Distillery in Glasgow where we enjoy the Scottish Whiskey Experience.",
+        "Devote the day to a scenic wonderland of mountains and tranquil waters, inspiration to a host of English poets. Appreciate the scenic beauty of the English Lake District on a relaxing cruise on Lake Windermere admiring the magnificent views of rugged mountains, secluded bays and wooded islands. After the cruise we head over to Glasgow! With a population of 600,000 people, Glasgow is Scotland’s largest city, and the fifth most-visited city in the United Kingdom. Proceed your journey through meadows of beautiful classic capital of Scotland, where we do a Panoramic city tour of Glasgow with Glasgow Cathedral, George Square, St Vincent Place. Our day ends by visiting a local Distillery in Glasgow where we enjoy the Scottish Whiskey Experience.",
         "Overnight Stay in Glasgow."
        ],
        "meals": "Breakfast, Lunch and Dinner"
@@ -9660,7 +9676,7 @@
       },
       {
        "day": "Day 7",
-       "title": "Spend time shopping at the Bicester Village - Transfer to London",
+       "title": "Spend time shopping at the Bicester Village: Transfer to London",
        "paragraphs": [
         "Today we check out and leave back for London.",
         "We visit Bicester Village outside London to do some shopping. Once you arrive, enjoy plenty of time to explore the high-end boutiques and designer stores, all offering incredible discounts on top brands. The shops are arranged in a quaint village-themed layout, away from the hustle and bustle of the city.",
@@ -9746,7 +9762,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -9896,6 +9912,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "ZRH",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -9957,7 +9974,7 @@
        "hotel": "Novotel Zurich Airport Messe (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -9966,7 +9983,7 @@
        "hotel": "Novotel Lausanne Bussigny (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -9975,7 +9992,7 @@
        "hotel": "Mercure Paris Roissy Charles de Gaulle (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -10077,8 +10094,8 @@
       {
        "title": "Lausanne · 1 night",
        "items": [
-        "Lake Geneva Cruise - Sail from Lausanne to Montreux Through Alpine Scenery",
-        "Chillon Castle - Explore a Medieval Fortress on the Shores of Lake Geneva"
+        "Lake Geneva Cruise: Sail from Lausanne to Montreux Through Alpine Scenery",
+        "Chillon Castle: Explore a Medieval Fortress on the Shores of Lake Geneva"
        ]
       },
       {
@@ -10104,7 +10121,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -10706,6 +10723,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "PAR",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -10772,7 +10790,7 @@
        "hotel": "Mercure Paris Roissy Charles de Gaulle (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -10781,7 +10799,7 @@
        "hotel": "OZO Hotels Arena Amsterdam (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -10790,7 +10808,7 @@
        "hotel": "IntercityHotel Frankfurt Airport Terminal 3 (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -10799,7 +10817,7 @@
        "hotel": "Novotel Zurich Airport Messe (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -10846,7 +10864,7 @@
       },
       {
        "day": "Day 5",
-       "title": "Amsterdam Blooms - Keukenhof or Madurodam & a Canal Cruise",
+       "title": "Amsterdam Blooms: Keukenhof or Madurodam & a Canal Cruise",
        "paragraphs": [
         "After breakfast, experience the very best of Holland. Visit the world-famous Keukenhof Gardens, Europe's floral paradise, where millions of tulips and seasonal flowers transform the landscape into a spectacular display of colour. If Keukenhof is closed, enjoy a visit to Madurodam, the fascinating miniature park showcasing the Netherlands’ most iconic landmarks and attractions.",
         "Later, enjoy a relaxing glass-roof canal cruise through historic Amsterdam, passing elegant merchant houses and picturesque waterways before continuing onwards to Frankfurt for the night."
@@ -10911,7 +10929,7 @@
         "Glide beneath the city's storied bridges on a scenic Seine river cruise past Notre Dame and the Louvre",
         "Daily Breakfast, Lunch and Dinner Included",
         "Schengen Tourist Visa (including visa fees)",
-        "City Permits and Parking Included - Paris",
+        "City Permits and Parking Included: Paris",
         "Louvre Museum experience, discover world-famous masterpieces and centuries of art and history.",
         "Optional Disneyland Paris experience, step into a world of magic, adventure and unforgettable Disney moments."
        ]
@@ -10958,7 +10976,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -11560,6 +11578,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "LON",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -11626,7 +11645,7 @@
        "hotel": "Holiday Inn Slough",
        "room": "Windsor by IHG (4 Star, or similar), Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -11635,7 +11654,7 @@
        "hotel": "Mercure Paris Roissy Charles de Gaulle (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -11644,7 +11663,7 @@
        "hotel": "OZO Hotels Arena Amsterdam (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -11653,7 +11672,7 @@
        "hotel": "IntercityHotel Frankfurt Airport Terminal 3 (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -11662,7 +11681,7 @@
        "hotel": "Novotel Zurich Airport Messe (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -11739,7 +11758,7 @@
       },
       {
        "day": "Day 8",
-       "title": "Amsterdam Blooms - Keukenhof or Madurodam & a Canal Cruise",
+       "title": "Amsterdam Blooms: Keukenhof or Madurodam & a Canal Cruise",
        "paragraphs": [
         "After breakfast, experience the very best of Holland. Visit the world-famous Keukenhof Gardens, Europe's floral paradise, where millions of tulips and seasonal flowers transform the landscape into a spectacular display of colour. If Keukenhof is closed, enjoy a visit to Madurodam, the fascinating miniature park showcasing the Netherlands’ most iconic landmarks and attractions.",
         "Later, enjoy a relaxing glass-roof canal cruise through historic Amsterdam, passing elegant merchant houses and picturesque waterways before continuing onwards to Frankfurt for the night."
@@ -11821,7 +11840,7 @@
         "Glide beneath the city's storied bridges on a scenic Seine river cruise past Notre Dame and the Louvre",
         "Seamless Calais-to-Paris transfer, step off Le Ferry, step onto your coach",
         "Schengen Tourist Visa (including visa fees)",
-        "City Permits and Parking Included - Paris",
+        "City Permits and Parking Included: Paris",
         "Multi-day private coach across the Europe- no hunting for taxis, no schlepping luggage",
         "Louvre Museum experience, discover world-famous masterpieces and centuries of art and history.",
         "Optional Disneyland Paris experience, step into a world of magic, adventure and unforgettable Disney moments."
@@ -11869,7 +11888,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -12211,6 +12230,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "PAR",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -12277,7 +12297,7 @@
        "hotel": "Mercure Paris Roissy Charles de Gaulle (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -12286,7 +12306,7 @@
        "hotel": "OZO Hotels Arena Amsterdam (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -12295,7 +12315,7 @@
        "hotel": "IntercityHotel Frankfurt Airport Terminal 3 (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -12304,7 +12324,7 @@
        "hotel": "Novotel Zurich Airport Messe (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -12313,7 +12333,7 @@
        "hotel": "Hotel Alpenkönig (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -12322,7 +12342,7 @@
        "hotel": "Hotel De La Ville (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -12331,7 +12351,7 @@
        "hotel": "Hotel Park (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -12340,7 +12360,7 @@
        "hotel": "Warmthotel (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -12388,7 +12408,7 @@
       },
       {
        "day": "Day 5",
-       "title": "Amsterdam Blooms - Keukenhof or Madurodam & a Canal Cruise",
+       "title": "Amsterdam Blooms: Keukenhof or Madurodam & a Canal Cruise",
        "paragraphs": [
         "After breakfast, experience the very best of Holland. Visit the world-famous Keukenhof Gardens, Europe's floral paradise, where millions of tulips and seasonal flowers transform the landscape into a spectacular display of colour. If Keukenhof is closed, enjoy a visit to Madurodam, the fascinating miniature park showcasing the Netherlands’ most iconic landmarks and attractions.",
         "Later, enjoy a relaxing glass-roof canal cruise through historic Amsterdam, passing elegant merchant houses and picturesque waterways before continuing onwards to Frankfurt for the night."
@@ -12397,7 +12417,7 @@
       },
       {
        "day": "Day 6",
-       "title": "Travel To The Heart Of The Black Forest And Visit Switzerland’s Largest Waterfall - The Rhine Falls",
+       "title": "Travel To The Heart Of The Black Forest And Visit Switzerland’s Largest Waterfall: The Rhine Falls",
        "paragraphs": [
         "After enjoying a hearty breakfast, we check out and begin our scenic journey toward the Black Forest region of Germany, famed for its dense woodlands, charming villages, and timeless folklore. As we drive through winding forest roads surrounded by towering pines and firs, you’ll feel as if you’ve stepped into the pages of a fairy tale.",
         "En route, we visit a local cuckoo clock workshop, where you can witness skilled craftsmen creating intricate timepieces using traditional techniques passed down through generations. This is also the perfect place to pick up an authentic Black Forest souvenir. Relax with a warm beverage and soak in the serene beauty of this picturesque region, known for its tranquil atmosphere and postcard-perfect settings.",
@@ -12408,7 +12428,7 @@
       },
       {
        "day": "Day 7",
-       "title": "World’s First Rotating Cable Car Rotair Up Mt. Titlis Peak At 3,020m - Orientation Tour of Lucerne",
+       "title": "World’s First Rotating Cable Car Rotair Up Mt. Titlis Peak At 3,020m, Orientation Tour of Lucerne",
        "paragraphs": [
         "After breakfast, get ready for a thrilling alpine experience as we head to the mountain village of Engelberg. From here, enjoy a series of cable car rides leading up to the spectacular Mt. Titlis, culminating in the breathtaking Rotair, the world’s first revolving cable car. At 3,020 meters above sea level, soak in stunning 360-degree views of snow-covered peaks, deep crevasses, and glistening glaciers.",
         "Test your nerves with a walk on the Cliff Walk, Europe’s highest suspension bridge, perched along the edge of Mt. Titlis, an unforgettable experience!",
@@ -12504,7 +12524,7 @@
         "Daily Breakfast, Lunch and Dinner Included",
         "Schengen Tourist Visa (including visa fees)",
         "Standard Travel Insurance Included",
-        "City Permits and Parking Included - Paris",
+        "City Permits and Parking Included: Paris",
         "Louvre Museum experience, discover world-famous masterpieces and centuries of art and history.",
         "Optional Disneyland Paris experience, step into a world of magic, adventure and unforgettable Disney moments."
        ]
@@ -12553,7 +12573,7 @@
         "Arrive at St. Mark's Square by private boat, Venice rising from the water like a mirage of domes and palazzos",
         "Drift through the hidden back-canals of Venice on a classic Venetian gondola, oars dipping in rhythm, the water lapping at ancient stone",
         "Free time to lose yourself in the maze of Venice's alleys, cicchetti bars and secret piazzas",
-        "City Permits and Parking Included - Venice"
+        "City Permits and Parking Included: Venice"
        ]
       },
       {
@@ -12562,7 +12582,7 @@
         "The classic tilted photo at the Leaning Tower of Pisa, the wonder of the world you have to see to believe",
         "Stand in the Piazza dei Miracoli, the aptly named “Square of Miracles”, where Cathedral, Baptistery and Tower rise from a green lawn",
         "A guided city tour of Florence, cradle of the Renaissance, home of the Duomo, the Uffizi and Michelangelo's David",
-        "City Permits and Parking Included - Pisa and Florence"
+        "City Permits and Parking Included: Pisa and Florence"
        ]
       },
       {
@@ -12571,7 +12591,7 @@
         "Stand at the mighty Colosseum and the Roman Forum, where the empire that shaped the modern world played out",
         "Step inside St. Peter's Basilica, the largest church in Christendom, crowned by Michelangelo's soaring dome",
         "Toss a coin over your shoulder into the Trevi Fountain, legend says it guarantees your return to Rome",
-        "City Permits and Parking Included - Rome"
+        "City Permits and Parking Included: Rome"
        ]
       }
      ],
@@ -12586,7 +12606,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -13200,6 +13220,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "LON",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -13266,7 +13287,7 @@
        "hotel": "Holiday Inn Slough",
        "room": "Windsor by IHG (4 Star, or similar), Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -13275,7 +13296,7 @@
        "hotel": "Mercure Paris Roissy Charles de Gaulle (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -13284,7 +13305,7 @@
        "hotel": "OZO Hotels Arena Amsterdam (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -13293,7 +13314,7 @@
        "hotel": "IntercityHotel Frankfurt Airport Terminal 3 (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -13302,7 +13323,7 @@
        "hotel": "Novotel Zurich Airport Messe (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -13311,7 +13332,7 @@
        "hotel": "Hotel Alpenkönig (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -13320,7 +13341,7 @@
        "hotel": "Hotel De La Ville (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -13329,7 +13350,7 @@
        "hotel": "Hotel Park (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -13338,7 +13359,7 @@
        "hotel": "Warmthotel (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -13415,7 +13436,7 @@
       },
       {
        "day": "Day 8",
-       "title": "Amsterdam Blooms - Keukenhof or Madurodam & a Canal Cruise",
+       "title": "Amsterdam Blooms: Keukenhof or Madurodam & a Canal Cruise",
        "paragraphs": [
         "After breakfast, experience the very best of Holland. Visit the world-famous Keukenhof Gardens, Europe's floral paradise, where millions of tulips and seasonal flowers transform the landscape into a spectacular display of colour. If Keukenhof is closed, enjoy a visit to Madurodam, the fascinating miniature park showcasing the Netherlands’ most iconic landmarks and attractions.",
         "Later, enjoy a relaxing glass-roof canal cruise through historic Amsterdam, passing elegant merchant houses and picturesque waterways before continuing onwards to Frankfurt for the night."
@@ -13585,7 +13606,7 @@
         "Arrive at St. Mark's Square by private boat, Venice rising from the water like a mirage of domes and palazzos",
         "Drift through the hidden back-canals of Venice on a classic Venetian gondola, oars dipping in rhythm, the water lapping at ancient stone",
         "Free time to lose yourself in the maze of Venice's alleys, cicchetti bars and secret piazzas",
-        "City Permits and Parking Included - Venice"
+        "City Permits and Parking Included: Venice"
        ]
       },
       {
@@ -13594,7 +13615,7 @@
         "The classic tilted photo at the Leaning Tower of Pisa, the wonder of the world you have to see to believe",
         "Stand in the Piazza dei Miracoli, the aptly named “Square of Miracles”, where Cathedral, Baptistery and Tower rise from a green lawn",
         "A guided city tour of Florence, cradle of the Renaissance, home of the Duomo, the Uffizi and Michelangelo's David",
-        "City Permits and Parking Included - Pisa and Florence"
+        "City Permits and Parking Included: Pisa and Florence"
        ]
       },
       {
@@ -13603,7 +13624,7 @@
         "Stand at the mighty Colosseum and the Roman Forum, where the empire that shaped the modern world played out",
         "Step inside St. Peter's Basilica, the largest church in Christendom, crowned by Michelangelo's soaring dome",
         "Toss a coin over your shoulder into the Trevi Fountain, legend says it guarantees your return to Rome",
-        "City Permits and Parking Included - Rome"
+        "City Permits and Parking Included: Rome"
        ]
       }
      ],
@@ -13618,7 +13639,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -13942,7 +13963,7 @@
      "nights": 1
     },
     {
-     "city": "Halong Bay",
+     "city": "Ha Long Bay",
      "nights": 1
     },
     {
@@ -13960,6 +13981,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "HAN",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -13972,7 +13994,7 @@
    ],
    "group": "Group of 20 people",
    "tourManager": false,
-   "hotelsLine": "4★ Hotels",
+   "hotelsLine": null,
    "description": "Experience Vietnam’s diverse charm, from the cultural streets of Hanoi to the vibrant energy of Ho Chi Minh City. Sail through the limestone landscapes of Ha Long Bay, admire the Golden Bridge at Ba Na Hills and explore the lantern-lit streets of Hoi An. Enjoy exciting island adventures in Phu Quoc, including Vinpearl Safari, VinWonders and a Four Island excursion. Discover the historic Cu Chi Tunnels and scenic Mekong Delta, completing your journey with unforgettable experiences across Vietnam.",
    "highlights": [
     "To and fro airfare included (Mumbai to Hanoi & Ho Chi Minh to Mumbai)",
@@ -14013,16 +14035,16 @@
        "hotel": "Chalcedony Grand Hotel (4 Star, or similar)",
        "room": "Deluxe City View Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
-       "city": "Halong Bay",
+       "city": "Ha Long Bay",
        "nights": 1,
        "hotel": "Amanda Cruise Halong (4 Star, or similar)",
        "room": "Deluxe Ocean View Room",
        "meals": [
-        "Meals Included - Breakfast, Lunch, Dinner"
+        "Meals Included: Breakfast, Lunch, Dinner"
        ]
       },
       {
@@ -14031,7 +14053,7 @@
        "hotel": "The Code Hotel & Spa (4 Star, or similar)",
        "room": "Premier Sea View Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -14040,7 +14062,7 @@
        "hotel": "Night Sea Hotel (3 Star, or similar)",
        "room": "Deluxe Garden View Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -14049,7 +14071,7 @@
        "hotel": "Muong Thanh Luxury Saigon Hotel (4 Star, or similar)",
        "room": "Deluxe Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -14068,11 +14090,11 @@
       },
       {
        "day": "Day 2",
-       "title": "Transfer from Hanoi to Halong Bay, Overnight Cruise Experience",
+       "title": "Transfer from Hanoi to Ha Long Bay, Overnight Cruise Experience",
        "paragraphs": [
         "Start your morning with breakfast at the hotel before checking out and meeting your private transfer to Ha Long Bay (no guide included). Upon reaching the cruise port, step into the waiting lounge where you will receive a warm welcome and complete your cruise check-in. After check-in, board your cruise and unwind with a welcome drink and cold towel before getting settled in your cabin. As you depart Tuan Chau Marina, enjoy a freshly prepared local lunch on board surrounded by Ha Long Bay’s iconic limestone karsts and emerald waters.",
         "Step inside the vast halls of Surprising Cave, then make your way to Titop Island, where you can cool off with a swim or climb to the hilltop to take in wide, sweeping views of the bay. As the afternoon fades, return to the cruise to watch the sun dip below the water and join a relaxed cooking session, learning how to roll and taste traditional Vietnamese fresh spring rolls.",
-        "When night falls, enjoy dinner out on the sundeck (weather permitting) while the cruise drops anchor in a quiet, peaceful corner of the bay. Overnight stay on Halong Bay cruise, surrounded by calm waters.",
+        "When night falls, enjoy dinner out on the sundeck (weather permitting) while the cruise drops anchor in a quiet, peaceful corner of the bay. Overnight stay on Ha Long Bay cruise, surrounded by calm waters.",
         "Note: Cruise plans and menus may vary depending on the operator and weather conditions."
        ],
        "meals": "Breakfast, Local Lunch and Dinner"
@@ -14081,7 +14103,7 @@
        "day": "Day 3",
        "title": "Morning Cruise Experience and Transfer to Hanoi, Fly from Hanoi to Da Nang",
        "paragraphs": [
-        "Wake up early to lovely views of Ha Long Bay and have breakfast on board as the cruise sails toward the Natural Preservation Area. Next, paddle a kayak through still waters to Luon Cave, framed by tall limestone cliffs - and watch the rocks closely, as a few playful monkeys may appear for a great photo. When it is time to check out, simply place your bags outside your cabin, leave the key at reception, and the staff will carry your luggage to the waiting area.",
+        "Wake up early to lovely views of Ha Long Bay and have breakfast on board as the cruise sails toward the Natural Preservation Area. Next, paddle a kayak through still waters to Luon Cave, framed by tall limestone cliffs, and watch the rocks closely, as a few playful monkeys may appear for a great photo. When it is time to check out, simply place your bags outside your cabin, leave the key at reception, and the staff will carry your luggage to the waiting area.",
         "Settle in for an early lunch in the second-floor restaurant, where you can also take care of remaining bills (if any). Around 11:00 AM, the cruise returns to Tuan Chau Marina, and you set off back toward Hanoi for your onward flight to Da Nang. If you have some spare time before heading to the airport, feel free to spend it exploring a bit more of the city.",
         "Once your plane lands in Da Nang, our representative will meet you at the airport and welcome you to the city. You will then transfer to your hotel to check in, wash away the travel from a busy day, and enjoy a peaceful overnight stay in Da Nang."
        ],
@@ -14110,7 +14132,7 @@
        "day": "Day 6",
        "title": "Fly from Da Nang to Phu Quoc, Visit Vinpearl Safari",
        "paragraphs": [
-        "After an early breakfast and check-out, head to the airport to catch your flight to Phu Quoc. When you land, our driver will be waiting to greet you and take you straight to Vinpearl Safari - Vietnam’s first and only open zoo built on the international safari model. Spreading across 380 hectares, this vast green park is home to around 3,000 animals from 150 species living alongside more than 1,200 types of plants. Divided into a wild safari zone and an open zoo, it offers plenty to discover as you move from one area to the next.",
+        "After an early breakfast and check-out, head to the airport to catch your flight to Phu Quoc. When you land, our driver will be waiting to greet you and take you straight to Vinpearl Safari, Vietnam’s first and only open zoo built on the international safari model. Spreading across 380 hectares, this vast green park is home to around 3,000 animals from 150 species living alongside more than 1,200 types of plants. Divided into a wild safari zone and an open zoo, it offers plenty to discover as you move from one area to the next.",
         "After the tour comes to an end, head to your hotel in Phu Quoc to check in and wash away the travel from a busy day. With the rest of the day free, you can slow down, relax, and enjoy the gentle tropical breeze of the island. Overnight stay at the hotel in Phu Quoc.",
         "Note: The tram ride is not included in Vinpearl Safari and transport is provided without a separate sightseeing guide."
        ],
@@ -14120,7 +14142,7 @@
        "day": "Day 7",
        "title": "Full Day at Vin Wonders",
        "paragraphs": [
-        "Start your day with breakfast before heading to VinWonders, Vietnam’s biggest theme park and one of Asia’s best. Spend the entire day exploring themed lands where stories come alive through thrilling rides and lively games for all ages. Whether you are travelling with family or friends, everyone finds their own kind of fun - including a fascinating look at thousands of vibrant sea creatures up close.",
+        "Start your day with breakfast before heading to VinWonders, Vietnam’s biggest theme park and one of Asia’s best. Spend the entire day exploring themed lands where stories come alive through thrilling rides and lively games for all ages. Whether you are travelling with family or friends, everyone finds their own kind of fun, including a fascinating look at thousands of vibrant sea creatures up close.",
         "Once your day of adventure winds down, return to your hotel to rest and recharge for a peaceful overnight stay."
        ],
        "meals": "Breakfast, International / Local Lunch and Indian Dinner"
@@ -14138,8 +14160,8 @@
        "day": "Day 9",
        "title": "Fly from Phu Quoc to Ho Chi Minh, Enjoy Guided Cu Chi Tunnel Visit",
        "paragraphs": [
-        "Start your morning with breakfast and check-out before heading to Phu Quoc Airport for your flight to Ho Chi Minh City. Once you land, your guide will meet you at the airport and take you northwest to the historic Cu Chi Tunnels, a remarkable landmark that keeps the story of the Vietnam War alive. Beneath the earth, a vast network of around 200 kilometres of hand-dug tunnels once sheltered Vietnamese fighters - stretching from near the Cambodian border all the way to the edge of Saigon, and even running beneath a former US airbase.",
-        "Hear the stories behind the exhibits and wartime artifacts from your guide, and - if you wish and feel comfortable (sub to suitability) - step inside a short tunnel section to feel what underground life was like. Each step reveals the resourcefulness, hard work, and determination of the Vietnamese people. After the tour, head to your hotel in Ho Chi Minh City to check in and freshen up for the evening.",
+        "Start your morning with breakfast and check-out before heading to Phu Quoc Airport for your flight to Ho Chi Minh City. Once you land, your guide will meet you at the airport and take you northwest to the historic Cu Chi Tunnels, a remarkable landmark that keeps the story of the Vietnam War alive. Beneath the earth, a vast network of around 200 kilometres of hand-dug tunnels once sheltered Vietnamese fighters, stretching from near the Cambodian border all the way to the edge of Saigon, and even running beneath a former US airbase.",
+        "Hear the stories behind the exhibits and wartime artifacts from your guide, and, if you wish and feel comfortable (sub to suitability), step inside a short tunnel section to feel what underground life was like. Each step reveals the resourcefulness, hard work, and determination of the Vietnamese people. After the tour, head to your hotel in Ho Chi Minh City to check in and freshen up for the evening.",
         "Note: The airport drop-off in Phu Quoc is without a guide. The airport pick-up in Ho Chi Minh City and the Cu Chi tour are with a guide."
        ],
        "meals": "Breakfast, Indian Lunch and Dinner"
@@ -14149,7 +14171,7 @@
        "title": "Full Day Mekong Delta Tour",
        "paragraphs": [
         "Start your morning with breakfast at the hotel before leaving the busy streets of Ho Chi Minh City for a relaxing drive to My Tho, a quiet riverside town along the left bank of the Mekong River. Once you arrive, your first stop is the graceful Vinh Trang Pagoda, a beautiful sanctuary built in the late 19th century.",
-        "Next, board a wooden sampan and drift along the calm waters past four scenic islets - Dragon, Unicorn, Phoenix, and Tortoise. On Unicorn Island, wander down a quiet village path bordered by green orchards, taste fresh seasonal fruits, and enjoy live folk music sung by local residents before stopping by a nearby fruit plantation.",
+        "Next, board a wooden sampan and drift along the calm waters past four scenic islets, Dragon, Unicorn, Phoenix, and Tortoise. On Unicorn Island, wander down a quiet village path bordered by green orchards, taste fresh seasonal fruits, and enjoy live folk music sung by local residents before stopping by a nearby fruit plantation.",
         "From there, a small hand-rowed sampan carries you gently down the peaceful Thoi Son Canal, surrounded by overhanging palms and quiet riverside scenery. Pause at a family-owned workshop and honey-bee farm to enjoy warm honey tea and see how rich coconut candy is shaped by hand. Afterward, travel back to Ho Chi Minh City and settle in for your overnight hotel stay."
        ],
        "meals": "Breakfast, Indian Lunch and Dinner"
@@ -14160,7 +14182,7 @@
        "paragraphs": [
         "Start your morning with breakfast at the hotel before heading out to explore Ho Chi Minh City, once called Saigon that now thrives as Vietnam’s vibrant center of trade, finance, and culture.",
         "Start at the iconic Independence Palace, also called the Reunification Palace, built by architect Ngo Viet Thu where the Norodom Palace once stood. From there, visit the charming French colonial landmarks of Notre Dame Cathedral and the Central Post Office, before ending the morning at the War Remnants Museum to learn about the Indochina wars through its extensive displays.",
-        "Spend the rest of your afternoon free until check-out - whether strolling through Ho Chi Minh City on your own or pick up a few special souvenirs to remember your wonderful journey through Vietnam. In the evening, head to the airport in time for your 6:55 PM flight back home. We wish you a safe, comfortable journey and a lifetime of cherished memories!"
+        "Spend the rest of your afternoon free until check-out, whether strolling through Ho Chi Minh City on your own or pick up a few special souvenirs to remember your wonderful journey through Vietnam. In the evening, head to the airport in time for your 6:55 PM flight back home. We wish you a safe, comfortable journey and a lifetime of cherished memories!"
        ],
        "meals": "Breakfast and Indian Lunch"
       }
@@ -14170,9 +14192,9 @@
       {
        "title": "Throughout the tour",
        "items": [
-        "Domestic Flight - Hanoi to Da Nang",
-        "Domestic Flight - Da Nang to Phu Quoc",
-        "Domestic Flight - Phu Quoc to Ho Chi Minh"
+        "Domestic Flight: Hanoi to Da Nang",
+        "Domestic Flight: Da Nang to Phu Quoc",
+        "Domestic Flight: Phu Quoc to Ho Chi Minh"
        ]
       },
       {
@@ -14189,7 +14211,7 @@
        ]
       },
       {
-       "title": "Halong Bay · 1 night",
+       "title": "Ha Long Bay · 1 night",
        "items": [
         "Enjoy an overnight stay aboard your Ha Long Bay cruise",
         "Get a warm welcome at the cruise lounge before check-in",
@@ -14262,9 +14284,9 @@
      "policy": [],
      "flights": [],
      "flightNote": [
-      "Domestic Flight - Hanoi to Da Nang",
-      "Domestic Flight - Da Nang to Phu Quoc",
-      "Domestic Flight - Phu Quoc to Ho Chi Minh"
+      "Domestic Flight: Hanoi to Da Nang",
+      "Domestic Flight: Da Nang to Phu Quoc",
+      "Domestic Flight: Phu Quoc to Ho Chi Minh"
      ],
      "features": [
       "Flights Included",
@@ -14383,12 +14405,13 @@
      "nights": 1
     },
     {
-     "city": "Halong Bay",
+     "city": "Ha Long Bay",
      "nights": 1
     }
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "SGN",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -14401,13 +14424,13 @@
    ],
    "group": "Group of 20 people",
    "tourManager": false,
-   "hotelsLine": "4★ Hotels",
+   "hotelsLine": null,
    "description": "Discover Vietnam through a journey that blends vibrant city life, fascinating history, tropical island adventures and breathtaking landscapes. From exploring the Cu Chi Tunnels and spotting wildlife at Vinpearl Safari to enjoying island hopping, cable car rides and the magic of Ba Na Hills, every destination brings a memorable experience. Wander through lantern-lit Hoi An, discover Hanoi’s cultural charm and unwind aboard an overnight cruise amidst the limestone beauty of Ha Long Bay. With scenic journeys, immersive experiences and delicious meals along the way, this holiday brings together the perfect mix of adventure, culture and cherished moments.",
    "highlights": [
     "To and fro airfare included (Mumbai to Ho Chi Minh & Hanoi to Mumbai)",
     "03 domestic flights are included",
     "Vietnam Visa included",
-    "10 nights of comfortable stay, ending with a night on a Halong cruise",
+    "10 nights of comfortable stay, ending with a night on a Ha Long Bay cruise",
     "Daily breakfast, plus Indian set menus for most lunch and dinner",
     "All Tours and Transfers are as Specified in the Tour Plan",
     "Explore Ho Chi Minh’s landmarks and the historic Cu Chi Tunnels",
@@ -14443,7 +14466,7 @@
        "hotel": "Muong Thanh Luxury Saigon Hotel (4 Star, or similar)",
        "room": "Deluxe Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -14452,7 +14475,7 @@
        "hotel": "Night Sea Hotel (3 Star, or similar)",
        "room": "Deluxe Garden View Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -14461,7 +14484,7 @@
        "hotel": "The Code Hotel & Spa (4 Star, or similar)",
        "room": "Premier Sea View Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -14470,16 +14493,16 @@
        "hotel": "Chalcedony Grand Hotel (4 Star, or similar)",
        "room": "Deluxe Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
-       "city": "Halong Bay",
+       "city": "Ha Long Bay",
        "nights": 1,
        "hotel": "Amanda Cruise Halong (4 Star, or similar)",
        "room": "Sea View Cabin",
        "meals": [
-        "Meals Included - Breakfast, Lunch, Dinner"
+        "Meals Included: Breakfast, Lunch, Dinner"
        ]
       }
      ],
@@ -14552,7 +14575,7 @@
       },
       {
        "day": "Day 8",
-       "title": "Explore Coconut Forest - Visit Hoi An Ancient Town with Lantern Release",
+       "title": "Explore Coconut Forest: Visit Hoi An Ancient Town with Lantern Release",
        "paragraphs": [
         "Enjoy a slow morning with a heartful breakfast at the hotel, your driver and tour guide pick you up from your hotel in Da Nang at 2:00 PM. You then paddle along the Thu Bon River in a basket boat and drift into the green calm of Bay Mau Coconut Forest. Watch the basket boats spin around in a lively performance, take a turn at paddling one yourself, and see how fishing nets are thrown the traditional way.",
         "At 5:00 PM, you arrive in Hoi An ancient town, where the streets flicker with lanterns of many colours as evening settles in. Sit down to dinner at a local restaurant, then step onto a 10-15 minute boat ride on the Hoai River between 8:00 and 8:30 PM and join the lantern release on the water. At 9:00 PM, you drive back to Da Nang, and your guide sees you off at the hotel."
@@ -14571,7 +14594,7 @@
       },
       {
        "day": "Day 10",
-       "title": "Transfer from Hanoi to Halong Bay, Overnight Cruise Experience",
+       "title": "Transfer from Hanoi to Ha Long Bay, Overnight Cruise Experience",
        "paragraphs": [
         "After breakfast at the hotel in Hanoi and check-out, a private transfer takes you towards Ha Long Bay, without a guide. When you reach the cruise, a warm welcome and a welcome drink are waiting for you. Settle into your cabin, then sit down to lunch as the vessel sails among the bay’s remarkable limestone islands and emerald waters. The afternoon follows the cruise programme, which may include caves, island viewpoints, kayaking or a swimming stop, and the day winds down with sunset activities. Dinner is served on board, and you spend the night on the cruise, surrounded by the calm of the bay.",
         "Note: The transfer is private, without a guide. The exact stops and their order follow the cruise operator’s schedule and the prevailing conditions."
@@ -14592,9 +14615,9 @@
       {
        "title": "Throughout the tour",
        "items": [
-        "Domestic Flight - Da Nang to Hanoi",
-        "Domestic Flight - Ho Chi Minh to Phu Quoc",
-        "Domestic Flight - Phu Quoc to Da Nang"
+        "Domestic Flight: Da Nang to Hanoi",
+        "Domestic Flight: Ho Chi Minh to Phu Quoc",
+        "Domestic Flight: Phu Quoc to Da Nang"
        ]
       },
       {
@@ -14663,7 +14686,7 @@
        ]
       },
       {
-       "title": "Halong Bay · 1 night",
+       "title": "Ha Long Bay · 1 night",
        "items": [
         "International flight from Hanoi to Mumbai",
         "01 night stay on the Ha Long Bay overnight cruise",
@@ -14680,9 +14703,9 @@
      "policy": [],
      "flights": [],
      "flightNote": [
-      "Domestic Flight - Da Nang to Hanoi",
-      "Domestic Flight - Ho Chi Minh to Phu Quoc",
-      "Domestic Flight - Phu Quoc to Da Nang"
+      "Domestic Flight: Da Nang to Hanoi",
+      "Domestic Flight: Ho Chi Minh to Phu Quoc",
+      "Domestic Flight: Phu Quoc to Da Nang"
      ],
      "features": [
       "Flights Included",
@@ -14801,7 +14824,7 @@
      "nights": 1
     },
     {
-     "city": "Tromso",
+     "city": "Tromsø",
      "nights": 2
     },
     {
@@ -14819,6 +14842,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "CPH",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -14832,10 +14856,9 @@
    ],
    "group": "Group of 40 people",
    "tourManager": true,
-   "hotelsLine": "3★ Hotels",
+   "hotelsLine": null,
    "description": "Ten nights across Denmark, Norway, Sweden and Finland combining Nordic capitals with the deep Arctic. Begin in Copenhagen with Nyhavn's colourful canal, Tivoli Gardens, and the Little Mermaid, then drive overland to Oslo via Gothenburg for Holmenkollen Ski Jump and city orientation. Fly north to Tromsø, gateway to Arctic Norway, for the Arctic Cathedral, the Fjellheisen cable car and a dedicated Northern Lights hunting chase. Drive overland via Narvik to Kiruna in Swedish Lapland, visit the famed Jukkasjärvi ICEHOTEL en route to Rovaniemi, the official hometown of Santa Claus, ride a husky sled, visit Ranua Wildlife Park and cross the Arctic Circle at Santa Claus Village. Board the legendary Santa Claus Express overnight train to Helsinki for Porvoo and the Rock Church. Daily lunches and Indian dinners with continental breakfasts, English/Hindi-speaking tour manager.",
    "highlights": [
-    "Stay in good 4-star hotels across Copenhagen, Oslo, Tromsø, Kiruna, Rovaniemi and Helsinki (plus overnight train)",
     "Copenhagen orientation, Amalienborg, Rosenborg Castle, Tivoli Gardens, and the Little Mermaid",
     "Scenic Nyhavn Canal Cruise through Copenhagen's colourful waterfront",
     "Oslo city orientation and visit to the world-famous Holmenkollen Ski Jump",
@@ -14877,7 +14900,7 @@
        "hotel": "Crowne Plaza Copenhagen Towers by IHG (4 Star, or similar)",
        "room": "Standard",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -14886,16 +14909,16 @@
        "hotel": "Park Inn by Radisson Oslo Airport Hotel West (3 Star, or similar)",
        "room": "Standard",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
-       "city": "Tromso",
+       "city": "Tromsø",
        "nights": 2,
        "hotel": "Thon Hotel Polar (3 Star, or similar)",
        "room": "Standard",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -14904,7 +14927,7 @@
        "hotel": "Scandic Kiruna (4 Star, or similar)",
        "room": "Standard",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -14913,7 +14936,7 @@
        "hotel": "Postmaster Hotel (2 Star, or similar)",
        "room": "Standard",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -14922,7 +14945,7 @@
        "hotel": "Santa Claus Express (or similar)",
        "room": "Standard",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -14931,7 +14954,7 @@
        "hotel": "Scandic Meilahti (3 Star, or similar)",
        "room": "Standard",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -15069,7 +15092,7 @@
        ]
       },
       {
-       "title": "Tromso · 2 nights",
+       "title": "Tromsø · 2 nights",
        "items": [
         "Flight Oslo → Tromsø, gateway to Arctic Norway",
         "Tromsø city tour, the harbour, waterfront and Arctic Cathedral",
@@ -15121,7 +15144,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -15215,6 +15238,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "CPH",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -15228,10 +15252,9 @@
    ],
    "group": "Group of 40 people",
    "tourManager": true,
-   "hotelsLine": "4★ Hotels",
+   "hotelsLine": null,
    "description": "Ten nights across four Nordic capitals and Arctic Lapland. Start in Copenhagen with Nyhavn's colourful canal, Tivoli Gardens, and the Little Mermaid, then Oslo for a fjord cruise and Holmenkollen Ski Jump. Enjoy a guided Stockholm tour, then fly to Kiruna in Swedish Lapland and drive across the Arctic Circle to Rovaniemi, chase the Northern Lights, ride a husky sled, visit Ranua Wildlife Park, and cross the Arctic Circle at Santa Claus Village. Board the legendary Santa Claus Express overnight train to Helsinki, followed by Porvoo and the Rock Church. Daily lunches and Indian dinners with continental breakfasts, English/Hindi-speaking tour manager.",
    "highlights": [
-    "Stay in good 4-star hotels across Copenhagen, Oslo, Stockholm, Kiruna, Rovaniemi and Helsinki (plus an overnight journey aboard the Santa Claus Express)",
     "Copenhagen orientation, Amalienborg, Rosenborg Castle, Tivoli Gardens, and the Little Mermaid",
     "Scenic Nyhavn Canal Cruise through Copenhagen's colourful waterfront",
     "Oslo city orientation and Oslo Fjord Sightseeing Cruise",
@@ -15270,7 +15293,7 @@
        "hotel": "Crowne Plaza Copenhagen Towers by IHG (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -15279,7 +15302,7 @@
        "hotel": "Quality Hotel Expo (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -15288,7 +15311,7 @@
        "hotel": "Best Western Plus Time Hotel (3 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -15297,7 +15320,7 @@
        "hotel": "Scandic Kiruna (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -15306,7 +15329,7 @@
        "hotel": "Arctic City Hotel (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -15315,7 +15338,7 @@
        "hotel": "Santa Claus Express (or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -15324,7 +15347,7 @@
        "hotel": "Radisson Blu Seaside Hotel, Helsinki (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -15524,7 +15547,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"
@@ -15614,6 +15637,7 @@
    ],
    "from": "Mumbai",
    "fromCode": "BOM",
+   "toCode": "OSL",
    "airline": null,
    "flightsIncluded": true,
    "features": [
@@ -15627,10 +15651,9 @@
    ],
    "group": "Group of 40 people",
    "tourManager": true,
-   "hotelsLine": "4★ Hotels",
+   "hotelsLine": null,
    "description": "An 8-night Nordic adventure through Norway, Sweden and Finland. Explore Oslo with a scenic fjord cruise, Holmenkollen Ski Jump and city orientation before travelling to Stockholm for a guided city tour. Fly to Kiruna in Swedish Lapland and continue across the Arctic Circle to Rovaniemi. Visit Santa Claus Village, enjoy a husky farm experience and discover Arctic wildlife at Ranua Wildlife Park. Board the legendary Santa Claus Express overnight train to Helsinki, then explore the Finnish capital, the Rock Church and historic Porvoo. Daily lunches and Indian dinners with continental breakfasts, English/Hindi-speaking tour manager.",
    "highlights": [
-    "Stay in good 4 star hotels across Oslo, Stockholm, Kiruna, Rovaniemi and Helsinki, plus an overnight journey aboard the Santa Claus Express",
     "Oslo city orientation and Oslo Fjord sightseeing cruise",
     "Visit the world-famous Holmenkollen Ski Jump",
     "Guided Stockholm city tour",
@@ -15667,7 +15690,7 @@
        "hotel": "Quality Hotel Expo (4 Star)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -15676,7 +15699,7 @@
        "hotel": "Best Western Plus Time Hotel (3 Star)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -15685,7 +15708,7 @@
        "hotel": "Scandic Kiruna (4 Star, or similar)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -15694,7 +15717,7 @@
        "hotel": "Arctic City Hotel (4 Star)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -15703,7 +15726,7 @@
        "hotel": "Santa Claus Express",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       },
       {
@@ -15712,7 +15735,7 @@
        "hotel": "Radisson Blu Seaside Hotel, Helsinki (4 Star)",
        "room": "Standard Room",
        "meals": [
-        "Meals Included - Breakfast"
+        "Meals Included: Breakfast"
        ]
       }
      ],
@@ -15886,7 +15909,7 @@
       "Porterage, laundry, telephone calls, personal shopping, alcoholic beverages, and meals or snacks not specified in the group menu.",
       "Expenses arising from personal illness, medical emergencies, hospitalization, or accidents during the tour.",
       "Charges for optional activities, excursions, or services not mentioned in the itinerary.",
-      "For direct joiners, airport transfers are not included and must be arranged independently for arrival and departure.",
+      "If you book your own flights, airport transfers are not included and you arrange them yourself for arrival and departure.",
       "Guests departing independently from Rome must arrange or pay for their transfers separately.",
       "No refund will be provided for unused services, missed sightseeing, or any activities not availed during the tour.",
       "Any services not explicitly mentioned in the inclusions"

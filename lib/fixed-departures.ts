@@ -62,6 +62,8 @@ export type FdTour = {
   from: string;
   /** Airport code of the departure city, e.g. 'BOM'. */
   fromCode?: string;
+  /** Airport (or city) code the group lands at, e.g. 'SGN', 'TYO'. Null when unknown: the card shows the city. */
+  toCode?: string | null;
   airline: string | null;
   flightsIncluded: boolean;
   features: string[];
@@ -144,6 +146,12 @@ export function longDate(ymd: string): string {
 export function shortDate(ymd: string): string {
   const [, m, d] = ymd.split('-').map(Number);
   return `${d} ${MONTHS[m - 1].slice(0, 3)}`;
+}
+
+/** "2026-12-16" becomes "Wed". Computed in UTC, so build and browser agree. */
+export function weekday(ymd: string): string {
+  const [y, m, d] = ymd.split('-').map(Number);
+  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
 }
 
 /** "2026-12" becomes "December 2026". */
