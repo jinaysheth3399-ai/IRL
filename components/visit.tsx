@@ -36,6 +36,23 @@ function pagePreset(): Preset {
   };
 }
 
+/**
+ * The basis a group tour page states for its fares ("twin sharing, flights from
+ * Mumbai included"), so a tapped price never shows without it. Read from a
+ * data-enquiry-basis marker when the page has one, else from the hero's fare
+ * line ("On twin sharing, ..."). Only for the tour the page is about; the form
+ * falls back to "twin sharing", which every group tour fare is on.
+ */
+function pageBasis(destination: string | undefined): string | undefined {
+  const el = document.querySelector<HTMLElement>('[data-enquiry-destination]');
+  if (!el || !destination || el.dataset.enquiryDestination !== destination) return undefined;
+  const marked = el.dataset.enquiryBasis?.trim();
+  if (marked) return marked;
+  const text = document.querySelector('.fd-hero-fare .fare-basis')?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+  const m = /^On (twin sharing\b.{0,80})$/i.exec(text);
+  return m ? m[1].replace(/\.$/, '') : undefined;
+}
+
 /** The later prompt's words. A group tour already shows its price, so there the ask is a seat. */
 function nudgeCopy(p: Preset): NudgeCopy {
   if (p.kind === 'group' && p.destination) {
@@ -108,6 +125,19 @@ export function VisitLayer() {
     rememberAdSource();
   }, []);
 
+  // The sheet belongs to the page it was opened on. A link inside it (the
+  // thank-you's reviews link) or any other move to a new page closes it.
+  useEffect(() => {
+    dialogRef.current?.close();
+  }, [pathname]);
+
+  // Back and Forward close it too, before the router swaps the page under it,
+  // so it never shows one page's request over another page.
+  useEffect(() => {
+    window.addEventListener('popstate', close);
+    return () => window.removeEventListener('popstate', close);
+  }, [close]);
+
   // The page's own marker is the truth; the address only guessed for the first paint.
   useEffect(() => {
     setGroup(pagePreset().kind === 'group');
@@ -129,7 +159,7 @@ export function VisitLayer() {
         e.preventDefault();
         const page = pagePreset();
         const seat = (page.kind === 'group' && page.destination === q.destination) || groupTourNames.includes(q.destination);
-        open({ ...q, kind: seat ? 'group' : undefined }, 'button');
+        open({ ...q, kind: seat ? 'group' : undefined, basis: q.price ? pageBasis(q.destination) : undefined }, 'button');
       }
     };
     document.addEventListener('click', onClick, true);
@@ -223,7 +253,25 @@ export function VisitLayer() {
       const asking = Array.from(document.querySelectorAll('.site-footer, .note')).some(
         (el) => (el.classList.contains('site-footer') || el.querySelector('.btn') !== null) && inView(el),
       );
-      setAway(asking || !!header?.classList.contains('menu-open') || !!dialogRef.current?.open);
+      // A group tour's date list is the very thing the prompt points to, and its
+      // chips each ask already. A hidden plan's list measures zero, so only the
+      // plan on screen counts.
+      const dates = Array.from(document.querySelectorAll('#dates .fd-months')).some(inView);
+      // The trip page's summary card sticks to the side of the screen with its
+      // own price and WhatsApp buttons. On a short laptop window its bottom
+      // reaches the prompt's corner, so the prompt waits while they would meet.
+      const n = nudgeRef.current?.getBoundingClientRect();
+      const pass = document.querySelector('.trip-pass')?.getBoundingClientRect();
+      const meets =
+        !!n &&
+        !!pass &&
+        pass.height > 0 &&
+        // 16px of air, which also covers the 12px the prompt drops while away.
+        pass.bottom + 16 > n.top &&
+        pass.top < n.bottom &&
+        pass.left < n.right &&
+        pass.right > n.left;
+      setAway(asking || dates || meets || !!header?.classList.contains('menu-open') || !!dialogRef.current?.open);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(check);
@@ -274,7 +322,9 @@ export function VisitLayer() {
       track('nudge_click', { page: window.location.pathname, to: 'dates' });
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       // Land on the first date that can be tapped, mid screen, clear of the header.
-      const first = dates.querySelector<HTMLElement>('details[open] a.fd-date');
+      // Of the plan on screen: the other plans' dates are in the page but hidden,
+      // and a hidden chip can be neither scrolled to nor focused.
+      const first = Array.from(dates.querySelectorAll<HTMLElement>('a.fd-date')).find((a) => a.getClientRects().length > 0);
       (first ?? dates).scrollIntoView({
         behavior: still ? 'auto' : 'smooth',
         block: first ? 'center' : 'start',
@@ -285,7 +335,7 @@ export function VisitLayer() {
     open(pagePreset(), 'nudge');
   };
 
-  const ticket: TourPick = { plan: preset?.plan, date: preset?.date, price: preset?.price };
+  const ticket: TourPick = { plan: preset?.plan, date: preset?.date, price: preset?.price, basis: preset?.basis };
   const seat = preset?.kind === 'group' && !!preset.destination;
 
   return (

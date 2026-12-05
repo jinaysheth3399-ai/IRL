@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { site } from '@/lib/site';
+import { MOBILE, PHONE_MAX_LENGTH, normalisePhone } from '@/lib/submit-enquiry';
 import { submitPartner } from '@/lib/submit-partner';
 import { track } from '@/lib/track';
 import { helpsPlanOptions, heardAboutOptions } from '@/lib/franchise';
@@ -34,10 +35,16 @@ export function FranchiseForm() {
   // Whether the CRM actually took it, which decides what we may promise.
   const [saved, setSaved] = useState(false);
 
+  // The confirmation replaces the form; focus follows it so it is not lost.
+  const doneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (submitted) doneRef.current?.focus();
+  }, [submitted]);
+
   function validate(): Record<string, string> {
     const found: Record<string, string> = {};
     if (!name.trim()) found.name = 'Please tell us your name.';
-    if (!/^[6-9]\d{9}$/.test(phone.replace(/\D/g, ''))) {
+    if (!MOBILE.test(normalisePhone(phone))) {
       found.phone = 'Enter a 10 digit mobile number starting with 6, 7, 8 or 9.';
     }
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -46,17 +53,33 @@ export function FranchiseForm() {
     return found;
   }
 
+  /** The fields that can carry an error, in the order the form shows them. */
+  const CHECKED = ['name', 'phone', 'email'];
+
+  /**
+   * Takes the visitor, and a screen reader, to the first field to fix. The
+   * button sits far below the fields, so without this the errors appear out of
+   * sight and the button seems to do nothing.
+   */
+  function focusFirst(found: Record<string, string>) {
+    const field = CHECKED.find((k) => found[k]);
+    if (field) document.getElementById(`fr-${field}`)?.focus();
+  }
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (pending) return;
     const found = validate();
     setErrors(found);
-    if (Object.keys(found).length > 0) return;
+    if (Object.keys(found).length > 0) {
+      focusFirst(found);
+      return;
+    }
 
     setPending(true);
     const result = await submitPartner({
       name,
-      phone,
+      phone: normalisePhone(phone),
       email,
       city,
       occupation: work,
@@ -66,9 +89,15 @@ export function FranchiseForm() {
     });
     setPending(false);
 
-    if (!result.ok && result.fieldErrors && Object.keys(result.fieldErrors).length > 0) {
-      setErrors(result.fieldErrors);
-      return;
+    // Only a complaint about a field the visitor can see and fix keeps them on
+    // the form; any other is a failure to save, said plainly below.
+    if (!result.ok && result.fieldErrors) {
+      const shown = Object.fromEntries(Object.entries(result.fieldErrors).filter(([k]) => CHECKED.includes(k)));
+      if (Object.keys(shown).length > 0) {
+        setErrors(shown);
+        focusFirst(shown);
+        return;
+      }
     }
 
     setSaved(result.ok);
@@ -80,14 +109,21 @@ export function FranchiseForm() {
     // The CRM is the only path now, so the failure case has to be honest and
     // has to leave the visitor somewhere to go.
     return (
-      <div role="status" style={{ fontSize: '1.05rem' }}>
+      <div
+        role="status"
+        className="form-done"
+        ref={doneRef}
+        tabIndex={-1}
+        aria-labelledby="fr-done"
+        style={{ fontSize: '1.05rem' }}
+      >
         {saved ? (
-          <p>
+          <p id="fr-done">
             Got it. An IRL representative will contact you to walk you through the model, the support you get and how
             to start.
           </p>
         ) : (
-          <p>
+          <p id="fr-done">
             Something went wrong at our end and your details were not saved. Please call us on{' '}
             <a href={site.phoneLink}>{site.phoneDisplay}</a> and we will take it from there.
           </p>
@@ -107,10 +143,15 @@ export function FranchiseForm() {
           maxLength={120}
           autoComplete="name"
           aria-invalid={errors.name ? true : undefined}
+          aria-describedby={errors.name ? 'fr-name-err' : undefined}
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        {errors.name ? <span className="field-error">{errors.name}</span> : null}
+        {errors.name ? (
+          <span className="field-error" id="fr-name-err">
+            {errors.name}
+          </span>
+        ) : null}
       </div>
 
       <div className="field">
@@ -119,15 +160,20 @@ export function FranchiseForm() {
           id="fr-phone"
           type="tel"
           required
-          inputMode="numeric"
-          maxLength={10}
+          inputMode="tel"
+          maxLength={PHONE_MAX_LENGTH}
           placeholder="10 digit number"
           autoComplete="tel-national"
           aria-invalid={errors.phone ? true : undefined}
+          aria-describedby={errors.phone ? 'fr-phone-err' : undefined}
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
         />
-        {errors.phone ? <span className="field-error">{errors.phone}</span> : null}
+        {errors.phone ? (
+          <span className="field-error" id="fr-phone-err">
+            {errors.phone}
+          </span>
+        ) : null}
       </div>
 
       <div className="field">
@@ -137,10 +183,15 @@ export function FranchiseForm() {
           type="email"
           autoComplete="email"
           aria-invalid={errors.email ? true : undefined}
+          aria-describedby={errors.email ? 'fr-email-err' : undefined}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        {errors.email ? <span className="field-error">{errors.email}</span> : null}
+        {errors.email ? (
+          <span className="field-error" id="fr-email-err">
+            {errors.email}
+          </span>
+        ) : null}
       </div>
 
       <div className="field-pair">

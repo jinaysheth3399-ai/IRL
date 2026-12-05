@@ -228,6 +228,41 @@
   color: var(--ink);
 }
 
+/* What the fare covers, on its own line under it: a price never travels
+   without its basis. Ink, a step quieter than the fare. */
+.ticket-line .ticket-basis {
+  flex-basis: 100%;
+  color: var(--ink);
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+/* The thank-you takes focus after sending (components/enquiry-form.tsx,
+   components/franchise-form.tsx). Leaf on paper, never lime. */
+.form-done:focus {
+  outline: none;
+}
+
+.form-done:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+/* Without script the enquiry form cannot send; the page's noscript note says
+   so and offers WhatsApp and a call instead. */
+.form-noscript {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.form-noscript a {
+  color: var(--leaf);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
 /* Clear of the close button in the corner. */
 .sheet-ticket {
   padding-right: 2.75rem;

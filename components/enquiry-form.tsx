@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, MouseEvent } from 'react';
 import Link from 'next/link';
 import { waLink } from '@/lib/site';
 import { destinations } from '@/lib/destinations';
-import { submitEnquiry } from '@/lib/submit-enquiry';
+import { MOBILE, PHONE_MAX_LENGTH, normalisePhone, submitEnquiry } from '@/lib/submit-enquiry';
 import { track } from '@/lib/track';
 // Titles only (a few hundred bytes). The full group tour data stays server-side.
 import groupTourNames from '@/data/fixed-departure-names.json';
@@ -59,8 +59,21 @@ function inr(n: number): string {
   return `${s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',')},${s.slice(-3)}`;
 }
 
-/** What a group tour date chip says the visitor tapped: the plan, the date and the price shown for it. */
-export type TourPick = { plan?: string; date?: string; price?: number };
+/**
+ * What a group tour date chip says the visitor tapped: the plan, the date and
+ * the price shown for it, with the basis that price is on ("twin sharing,
+ * flights from Mumbai included"), as the tour page states it.
+ */
+export type TourPick = { plan?: string; date?: string; price?: number; basis?: string };
+
+/** Every group tour fare is per person on twin sharing; used when the tour's own basis is not at hand. */
+const BASIS_FALLBACK = 'twin sharing';
+
+/** A whole number from min to max, or null when the text is not one. */
+function wholeIn(text: string, min: number, max: number): number | null {
+  const n = Number(text.trim());
+  return text.trim() !== '' && Number.isInteger(n) && n >= min && n <= max ? n : null;
+}
 
 /**
  * Reads an enquiry link's query (see enquiryHref on the group tour page). Every
@@ -86,8 +99,10 @@ function ticketWhen(p: TourPick): string {
 }
 
 /**
- * "Saver plan · 5 Jan 2027 / Rs 63,999 per person" in the ticket voice, so the
- * visitor sees the departure they tapped. Nothing at all when nothing is known.
+ * "Saver plan · 5 Jan 2027 / Rs 63,999 per person / twin sharing, flights from
+ * Mumbai included" in the ticket voice, so the visitor sees the departure they
+ * tapped and what the fare covers. A price never shows without its basis.
+ * Nothing at all when nothing is known.
  */
 export function TicketLine({ pick, className }: { pick: TourPick; className: string }) {
   const when = ticketWhen(pick);
@@ -97,15 +112,22 @@ export function TicketLine({ pick, className }: { pick: TourPick; className: str
       {when ? <span>{when}</span> : null}
       {when && pick.price ? <span className="sr-only">, </span> : null}
       {pick.price ? <span className="ticket-fare">Rs {inr(pick.price)} per person</span> : null}
+      {pick.price ? <span className="sr-only">, </span> : null}
+      {pick.price ? <span className="ticket-basis">{pick.basis || BASIS_FALLBACK}</span> : null}
     </p>
   );
 }
 
-/** "Plan: Saver. Price shown: Rs 63,999 per person for 5 Jan 2027." Only what is known; empty when nothing is. */
+/**
+ * "Plan: Saver. Price shown: Rs 63,999 per person for 5 Jan 2027, on twin
+ * sharing, flights from Mumbai included." Only what is known; empty when nothing is.
+ */
 function pickNote(p: TourPick): string {
   return [
     p.plan ? `Plan: ${p.plan}.` : '',
-    p.price ? `Price shown: Rs ${inr(p.price)} per person${p.date ? ` for ${dayMonthYear(p.date)}` : ''}.` : '',
+    p.price
+      ? `Price shown: Rs ${inr(p.price)} per person${p.date ? ` for ${dayMonthYear(p.date)}` : ''}, on ${p.basis || BASIS_FALLBACK}.`
+      : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -121,12 +143,15 @@ export function EnquiryForm({
   source,
   compact = false,
   preset,
+  bases,
 }: {
   source: 'plan-my-trip' | 'contact';
   /** The short version used in the price sheet: name, number, travellers. */
   compact?: boolean;
   /** What the visitor was looking at when they asked, so they are not asked again. */
   preset?: TourPick & { destination?: string; nights?: number; kind?: 'group' };
+  /** The full form's price basis per group tour name, so a fare carried in the address shows with it. */
+  bases?: Record<string, string>;
 }) {
   // The plan, date and price a group tour link carried. The full form reads it
   // from the address once mounted; the sheet is handed it.
@@ -144,6 +169,13 @@ export function EnquiryForm({
   const [notice, setNotice] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [deduped, setDeduped] = useState(false);
+
+  // Once sent, the thank-you replaces the form. Focus goes to it, so a keyboard
+  // or screen reader user lands on the confirmation instead of the page top.
+  const doneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (submitted) doneRef.current?.focus();
+  }, [submitted]);
 
   // Set after mount: the build-time date would not match the visitor's today.
   const [today, setToday] = useState('');
@@ -167,8 +199,9 @@ export function EnquiryForm({
     const wanted = query.destination;
     if (wanted && (destinations.some((d) => d.name === wanted) || groupTourNames.includes(wanted))) {
       setDestination(wanted);
-      // The plan and price only mean something next to the tour they came with.
-      setPick({ destination: wanted, plan: query.plan, date: query.date, price: query.price });
+      // The plan and price only mean something next to the tour they came with,
+      // and the price only with the basis that tour states for it.
+      setPick({ destination: wanted, plan: query.plan, date: query.date, price: query.price, basis: bases?.[wanted] });
     }
 
     // A group tour page sends its departure date and length along, so tapping
@@ -183,25 +216,44 @@ export function EnquiryForm({
   // The sheet can open on a page that already holds the full form.
   const id = (field: string) => `${compact ? 'quick' : source}-${field}`;
 
-  /** Mirrors the CRM's own rules so a valid form never round-trips to a 400. */
+  /**
+   * Mirrors the CRM's own rules so a valid form never round-trips to a 400.
+   * Travellers is required in both forms (the sheet asks for it as one of its
+   * three details). Nights is optional, and checked only when filled in; the
+   * sheet fills it from the page and does not show it.
+   */
   function validate(): Record<string, string> {
     const found: Record<string, string> = {};
     if (!name.trim()) found.name = 'Please tell us your name.';
-    if (!/^[6-9]\d{9}$/.test(phone.replace(/\D/g, ''))) {
+    if (!MOBILE.test(normalisePhone(phone))) {
       found.phone = 'Enter a 10 digit mobile number starting with 6, 7, 8 or 9.';
     }
     if (dateMode === 'fixed') {
       if (!travelDate) found.travelDate = 'Pick your travel date.';
       else if (travelDate < localToday()) found.travelDate = 'Please pick a date that has not passed.';
     }
+    if (!compact && nights.trim() && wholeIn(nights, 1, 60) === null) {
+      found.nights = 'Enter nights as a number from 1 to 60.';
+    }
+    if (!pax.trim()) found.pax = 'Tell us how many people are travelling.';
+    else if (wholeIn(pax, 1, 50) === null) found.pax = 'Enter a number of travellers from 1 to 50.';
     return found;
   }
+
+  /** Each checked field and the id its input carries, in the order the form shows them. */
+  const FIELD_IDS: [string, string][] = [
+    ['name', 'name'],
+    ['phone', 'phone'],
+    ['travelDate', 'date'],
+    ['nights', 'nights'],
+    ['pax', 'pax'],
+  ];
 
   /** Takes the visitor (and a screen reader) to the first field that needs fixing,
    *  which in the scrolling sheet may be out of sight above the pinned button. */
   function focusFirst(found: Record<string, string>) {
-    const field = ['name', 'phone', 'travelDate'].find((k) => found[k]);
-    if (field) document.getElementById(id(field === 'travelDate' ? 'date' : field))?.focus();
+    const field = FIELD_IDS.find(([k]) => found[k]);
+    if (field) document.getElementById(id(field[1]))?.focus();
   }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -222,9 +274,16 @@ export function EnquiryForm({
     const stillPicked = compact || (!!pick.destination && pick.destination === destination);
     const sameDate = fixed && !!pick.date && pick.date === travelDate;
     const note = stillPicked
-      ? pickNote({ plan: pick.plan, date: sameDate ? pick.date : undefined, price: sameDate ? pick.price : undefined })
+      ? pickNote({
+          plan: pick.plan,
+          date: sameDate ? pick.date : undefined,
+          price: sameDate ? pick.price : undefined,
+          basis: pick.basis,
+        })
       : '';
     const seat = preset?.kind === 'group' || groupTourNames.includes(destination);
+    // The 10 digits, however the visitor typed or pasted them.
+    const mobile = normalisePhone(phone);
     // Only what the visitor actually filled in: the short form has no nights
     // field, and "Nights: ." reads like a broken message.
     const message = [
@@ -233,9 +292,9 @@ export function EnquiryForm({
       `Destination: ${destination}.`,
       note,
       `Travel date: ${when}.`,
-      nights ? `Nights: ${nights}.` : '',
-      pax ? `Travellers: ${pax}.` : '',
-      `My WhatsApp number: ${phone}.`,
+      nights.trim() ? `Nights: ${nights.trim()}.` : '',
+      `Travellers: ${pax.trim()}.`,
+      `My WhatsApp number: ${mobile}.`,
     ]
       .filter(Boolean)
       .join(' ');
@@ -249,7 +308,7 @@ export function EnquiryForm({
     const result = await submitEnquiry(
       {
         name,
-        whatsapp: phone,
+        whatsapp: mobile,
         destination,
         datesNotFixed: !fixed,
         date: fixed ? travelDate : undefined,
@@ -266,7 +325,7 @@ export function EnquiryForm({
     // date the short form fills in by itself) would leave them stuck with no
     // message, so it is treated like any other failure to save.
     if (!result.ok && result.fieldErrors) {
-      const fixable = ['name', 'phone', ...(fixed && !compact ? ['travelDate'] : [])];
+      const fixable = ['name', 'phone', 'pax', ...(compact ? [] : ['nights']), ...(fixed && !compact ? ['travelDate'] : [])];
       const shown = Object.fromEntries(Object.entries(result.fieldErrors).filter(([k]) => fixable.includes(k)));
       if (Object.keys(shown).length > 0) {
         setErrors(shown);
@@ -285,8 +344,8 @@ export function EnquiryForm({
 
   if (submitted) {
     return (
-      <div role="status">
-        <p style={{ fontSize: '1.05rem' }}>
+      <div role="status" className="form-done" ref={doneRef} tabIndex={-1} aria-labelledby={id('done')}>
+        <p id={id('done')} style={{ fontSize: '1.05rem' }}>
           {deduped
             ? 'We already have your enquiry. Our travel expert will message you on WhatsApp within 24 hours.'
             : 'Got it. Our travel expert will message you on WhatsApp within 24 hours.'}{' '}
@@ -305,8 +364,9 @@ export function EnquiryForm({
     );
   }
 
+  // .enquiry-form: the page's noscript note hides it, as it cannot send without script.
   return (
-    <form onSubmit={onSubmit} noValidate>
+    <form className="enquiry-form" onSubmit={onSubmit} noValidate>
       {/* The sheet shows its own ticket line above its title. */}
       {!compact && pick.destination === destination ? (
         <TicketLine
@@ -315,6 +375,7 @@ export function EnquiryForm({
             plan: pick.plan,
             date: dateMode === 'fixed' && pick.date === travelDate ? pick.date : undefined,
             price: dateMode === 'fixed' && pick.date === travelDate ? pick.price : undefined,
+            basis: pick.basis,
           }}
         />
       ) : null}
@@ -345,8 +406,8 @@ export function EnquiryForm({
           id={id('phone')}
           type="tel"
           required
-          inputMode="numeric"
-          maxLength={10}
+          inputMode="tel"
+          maxLength={PHONE_MAX_LENGTH}
           placeholder="10 digit number"
           autoComplete="tel-national"
           aria-invalid={errors.phone ? true : undefined}
@@ -435,19 +496,27 @@ export function EnquiryForm({
       ) : null}
 
       <div className="field-pair">
+        {/* Optional: a visitor may not know yet. Checked only when filled in. */}
         <div className="field" hidden={compact}>
           <label htmlFor={id('nights')}>Nights</label>
           <input
             id={id('nights')}
             type="number"
-            required
             inputMode="numeric"
             min={1}
             max={60}
+            step={1}
             placeholder="e.g. 5"
+            aria-invalid={errors.nights ? true : undefined}
+            aria-describedby={errors.nights ? id('nights-err') : undefined}
             value={nights}
             onChange={(e) => setNights(e.target.value)}
           />
+          {errors.nights ? (
+            <span className="field-error" id={id('nights-err')}>
+              {errors.nights}
+            </span>
+          ) : null}
         </div>
         <div className="field">
           <label htmlFor={id('pax')}>Number of travellers</label>
@@ -458,10 +527,18 @@ export function EnquiryForm({
             inputMode="numeric"
             min={1}
             max={50}
+            step={1}
             placeholder="e.g. 4"
+            aria-invalid={errors.pax ? true : undefined}
+            aria-describedby={errors.pax ? id('pax-err') : undefined}
             value={pax}
             onChange={(e) => setPax(e.target.value)}
           />
+          {errors.pax ? (
+            <span className="field-error" id={id('pax-err')}>
+              {errors.pax}
+            </span>
+          ) : null}
         </div>
       </div>
 

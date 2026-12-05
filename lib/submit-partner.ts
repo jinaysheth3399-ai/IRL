@@ -1,4 +1,5 @@
 import { pageUrlWithSource } from '@/lib/track';
+import { normalisePhone } from '@/lib/submit-enquiry';
 // Posts a Digital Franchise partner enquiry to the CRM.
 //
 // Deliberately a separate endpoint from the trip-lead intake: a Lead requires a
@@ -57,7 +58,7 @@ export async function submitPartner(v: PartnerValues): Promise<PartnerResult> {
       body: JSON.stringify({
         form: 'digital-franchise',
         name: v.name.trim(),
-        phone: (v.phone || '').replace(/\D/g, ''),
+        phone: normalisePhone(v.phone),
         email: v.email?.trim() || null,
         city: v.city?.trim() || null,
         occupation: v.occupation?.trim() || null,
