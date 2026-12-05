@@ -1,2 +1,452 @@
 /* trip: area styles, loaded after globals.css so equal-specificity rules here win.
-   Owned by one area of the site; see app/layout.tsx for the load order. */
+   Owned by one area of the site; see app/layout.tsx for the load order.
+
+   The destination page (app/trips/[slug]/page.tsx): an opening spread with the
+   two actions in the first screen, then one reading column and, from 1100px, a
+   boarding pass that stays in view beside it. */
+
+/* ---- Opening spread ---- */
+
+.trip-hero {
+  padding-top: clamp(0.75rem, 2.5vw, 1.75rem);
+}
+
+.trip-hero-grid {
+  align-items: center;
+  column-gap: 3rem;
+  row-gap: 1.75rem;
+}
+
+/* Breadcrumb in the ticket voice. Each piece is a full 44px row so the region
+   link is an honest tap target, not a line of small text. */
+.trip-crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.trip-crumbs li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-hand), monospace;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cloud);
+}
+
+.trip-crumbs li + li::before {
+  content: '/';
+  content: '/' / '';
+  margin-inline: 0.7rem;
+  color: rgba(207, 202, 186, 0.55);
+}
+
+.trip-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.35rem;
+  margin-inline: -0.35rem;
+  color: var(--lime);
+}
+
+.trip-hero h1 {
+  margin-top: 0.35rem;
+}
+
+.trip-hero-line {
+  margin-top: 1rem;
+  color: var(--cloud);
+  font-size: 1.15rem;
+}
+
+.trip-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.trip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .trip-hero-line {
+    font-size: 1.08rem;
+  }
+
+  .trip-tags {
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .trip-actions {
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+
+  /* Two buttons share the row when they fit and stack when they do not; either
+     way they fill it, so neither reads as the lesser action by size alone. */
+  .trip-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 1rem;
+  }
+}
+
+/* ---- Body: reading column and boarding pass ---- */
+
+.trip-body {
+  padding-top: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.trip-main {
+  min-width: 0;
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.trip-main > .trip-block + .trip-block {
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+}
+
+.trip-intro {
+  font-size: 1.1rem;
+}
+
+.trip-fd-link {
+  margin-top: 1rem;
+  color: var(--cloud);
+}
+
+/* The pass. Paper, straight (boarding passes are never rotated), and cut in
+   three by perforations with punched notches at each tear. */
+.trip-pass {
+  position: relative;
+  overflow: hidden;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: var(--grain), linear-gradient(160deg, rgba(255, 252, 244, 0.6), rgba(214, 205, 180, 0.28));
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.trip-pass-head {
+  padding: 1rem 1.35rem 0.9rem;
+}
+
+.trip-pass-route {
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.trip-pass-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--leaf);
+}
+
+.trip-pass-short {
+  color: var(--ink-soft);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.trip-pass-name {
+  margin-top: 0.4rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: 1.75rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* A tear: dashed rule across the pass, a night-coloured notch at each end. */
+.trip-pass-facts,
+.trip-pass-actions {
+  position: relative;
+  border-top: 1px dashed rgba(20, 19, 14, 0.32);
+}
+
+.trip-pass-facts::before,
+.trip-pass-facts::after,
+.trip-pass-actions::before,
+.trip-pass-actions::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--night);
+}
+
+.trip-pass-facts::before,
+.trip-pass-actions::before {
+  left: -9px;
+}
+
+.trip-pass-facts::after,
+.trip-pass-actions::after {
+  right: -9px;
+}
+
+.trip-pass-facts {
+  padding: 0.35rem 1.35rem 0.45rem;
+}
+
+.trip-pass-facts > div {
+  padding-block: 0.65rem;
+}
+
+.trip-pass-facts > div + div {
+  border-top: 1px dashed rgba(20, 19, 14, 0.2);
+}
+
+.trip-pass-facts dt {
+  font-family: var(--font-hand), monospace;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+
+.trip-pass-facts dd {
+  margin-top: 0.15rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.trip-pass-alt {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 400;
+}
+
+.trip-pass-actions {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1.15rem 1.35rem 1.3rem;
+}
+
+.trip-pass-actions .btn {
+  justify-content: center;
+}
+
+/* Focus on paper is drawn in leaf, the lime's on-paper translator. */
+.trip-pass :focus-visible,
+.trip-main .note :focus-visible {
+  outline-color: var(--leaf);
+}
+
+/* Narrower than 1100px: the pass is the fact strip under the opening spread.
+   The name and the good-for line are already on screen just above it, and the
+   same two actions sit in the spread (and in the phone bar), so only the facts
+   stay. Nothing is sticky. */
+@media (max-width: 1099.98px) {
+  .trip-pass-name,
+  .trip-pass-goodfor,
+  .trip-pass-actions {
+    display: none;
+  }
+
+  .trip-pass-head {
+    padding-block: 0.8rem 0.75rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1099.98px) {
+  .trip-pass-facts {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: 1.35rem;
+    padding-block: 0.5rem 0.6rem;
+  }
+
+  .trip-pass-facts > div + div {
+    border-top: none;
+    border-left: 1px dashed rgba(20, 19, 14, 0.2);
+    padding-left: 1.35rem;
+  }
+}
+
+/* From 1100px: one reading column of about 760px, the pass of 340px beside it,
+   held in view below the sticky header while the column scrolls. */
+@media (min-width: 1100px) {
+  .trip-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 47.5rem) 21.25rem;
+    justify-content: space-between;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .trip-main {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  /* The cap is a safety net: on a short window the pass scrolls inside itself
+     rather than hide its buttons below the fold. */
+  .trip-pass {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100vh - 6.5rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(20, 19, 14, 0.3) transparent;
+  }
+}
+
+/* Short windows (a 1366x768 laptop leaves about 650px for the page): the pass
+   tightens so it fits whole. Below 700px a priced pass, the tallest kind, also
+   drops the name and the good-for line, since the page opens with both. */
+@media (min-width: 1100px) and (max-height: 800px) {
+  .trip-pass-head {
+    padding-block: 0.8rem 0.7rem;
+  }
+
+  .trip-pass-name {
+    font-size: 1.5rem;
+  }
+
+  .trip-pass-facts > div {
+    padding-block: 0.5rem;
+  }
+
+  .trip-pass-actions {
+    gap: 0.5rem;
+    padding-block: 0.9rem 1rem;
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 700px) {
+  .has-fare .trip-pass-name,
+  .has-fare .trip-pass-goodfor {
+    display: none;
+  }
+
+  .trip-pass .fare-excl {
+    margin-top: 0.4rem;
+    padding-top: 0.4rem;
+  }
+}
+
+/* ---- Blocks in the reading column ---- */
+
+/* Every tier in one card, a row each. */
+.trip-tiers ul {
+  list-style: none;
+}
+
+.trip-tiers li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  row-gap: 0.15rem;
+  align-items: baseline;
+  padding-block: 0.8rem;
+}
+
+.trip-tiers li:first-child {
+  padding-top: 0.15rem;
+}
+
+.trip-tiers li:last-child {
+  padding-bottom: 0.15rem;
+}
+
+.trip-tiers li + li {
+  border-top: 1px dashed rgba(20, 19, 14, 0.28);
+}
+
+.trip-tiers h3 {
+  font-size: 1.2rem;
+}
+
+.trip-tiers-note {
+  max-width: none;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgba(20, 19, 14, 0.28);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .trip-tiers li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.trip-custom {
+  margin-top: 1.75rem;
+}
+
+/* The stamp takes the right corner, so the tape moves left to stay clear of it. */
+.trip-custom .tape {
+  left: 32%;
+}
+
+.trip-custom-action {
+  margin-top: 1.75rem;
+}
+
+.trip-answers {
+  display: grid;
+  gap: 1rem;
+}
+
+/* The trip lists' grid: two passes a row on phones, three from 641px. */
+@media (min-width: 641px) {
+  .trip-more {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .trip-more {
+    gap: 1.25rem 1rem;
+  }
+}
+
+.trip-close {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  transform: rotate(-0.3deg);
+}
+
+.trip-close-text {
+  margin: 0.75rem auto 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .trip-close {
+    padding: 2.25rem 1.25rem 1.75rem;
+  }
+}
