@@ -69,20 +69,59 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
      flights exclusion ride in the description for the same honesty reason the
      visible stub carries them. Unpriced destinations get no offer at all. */
   const pageUrl = `${siteUrl}/trips/${d.slug}/`;
+
+  /* The questions people type about a trip, each answered in full from the
+     trip's own data, so the page and an AI summary of it can only agree. No
+     fact here exists anywhere but lib/destinations.ts. */
+  const answers = [
+    { q: `When is the best time to visit ${d.name}?`, a: d.bestTime },
+    {
+      q: `How many days do I need for ${d.name}?`,
+      a: `The standard IRL plan for ${d.name} is ${d.duration}.${d.altDuration ? ` ${d.altDuration}` : ''} We can make it longer or shorter for your group.`,
+    },
+    {
+      q: `What is included in the ${d.name} tour package?`,
+      a: `Included: ${d.included.join(', ')}. Not included: ${d.notIncluded.join(', ')}.`,
+    },
+    { q: `Who is the ${d.name} trip good for?`, a: `${d.goodFor.join(', ')}. ${d.intro}` },
+    {
+      q: `How do I get the price for a ${d.name} trip?`,
+      a: `Tell IRL your travel month and how many people are going. We send the exact price for your group on WhatsApp within 24 hours. Flights are quoted separately.`,
+    },
+    {
+      q: `Can I book a ${d.name} trip from Kolhapur?`,
+      a: `Yes. IRL (In Real Life) plans and books it from its office at Trade Center, Station Road, Kolhapur. We book your flights from any airport, including Kolhapur, Pune, Mumbai, Belgaum and Goa.`,
+    },
+  ];
   const region = d.region === 'india' ? 'India Trips' : 'World Trips';
   const regionPath = d.region === 'india' ? '/india-trips/' : '/world-trips/';
   const tripJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Product',
+        // A trip with a published rate is a Product with an offer. Without one it
+        // is a TouristTrip: a Product with no offer is invalid markup.
+        '@type': d.priceFrom ? 'Product' : 'TouristTrip',
         name: `${d.name} Tour Package from Kolhapur (${d.durationShort})`,
         description: d.priceFrom
           ? `${d.heroLine} From ${f!.currency} ${f!.amount} ${f!.unit}, based on ${f!.basis}, flights not included. Exact price on WhatsApp.`
           : `${d.heroLine} Exact price on WhatsApp.`,
         image: `${siteUrl}${d.photo}`,
         url: pageUrl,
-        brand: { '@type': 'Brand', name: site.fullName },
+        ...(d.priceFrom
+          ? { brand: { '@type': 'Brand', name: site.fullName } }
+          : {
+              provider: { '@id': `${siteUrl}/#agency` },
+              touristType: d.goodFor,
+              ...(d.days
+                ? {
+                    itinerary: {
+                      '@type': 'ItemList',
+                      itemListElement: d.days.map((line, i) => ({ '@type': 'ListItem', position: i + 1, name: line })),
+                    },
+                  }
+                : {}),
+            }),
         ...(d.priceFrom
           ? {
               offers: {
@@ -97,6 +136,14 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
               },
             }
           : {}),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: answers.map((qa) => ({
+          '@type': 'Question',
+          name: qa.q,
+          acceptedAnswer: { '@type': 'Answer', text: qa.a },
+        })),
       },
       {
         '@type': 'BreadcrumbList',
@@ -124,7 +171,10 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
       <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
         <div className="container grid-2" style={{ alignItems: 'center', gap: '3rem' }}>
           <div>
-            <h1>{d.name}</h1>
+            {/* Tells the phone action bar and the later prompt what this page is about. */}
+            <h1 data-enquiry-destination={d.name}>
+              {d.name} <span className="h1-sub">Tour Package from Kolhapur</span>
+            </h1>
             <p style={{ marginTop: '1rem', color: 'var(--cream-soft)', fontSize: '1.15rem' }}>{d.heroLine}</p>
             <span className="sr-only">Good for:</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '1.5rem' }}>
@@ -320,6 +370,26 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
               <p key={item} style={{ marginTop: '0.6rem' }}>
                 {item}
               </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quick answers: the page's facts as questions, for people and for AI search */}
+      <section className="section">
+        <div className="container">
+          <SectionHead title={`${d.name}: quick answers`} />
+          <div style={{ maxWidth: '52rem', display: 'grid', gap: '1rem' }}>
+            {answers.map((qa, i) => (
+              <div key={qa.q} className="note" style={{ transform: `rotate(${i % 2 === 0 ? -0.35 : 0.4}deg)`, padding: '1.1rem 1.4rem' }}>
+                <details className="fold" open={i === 0}>
+                  <summary>
+                    <IconChevron />
+                    <h3 style={{ fontWeight: 700, fontSize: '1.08rem', fontFamily: 'inherit', letterSpacing: 0 }}>{qa.q}</h3>
+                  </summary>
+                  <p style={{ paddingTop: '0.6rem', paddingLeft: '1.65rem' }}>{qa.a}</p>
+                </details>
+              </div>
             ))}
           </div>
         </div>

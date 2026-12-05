@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { destinations } from '@/lib/destinations';
-import { groupTours } from '@/lib/fixed-departures';
+import { groupTours, fdBuiltOn } from '@/lib/fixed-departures';
 import { siteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -22,7 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...destinations.map((d) => page(`/trips/${d.slug}/`, 0.8)),
     // Live group tours only: a draft has no page, so it has no entry.
     ...(groupTours.length ? [page('/group-tours/', 0.9)] : []),
-    ...groupTours.map((t) => page(`/group-tours/${t.slug}/`, 0.8)),
+    // Their dates and prices really do change with each sync, so they carry
+    // the date of the last one. Other pages claim no date they cannot keep.
+    ...groupTours.map((t) => ({ ...page(`/group-tours/${t.slug}/`, 0.8), lastModified: fdBuiltOn, changeFrequency: 'weekly' as const })),
     page('/plan-my-trip/', 0.7),
     page('/digital-franchise/', 0.7),
     page('/how-it-works/', 0.6),

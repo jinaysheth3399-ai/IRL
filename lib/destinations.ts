@@ -219,7 +219,7 @@ export const destinations: Destination[] = [
     code: 'IXZ',
     heroLine: "Andaman. Clean blue water, white sand, and India's best beaches.",
     intro:
-      "Port Blair, Havelock and Neil Island. Asia's best beach at Radhanagar, water sports, and the story of Cellular Jail. A foreign-feeling trip without a passport.",
+      "Port Blair (now officially Sri Vijaya Puram), Havelock and Neil Island. Asia's best beach at Radhanagar, water sports, and the story of Cellular Jail. A foreign-feeling trip without a passport.",
     goodFor: ['Honeymoon', 'Family', 'Beach lovers'],
     bestTime: 'October to May. Avoid June to September (heavy rain).',
     duration: '5 Nights 6 Days (3N Port Blair, 1N Havelock, 1N Neil)',
@@ -512,6 +512,7 @@ export const destinations: Destination[] = [
     notIncluded: ['Flights', 'Visa on arrival', 'Water sports tickets', 'Lunch and dinner', 'GST and TCS'],
     thingsToKnow: [
       'Indians get visa on arrival in Bali. Carry a passport valid for 6 months.',
+      'Bali also has a small tourist levy and an online arrival form. We help you with both before you fly.',
       'Pool villa upgrade is the best money you will spend on a honeymoon.',
     ],
   },
@@ -540,7 +541,7 @@ export const destinations: Destination[] = [
     ],
     notIncluded: [
       'Flights',
-      'Visa if applicable (Thailand has been visa free for Indians in recent seasons, we confirm the latest rule when you book)',
+      'Visa if applicable (Thailand is currently visa free for Indians for 30 days, with an online arrival card. We confirm the latest rule when you book)',
       'Lunch and dinner unless mentioned',
       'GST and TCS',
     ],
@@ -620,7 +621,7 @@ export const destinations: Destination[] = [
     notIncluded: [
       'Flights',
       'Entry tickets for Sigiriya and the Yala safari',
-      'Visa (free entry for Indians currently, we confirm at booking)',
+      'Visa (free for Indians currently, but the online travel authorisation is still needed. We arrange it and confirm at booking)',
       'Lunch',
       'GST and TCS',
     ],
@@ -633,7 +634,7 @@ export const destinations: Destination[] = [
     slug: 'cambodia',
     name: 'Cambodia',
     region: 'world',
-    code: 'REP',
+    code: 'SAI',
     heroLine: 'Cambodia. Angkor Wat, the largest temple in the world, built for Lord Vishnu.',
     intro:
       "Siem Reap and the mighty Angkor Wat, Bayon's smiling faces, the Tomb Raider temple, 1000 Shivlings on Kulen mountain, and floating villages. A dream trip for history and temple lovers.",
@@ -666,7 +667,7 @@ export const destinations: Destination[] = [
     notIncluded: [
       'Flights',
       'Angkor entry ticket',
-      'Visa (we arrange it)',
+      'Visa and the online arrival card (we arrange both)',
       'Lunch and dinner',
       'Tips',
       'GST and TCS',
@@ -712,7 +713,7 @@ export const destinations: Destination[] = [
     notIncluded: [
       'International flights',
       'Domestic flights inside Philippines',
-      'Visa',
+      'Visa if applicable (Indians currently get 14 days visa free, we confirm the rule when you book)',
       'Tips and terminal fees',
       'GST and TCS',
     ],
@@ -763,7 +764,7 @@ export const destinations: Destination[] = [
       'GST and TCS',
     ],
     thingsToKnow: [
-      'South Africa visa takes time, apply 45 to 60 days early. We guide you through the full file.',
+      'South Africa now gives Indian tourists an online travel authorisation, usually decided in a few days. Apply 3 weeks early to be safe. We guide you and confirm the current rule when you book.',
       'One internal flight (Johannesburg to George) is booked separately.',
     ],
   },

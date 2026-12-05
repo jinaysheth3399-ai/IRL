@@ -1,3 +1,4 @@
+import { pageUrlWithSource } from '@/lib/track';
 // Posts a Digital Franchise partner enquiry to the CRM.
 //
 // Deliberately a separate endpoint from the trip-lead intake: a Lead requires a
@@ -63,7 +64,7 @@ export async function submitPartner(v: PartnerValues): Promise<PartnerResult> {
         helpsPlanHolidays: v.helpsPlanHolidays ?? null,
         heardAboutUs: v.heardAboutUs ?? null,
         message: v.message?.trim() || null,
-        pageUrl: typeof window !== 'undefined' ? window.location.href : null,
+        pageUrl: typeof window !== 'undefined' ? pageUrlWithSource() : null,
         submittedAt: new Date().toISOString(),
       }),
     });

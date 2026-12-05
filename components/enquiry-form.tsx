@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { waLink } from '@/lib/site';
 import { destinations } from '@/lib/destinations';
 import { submitEnquiry } from '@/lib/submit-enquiry';
+import { track } from '@/lib/track';
 // Titles only (a few hundred bytes). The full group tour data stays server-side.
 import groupTourNames from '@/data/fixed-departure-names.json';
 
@@ -49,7 +50,17 @@ function formatDate(value: string): string {
  * tags which page the lead came from. Each page supplies its own surrounding
  * paper note and heading.
  */
-export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) {
+export function EnquiryForm({
+  source,
+  compact = false,
+  preset,
+}: {
+  source: 'plan-my-trip' | 'contact';
+  /** The short version used in the price sheet: name, number, travellers. */
+  compact?: boolean;
+  /** What the visitor was looking at when they asked, so they are not asked again. */
+  preset?: { destination?: string; date?: string; nights?: number };
+}) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [destination, setDestination] = useState(NOT_SURE);
@@ -69,6 +80,16 @@ export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) 
   useEffect(() => {
     setToday(localToday());
 
+    if (compact) {
+      if (preset?.destination) setDestination(preset.destination);
+      if (preset?.date && preset.date >= localToday()) {
+        setDateMode('fixed');
+        setTravelDate(preset.date);
+      }
+      if (preset?.nights) setNights(String(preset.nights));
+      return;
+    }
+
     // Arriving from a destination page ("Get My Kashmir Price") preselects it,
     // so nobody re-picks something they already chose. Read from the URL rather
     // than useSearchParams: this is a static export and the value is optional.
@@ -87,7 +108,8 @@ export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) 
     if (Number.isInteger(n) && n >= 1 && n <= 60) setNights(String(n));
   }, []);
 
-  const id = (field: string) => `${source}-${field}`;
+  // The sheet can open on a page that already holds the full form.
+  const id = (field: string) => `${compact ? 'quick' : source}-${field}`;
 
   /** Mirrors the CRM's own rules so a valid form never round-trips to a 400. */
   function validate(): Record<string, string> {
@@ -113,10 +135,19 @@ export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) 
 
     const fixed = dateMode === 'fixed';
     const when = fixed ? formatDate(travelDate) : 'Flexible';
-    const message =
-      `Hi IRL, I want to plan a trip. Name: ${name}. Destination: ${destination}. ` +
-      `Travel date: ${when}. Nights: ${nights}. Travellers: ${pax}. ` +
-      `My WhatsApp number: ${phone}.`;
+    // Only what the visitor actually filled in: the short form has no nights
+    // field, and "Nights: ." reads like a broken message.
+    const message = [
+      'Hi IRL, I want to plan a trip.',
+      `Name: ${name}.`,
+      `Destination: ${destination}.`,
+      `Travel date: ${when}.`,
+      nights ? `Nights: ${nights}.` : '',
+      pax ? `Travellers: ${pax}.` : '',
+      `My WhatsApp number: ${phone}.`,
+    ]
+      .filter(Boolean)
+      .join(' ');
 
     // Opened before awaiting anything: a popup blocked because the click's user
     // gesture expired mid-request would cost us the conversation, which matters
@@ -147,6 +178,7 @@ export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) 
     // remaining failure is ours to fix, not something to alarm the visitor with.
     setDeduped(result.ok ? result.deduped : false);
     setNotice(result.ok ? '' : (result.message ?? ''));
+    track('enquiry_submit', { destination, form: compact ? 'price-sheet' : source });
     setSubmitted(true);
   }
 
@@ -216,7 +248,7 @@ export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) 
         ) : null}
       </div>
 
-      <div className="field">
+      <div className="field" hidden={compact && !!preset?.destination}>
         <label htmlFor={id('destination')}>Where do you want to go?</label>
         <select id={id('destination')} value={destination} onChange={(e) => setDestination(e.target.value)}>
           <option>{NOT_SURE}</option>
@@ -240,7 +272,7 @@ export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) 
         </select>
       </div>
 
-      <fieldset className="field" style={{ border: 'none', padding: 0 }}>
+      <fieldset className="field" style={{ border: 'none', padding: 0 }} hidden={compact}>
         <legend style={{ fontWeight: 700, color: 'var(--ink)', fontSize: '0.98rem', marginBottom: '0.4rem' }}>
           When do you want to travel?
         </legend>
@@ -267,7 +299,7 @@ export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) 
       </fieldset>
 
       {/* The calendar only appears once there is a date to put in it. */}
-      {dateMode === 'fixed' ? (
+      {dateMode === 'fixed' && !compact ? (
         <div className="field">
           <label htmlFor={id('date')}>Travel date</label>
           <input
@@ -290,7 +322,7 @@ export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) 
       ) : null}
 
       <div className="field-pair">
-        <div className="field">
+        <div className="field" hidden={compact}>
           <label htmlFor={id('nights')}>Nights</label>
           <input
             id={id('nights')}
@@ -326,7 +358,7 @@ export function EnquiryForm({ source }: { source: 'plan-my-trip' | 'contact' }) 
         style={{ width: '100%', justifyContent: 'center' }}
         disabled={pending}
       >
-        {pending ? 'Sending...' : 'Send My Trip Request on WhatsApp'}
+        {pending ? 'Sending...' : compact ? 'Get My Price on WhatsApp' : 'Send My Trip Request on WhatsApp'}
       </button>
     </form>
   );

@@ -20,7 +20,15 @@ export function GroupTourCard({ tour }: { tour: FdTour }) {
           <i className="corner tl" />
           <i className="corner tr" />
           <span className="frame" style={{ display: 'block', aspectRatio: '4 / 3' }}>
-            {tour.photo ? <img src={tour.photo} alt="" loading="lazy" sizes="(max-width: 980px) 50vw, 25vw" /> : null}
+            {tour.photo ? (
+              <img
+                src={tour.photo}
+                srcSet={`${tour.photo.replace('.jpg', '-640.jpg')} 640w, ${tour.photo} 1600w`}
+                alt=""
+                loading="lazy"
+                sizes="(max-width: 980px) 50vw, 25vw"
+              />
+            ) : null}
           </span>
           <span className="pass-meta">
             <span className="pass-route hand">

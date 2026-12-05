@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { site } from '@/lib/site';
 import { submitPartner } from '@/lib/submit-partner';
+import { track } from '@/lib/track';
 import { helpsPlanOptions, heardAboutOptions } from '@/lib/franchise';
 
 /**
@@ -71,6 +72,7 @@ export function FranchiseForm() {
     }
 
     setSaved(result.ok);
+    if (result.ok) track('franchise_submit');
     setSubmitted(true);
   }
 

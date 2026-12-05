@@ -6,7 +6,9 @@ import { IconPhone } from '@/components/ui';
 export function AnnouncementBar() {
   return (
     <div className="announce" role="status">
-      <span>{announcements[0]}</span>
+      <span>
+        <Link href="/group-tours/">{announcements[0]}</Link>
+      </span>
       <span>{announcements[1]}</span>
     </div>
   );

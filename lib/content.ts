@@ -189,7 +189,7 @@ export const faqs = [
   },
   {
     q: 'Do trips start from Kolhapur?',
-    a: 'Trips are priced from the arrival airport (example: Srinagar for Kashmir). We book your flights from Pune, Mumbai, Belgaum or Goa airport, whichever works best for you.',
+    a: 'Trips are priced from the arrival airport (example: Srinagar for Kashmir). We book your flights from any airport: Kolhapur, Pune, Mumbai, Belgaum or Goa, whichever works best for you.',
   },
   {
     q: 'Is my money safe?',

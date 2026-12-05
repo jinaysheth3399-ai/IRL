@@ -7,16 +7,17 @@ import { site, waLink, defaultWaMessage } from '@/lib/site';
 import { IconWhatsApp, IconPhone, IconPlane } from '@/components/ui';
 
 // Route codes read in the ticket voice: every destination departs from KLH.
-const navItems = [
+const navItems: { href: string; label: string; code: string; drawerOnly?: boolean; minor?: boolean }[] = [
   { href: '/', label: 'Home', code: 'KLH' },
   { href: '/india-trips/', label: 'India Trips', code: 'IND' },
   { href: '/world-trips/', label: 'World Trips', code: 'WLD' },
   { href: '/group-tours/', label: 'Group Tours', code: 'GRP' },
-  { href: '/how-it-works/', label: 'How It Works', code: 'PLN' },
+  { href: '/how-it-works/', label: 'How It Works', code: 'PLN', drawerOnly: true },
   { href: '/reviews/', label: 'Reviews', code: 'REV' },
   { href: '/about/', label: 'About Us', code: 'IRL' },
-  { href: '/digital-franchise/', label: 'Digital Franchise', code: 'DFP' },
   { href: '/contact/', label: 'Contact', code: 'TEL' },
+  // For partners, not travellers: last and quieter on desktop.
+  { href: '/digital-franchise/', label: 'Partner With Us', code: 'DFP', minor: true },
 ];
 
 export function Header() {
@@ -61,8 +62,8 @@ export function Header() {
           <nav className="site-nav" aria-label="Main">
             {/* Home is the logo on desktop; the drawer below still lists it. Nine
                 links do not fit beside the WhatsApp button at 1220px. */}
-            {navItems.filter((item) => item.href !== '/').map((item) => (
-              <Link key={item.href} href={item.href} aria-current={pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href)) ? 'page' : undefined}>
+            {navItems.filter((item) => item.href !== '/' && !item.drawerOnly).map((item) => (
+              <Link key={item.href} href={item.href} className={item.minor ? 'nav-minor' : undefined} aria-current={pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href)) ? 'page' : undefined}>
                 {item.label}
               </Link>
             ))}

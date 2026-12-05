@@ -32,7 +32,7 @@ export default function HomePage() {
           <p className="hero-sub">{site.subline}</p>
           <div className="hero-actions">
             <PlanTripButton />
-            <Link className="btn btn-ghost" href="/india-trips/">
+            <Link className="btn btn-ghost" href="#india">
               See All Trips
             </Link>
           </div>
@@ -103,6 +103,44 @@ export default function HomePage() {
         </section>
       ) : null}
 
+      {/* Reviews: proof early, before the how-it-works explanation. They used to
+          sit eight phone screens down, after most visitors had left. */}
+      <section className="section">
+        <div className="container">
+          <SectionHead title="What our travellers say" lead="Real guests, in their own words." />
+          <div className="grid-3">
+            {guestReviews.map((r, i) => (
+              <figure key={r.name} className="note" style={{ transform: `rotate(${[-0.6, 0.7, -0.4][i]}deg)` }}>
+                <i className="tape" aria-hidden="true" />
+                {r.photo ? <img className="review-photo" src={r.photo} alt={r.name} loading="lazy" /> : null}
+                <blockquote>
+                  <p>&ldquo;{r.text}&rdquo;</p>
+                </blockquote>
+                <figcaption className="review-byline hand">
+                  <span>
+                    {r.name}
+                    {r.tag ? (
+                      <>
+                        <br />
+                        <span style={{ fontWeight: 400 }}>{r.tag}</span>
+                      </>
+                    ) : null}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p style={{ marginTop: '1.75rem', display: 'flex', flexWrap: 'wrap', gap: '0.9rem' }}>
+            <Link className="btn btn-ghost" href="/reviews/">
+              Read All Reviews
+            </Link>
+            <a className="btn btn-ghost" href={site.google.reviews} target="_blank" rel="noopener noreferrer">
+              Our Reviews on Google
+            </a>
+          </p>
+        </div>
+      </section>
+
       {/* How it works, short */}
       <section className="section">
         <div className="container">
@@ -159,40 +197,6 @@ export default function HomePage() {
             rotate={1.5}
             sizes="(max-width: 640px) 100vw, 50vw"
           />
-        </div>
-      </section>
-
-      {/* Reviews sample */}
-      <section className="section">
-        <div className="container">
-          <SectionHead title="What our travellers say" lead="Real guests, in their own words." />
-          <div className="grid-3">
-            {guestReviews.map((r, i) => (
-              <figure key={r.name} className="note" style={{ transform: `rotate(${[-0.6, 0.7, -0.4][i]}deg)` }}>
-                <i className="tape" aria-hidden="true" />
-                {r.photo ? <img className="review-photo" src={r.photo} alt={r.name} loading="lazy" /> : null}
-                <blockquote>
-                  <p>&ldquo;{r.text}&rdquo;</p>
-                </blockquote>
-                <figcaption className="review-byline hand">
-                  <span>
-                    {r.name}
-                    {r.tag ? (
-                      <>
-                        <br />
-                        <span style={{ fontWeight: 400 }}>{r.tag}</span>
-                      </>
-                    ) : null}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <p style={{ marginTop: '1.75rem' }}>
-            <Link className="btn btn-ghost" href="/reviews/">
-              Read All Reviews
-            </Link>
-          </p>
         </div>
       </section>
 

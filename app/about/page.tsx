@@ -1,6 +1,20 @@
 import type { Metadata } from 'next';
 import { SectionHead } from '@/components/ui';
 import { aboutEnglish, founder } from '@/lib/content';
+import { siteUrl } from '@/lib/site';
+
+// The founder as a person the business markup can point to (see app/layout.tsx).
+const founderJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${siteUrl}/about/#founder`,
+  name: founder.name,
+  jobTitle: 'Founder',
+  image: `${siteUrl}${founder.photo}`,
+  description: founder.story[0],
+  worksFor: { '@id': `${siteUrl}/#agency` },
+  url: `${siteUrl}/about/`,
+};
 
 export const metadata: Metadata = {
   title: { absolute: 'About IRL | We are In Real Life' },
@@ -10,6 +24,10 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(founderJsonLd).replace(/</g, String.fromCharCode(92) + 'u003c') }}
+      />
       {/* Our story, in plain words */}
       <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
         <div className="container">

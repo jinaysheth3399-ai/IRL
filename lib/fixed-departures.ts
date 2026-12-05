@@ -73,6 +73,9 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 
 const data = raw as unknown as { syncedAt: string; builtOn: string; tours: FdTour[] };
 
+/** The same day as a plain date, for the sitemap. */
+export const fdBuiltOn = data.builtOn;
+
 /** The day the prices and seats were read from the ERP, e.g. "5 December 2026". */
 export const fdAsOf = longDate(data.builtOn);
 

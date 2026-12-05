@@ -17,7 +17,9 @@ export default function IndiaTripsPage() {
     <>
       <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
         <div className="container">
-          <h1>India Trips</h1>
+          <h1>
+            India Trips <span className="h1-sub">Tour packages from Kolhapur</span>
+          </h1>
           <p style={{ marginTop: '1rem', color: 'var(--cream-soft)', fontSize: '1.15rem' }}>
             Eight trips across India, planned person to person from Kolhapur. Every plan is a standard itinerary that we customize: days, hotels, route and food, built around your group.
           </p>

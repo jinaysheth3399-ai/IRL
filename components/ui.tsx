@@ -176,7 +176,15 @@ export function TripCard({
           <i className="corner tl" />
           <i className="corner tr" />
           <span className="frame" style={{ display: 'block', aspectRatio: '4 / 3' }}>
-            <img src={photo} alt="" loading="lazy" sizes="(max-width: 980px) 50vw, 25vw" />
+            {/* A card is at most a few hundred pixels wide: the small file is enough
+                on phones, the full one only where the card is large. */}
+            <img
+              src={photo}
+              srcSet={`${photo.replace('.jpg', '-640.jpg')} 640w, ${photo} 1600w`}
+              alt=""
+              loading="lazy"
+              sizes="(max-width: 980px) 50vw, 25vw"
+            />
           </span>
           <span className="pass-meta">
             <span className="pass-route hand">

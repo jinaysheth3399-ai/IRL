@@ -3,6 +3,30 @@ import Link from 'next/link';
 import { PlanTripButton, SectionHead, IconCheck } from '@/components/ui';
 import { GroupTourCard } from '@/components/fd';
 import { fdAsOf, groupTours, groupToursByRegion } from '@/lib/fixed-departures';
+import { siteUrl } from '@/lib/site';
+
+const listJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ItemList',
+      name: 'Group tours with fixed dates',
+      itemListElement: groupTours.map((t, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: t.title,
+        url: `${siteUrl}/group-tours/${t.slug}/`,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Group Tours', item: `${siteUrl}/group-tours/` },
+      ],
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   title: 'Group Tours with Fixed Dates from Mumbai',
@@ -23,6 +47,10 @@ export default function GroupToursPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd).replace(/</g, String.fromCharCode(92) + 'u003c') }}
+      />
       <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
         <div className="container">
           <h1>Group tours with fixed dates</h1>

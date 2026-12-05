@@ -100,7 +100,6 @@ export const helpsPlanOptions = ['Yes', 'No', 'Sometimes'];
 export const heardAboutOptions = [
   'A friend or family member',
   'Instagram',
-  'Facebook',
   'Google',
   'The IRL office in Kolhapur',
   'Someone from the IRL team',

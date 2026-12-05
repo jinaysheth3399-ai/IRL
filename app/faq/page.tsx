@@ -3,6 +3,14 @@ import { IconChevron, WaButton } from '@/components/ui';
 import { faqs } from '@/lib/content';
 import { defaultWaMessage } from '@/lib/site';
 
+// Google no longer shows FAQ rich results, but AI assistants read this markup
+// when someone asks how booking with IRL works.
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
 export const metadata: Metadata = {
   title: { absolute: 'FAQ | Questions everyone asks' },
   description: 'Plain answers to the twelve questions travellers ask us most, from advance and payments to food and visas.',
@@ -12,6 +20,10 @@ export default function FaqPage() {
   return (
     <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
       <div className="container">
+        <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, String.fromCharCode(92) + 'u003c') }}
+      />
         <h1 style={{ marginBottom: '2rem' }}>Questions everyone asks</h1>
         <div style={{ maxWidth: '52rem', marginInline: 'auto', display: 'grid', gap: '1rem' }}>
           {faqs.map((f, i) => (

@@ -5,6 +5,8 @@
 // identifier the CRM uses to recognise us, not a credential. The CRM does the
 // real gatekeeping with an origin check and rate limiting.
 
+import { pageUrlWithSource } from '@/lib/track';
+
 export type EnquiryValues = {
   name?: string;
   whatsapp: string;
@@ -47,7 +49,8 @@ export async function submitEnquiry(
         travelDate: v.datesNotFixed ? null : (v.date ?? null),
         nights: v.nights ?? null,
         pax: v.travellers ?? null,
-        pageUrl: typeof window !== 'undefined' ? window.location.href : null,
+        // The page, with the visit's ad tags put back on (see lib/track.ts).
+        pageUrl: typeof window !== 'undefined' ? pageUrlWithSource() : null,
         submittedAt: new Date().toISOString(),
       }),
     });

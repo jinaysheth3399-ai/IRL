@@ -6,6 +6,15 @@ import { AnnouncementBar, Footer } from '@/components/chrome';
 import { Header } from '@/components/site-header';
 import { FloatingWhatsApp } from '@/components/floating-wa';
 import { SiteLoader } from '@/components/loader';
+import { VisitLayer } from '@/components/visit';
+import Script from 'next/script';
+
+// Analytics tags load only when their ID is set in the host's environment
+// (see .env.example). The action hooks in lib/track.ts are already wired, so
+// adding an ID is the whole installation.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
 const display = Archivo({
   weight: ['600', '800', '900'],
@@ -57,7 +66,11 @@ export const metadata: Metadata = {
 const agencyJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TravelAgency',
+  // One id for the business, so every page's markup can point at the same entity.
+  '@id': `${siteUrl}/#agency`,
   name: site.fullName,
+  founder: { '@type': 'Person', '@id': `${siteUrl}/about/#founder`, name: 'Koustubh Rajepandhare' },
+  areaServed: { '@type': 'City', name: 'Kolhapur' },
   alternateName: site.name,
   url: siteUrl,
   image: `${siteUrl}/brand/irl-lockup.png`,
@@ -83,6 +96,17 @@ const agencyJsonLd = {
   },
 };
 
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  url: siteUrl,
+  name: site.fullName,
+  alternateName: site.name,
+  inLanguage: 'en-IN',
+  publisher: { '@id': `${siteUrl}/#agency` },
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -95,13 +119,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             requires; escaped so nothing in the data can close the script tag. */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(agencyJsonLd).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([agencyJsonLd, websiteJsonLd]).replace(/</g, '\\u003c') }}
         />
         {/* Runs before first paint: a repeat visitor in the same session must never
             see a flash of the intro before React can take it down. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem('irl-loader-seen'))document.documentElement.setAttribute('data-loader-seen','')}catch(e){}`,
+            // The intro is for someone who came to see IRL: a direct visit to the
+            // home page. Anyone arriving from an ad, a search result, a shared
+            // link or straight onto an inner page gets the page at once.
+            __html: `try{var s=sessionStorage,l=location,r=document.referrer;if(!s.getItem('irl-loader-seen')&&(l.pathname!=='/'||/[?&](utm_|gclid|gbraid|wbraid|gad_|fbclid|msclkid)/.test(l.search)||(r&&r.indexOf(l.host)<0)))s.setItem('irl-loader-seen','1');if(s.getItem('irl-loader-seen'))document.documentElement.setAttribute('data-loader-seen','')}catch(e){}`,
           }}
         />
         {/* Without JS the loader can never dismiss itself, so it must not exist. */}
@@ -114,6 +141,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <FloatingWhatsApp />
+        <VisitLayer />
+        {GA_ID || ADS_ID ? (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID ?? ADS_ID}`} strategy="afterInteractive" />
+            <Script id="gtag-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${
+                GA_ID ? `gtag('config','${GA_ID}');` : ''
+              }${ADS_ID ? `gtag('config','${ADS_ID}');` : ''}`}
+            </Script>
+          </>
+        ) : null}
+        {PIXEL_ID ? (
+          <Script id="meta-pixel" strategy="afterInteractive">
+            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');fbq('track','PageView');`}
+          </Script>
+        ) : null}
       </body>
     </html>
   );

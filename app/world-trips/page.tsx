@@ -17,7 +17,9 @@ export default function WorldTripsPage() {
     <>
       <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
         <div className="container">
-          <h1>World Trips</h1>
+          <h1>
+            World Trips <span className="h1-sub">International tour packages from Kolhapur</span>
+          </h1>
           <p style={{ marginTop: '1rem', color: 'var(--cream-soft)', fontSize: '1.15rem' }}>
             Eight trips across the world, with full visa and flight help from our Kolhapur office. Every plan is a standard itinerary that we customize: days, hotels, route and food, built around your group.
           </p>

@@ -193,7 +193,9 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
             <p className="hand fd-kicker">
               <Link href="/group-tours/">Group tours</Link> / {t.regionLabel}
             </p>
-            <h1>{t.title}</h1>
+            <h1 data-enquiry-destination={t.title} data-enquiry-nights={t.nights}>
+              {t.title}
+            </h1>
             <p style={{ marginTop: '1rem', color: 'var(--cream-soft)', fontSize: '1.15rem' }}>{routeLine(t)}</p>
             <span className="sr-only">This trip includes:</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '1.5rem' }}>
