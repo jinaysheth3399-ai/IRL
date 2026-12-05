@@ -2448,3 +2448,43 @@ a.fd-date:focus-visible {
 .pass-duration {
   white-space: nowrap;
 }
+
+/* Google rating stamp (components/rating.tsx). Night chrome: lime hairline,
+   no shadow. Placed only on night surfaces; on paper it would need leaf. */
+.rating-stamp {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(166, 212, 32, 0.45);
+  border-radius: 8px;
+  color: var(--paper);
+  text-decoration: none;
+  font-family: var(--font-hand), monospace;
+  transition: border-color 0.2s ease-out;
+}
+
+.rating-stamp:hover,
+.rating-stamp:focus-visible {
+  border-color: var(--lime);
+}
+
+.rating-stars {
+  color: var(--lime);
+  letter-spacing: 0.08em;
+}
+
+.rating-num {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.rating-meta {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cloud);
+}
