@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { SectionHead } from '@/components/ui';
+import { SectionHead, PlanTripButton, WaButton } from '@/components/ui';
 import { aboutEnglish, founder } from '@/lib/content';
-import { siteUrl } from '@/lib/site';
+import { siteUrl, defaultWaMessage } from '@/lib/site';
 
 // The founder as a person the business markup can point to (see app/layout.tsx).
 const founderJsonLd = {
@@ -91,25 +91,47 @@ export default function AboutPage() {
       <section className="section">
         <div className="container">
           <SectionHead title="The numbers so far" />
-          <div className="grid-cards" style={{ gap: '1rem' }}>
+          <div className="about-stats">
             {[
               '30+ countries travelled',
               '1,00,000+ travellers served by our team',
               '20 years combined in travel',
               '1 city we call home',
-            ].map((line, i) => (
-              <p
-                key={line}
-                className="stub"
-                style={{ transform: `rotate(${[-1, 0.8, -0.6, 1.2][i]}deg)`, margin: 0, textAlign: 'center' }}
-              >
-                {line}
-              </p>
-            ))}
+            ].map((line, i) => {
+              // The figure is everything before the first space; the words after
+              // it become its label. The sentence still reads whole to a screen
+              // reader because the space stays between the two.
+              const cut = line.indexOf(' ');
+              return (
+                <p
+                  key={line}
+                  className="stub about-stat"
+                  style={{ transform: `rotate(${[-1, 0.8, -0.6, 1.2][i]}deg)` }}
+                >
+                  <span className="about-stat-num">{line.slice(0, cut)}</span>{' '}
+                  <span className="about-stat-label">{line.slice(cut + 1)}</span>
+                </p>
+              );
+            })}
           </div>
-          <p className="hand" style={{ marginTop: '1.1rem', color: 'var(--cream-soft)', fontSize: '1.1rem' }}>
+          <p className="hand" style={{ marginTop: '1.5rem', color: 'var(--cream-soft)', fontSize: '1.1rem' }}>
             Real numbers only. These update as they grow.
           </p>
+        </div>
+      </section>
+
+      {/* Every page ends in a conversation */}
+      <section className="section">
+        <div className="container">
+          <div className="note page-close">
+            <i className="tape" aria-hidden="true" />
+            <h2>Come and plan your trip with us.</h2>
+            <p>Walk into our office in Kolhapur, or start with one message.</p>
+            <div className="page-close-actions">
+              <PlanTripButton />
+              <WaButton message={defaultWaMessage}>Chat on WhatsApp</WaButton>
+            </div>
+          </div>
         </div>
       </section>
     </>

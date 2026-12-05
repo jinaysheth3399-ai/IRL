@@ -11,33 +11,30 @@ export const metadata: Metadata = {
 
 export default function PlanMyTripPage() {
   return (
-    <>
-      <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
-        <div className="container" style={{ maxWidth: '48rem', textAlign: 'center' }}>
-          <h1>Tell us your dream trip. We will do the rest.</h1>
-          <p style={{ marginTop: '1rem', marginInline: 'auto', color: 'var(--cream-soft)', fontSize: '1.15rem' }}>
+    <section className="section" style={{ paddingTop: 'clamp(1.75rem, 4vw, 3rem)' }}>
+      {/* The promise on the left, the form on the right, so the form is the
+          first screen. On phones the form follows the promise directly and the
+          "in a hurry" line comes after it. */}
+      <div className="container plan-hero">
+        <div className="plan-hero-intro">
+          <h1 className="h1-compact">Tell us your dream trip. We will do the rest.</h1>
+          <p className="plan-promise">
             Fill this small form. You will hear from us within 24 hours. No spam, no pressure.
           </p>
         </div>
-      </section>
 
-      <section className="section" style={{ paddingTop: '2.75rem' }}>
-        <div className="container">
-          <PlanForm />
+        <PlanForm />
 
-          <div style={{ maxWidth: '40rem', marginInline: 'auto', marginTop: '2.75rem', textAlign: 'center' }}>
-            <p style={{ marginInline: 'auto', color: 'var(--cream-soft)' }}>
-              In a hurry? WhatsApp us directly or call us. Office open 10 am to 7 pm, all days.
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem', justifyContent: 'center', marginTop: '1.1rem' }}>
-              <WaButton message={defaultWaMessage}>Plan My Trip on WhatsApp</WaButton>
-              <a className="btn btn-ghost" href={site.phoneLink}>
-                <IconPhone /> {site.phoneDisplay}
-              </a>
-            </div>
+        <div className="plan-hurry">
+          <p>In a hurry? WhatsApp us directly or call us. Office open 10 am to 7 pm, all days.</p>
+          <div className="plan-hurry-actions">
+            <WaButton message={defaultWaMessage}>Plan My Trip on WhatsApp</WaButton>
+            <a className="btn btn-ghost" href={site.phoneLink}>
+              <IconPhone /> {site.phoneDisplay}
+            </a>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

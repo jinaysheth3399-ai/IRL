@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { SectionHead, WaButton } from '@/components/ui';
+import { SectionHead, WaButton, PlanTripButton } from '@/components/ui';
+import { RatingStamp } from '@/components/rating';
 import { guestReviews } from '@/lib/content';
 import { defaultWaMessage, site } from '@/lib/site';
 
@@ -15,8 +15,9 @@ export default function ReviewsPage() {
     <>
       <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
         <div className="container">
-          <h1 style={{ marginBottom: '1.5rem' }}>Real trips. Real people. Real reviews.</h1>
-          <div className="grid-3">
+          <h1 style={{ marginBottom: '1.25rem' }}>Real trips. Real people. Real reviews.</h1>
+          <RatingStamp />
+          <div className="grid-3 reviews-grid">
             {guestReviews.map((r, i) => (
               <figure key={r.name} className="note" style={{ transform: `rotate(${[-0.6, 0.7, -0.4][i % 3]}deg)` }}>
                 <i className="tape" aria-hidden="true" />
@@ -79,9 +80,7 @@ export default function ReviewsPage() {
         <div className="container" style={{ textAlign: 'center' }}>
           <h2>Want to be on this page? Take a trip with us.</h2>
           <div style={{ marginTop: '1.5rem' }}>
-            <Link className="btn btn-primary" href="/plan-my-trip/">
-              Plan My Trip
-            </Link>
+            <PlanTripButton />
           </div>
         </div>
       </section>

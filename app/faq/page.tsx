@@ -25,7 +25,7 @@ export default function FaqPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, String.fromCharCode(92) + 'u003c') }}
       />
         <h1 style={{ marginBottom: '2rem' }}>Questions everyone asks</h1>
-        <div style={{ maxWidth: '52rem', marginInline: 'auto', display: 'grid', gap: '1rem' }}>
+        <div className="faq-list">
           {faqs.map((f, i) => (
             <div key={f.q} className="note" style={{ transform: `rotate(${i % 2 === 0 ? -0.35 : 0.4}deg)`, padding: '1.1rem 1.4rem' }}>
               <details className="fold" open={i === 0}>
