@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { site, waLink, defaultWaMessage } from '@/lib/site';
-import { IconWhatsApp, IconPhone, IconPlane } from '@/components/ui';
+import { indiaTrips, worldTrips } from '@/lib/destinations';
+import { IconWhatsApp, IconPhone, IconPlane, PlanTripButton } from '@/components/ui';
 
 // Route codes read in the ticket voice: every destination departs from KLH.
 const navItems: { href: string; label: string; code: string; drawerOnly?: boolean; minor?: boolean }[] = [
@@ -20,9 +21,31 @@ const navItems: { href: string; label: string; code: string; drawerOnly?: boolea
   { href: '/digital-franchise/', label: 'Partner With Us', code: 'DFP', minor: true },
 ];
 
+// A trip page lives under /trips/, but the visitor reached it from India Trips
+// or World Trips, so that is the menu item it belongs to.
+const indiaSlugs = new Set(indiaTrips.map((d) => d.slug));
+const worldSlugs = new Set(worldTrips.map((d) => d.slug));
+
+function sectionOf(pathname: string): string {
+  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  const trip = /^\/trips\/([^/]+)\/$/.exec(path)?.[1];
+  if (trip && indiaSlugs.has(trip)) return '/india-trips/';
+  if (trip && worldSlugs.has(trip)) return '/world-trips/';
+  return path;
+}
+
+/** 'page' for the page itself, 'true' for the section a deeper page sits in. */
+function currentFor(href: string, pathname: string): 'page' | 'true' | undefined {
+  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  if (path === href) return 'page';
+  if (href !== '/' && sectionOf(path).startsWith(href)) return 'true';
+  return undefined;
+}
+
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -40,18 +63,29 @@ export function Header() {
       }
     };
 
+    // The drawer hangs from the header, and above the page top the announcement
+    // bar pushes the header down. Its height is the room left below the header,
+    // so the last line (the opening hours) never runs off the screen.
+    const fit = () => {
+      const header = headerRef.current;
+      if (header) header.style.setProperty('--drawer-top', `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
+    };
+
+    fit();
     document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', fit);
     drawerRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
 
     return () => {
       document.body.style.overflow = '';
       document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', fit);
     };
   }, [open]);
 
   return (
-    <header className={`site-header${open ? ' menu-open' : ''}`}>
+    <header ref={headerRef} className={`site-header${open ? ' menu-open' : ''}`}>
       <div className="container">
         <div className="bar">
           <Link className="brand" href="/">
@@ -63,7 +97,7 @@ export function Header() {
             {/* Home is the logo on desktop; the drawer below still lists it. Nine
                 links do not fit beside the WhatsApp button at 1220px. */}
             {navItems.filter((item) => item.href !== '/' && !item.drawerOnly).map((item) => (
-              <Link key={item.href} href={item.href} className={item.minor ? 'nav-minor' : undefined} aria-current={pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href)) ? 'page' : undefined}>
+              <Link key={item.href} href={item.href} className={item.minor ? 'nav-minor' : undefined} aria-current={currentFor(item.href, pathname)}>
                 {item.label}
               </Link>
             ))}
@@ -106,12 +140,21 @@ export function Header() {
 
       <div className="nav-scrim" onClick={() => setOpen(false)} aria-hidden="true" />
 
-      <div className="nav-drawer" id="site-menu" ref={drawerRef}>
+      {/* A tap on any link closes the drawer, even one to the page already open,
+          which would otherwise leave the menu standing over it. */}
+      <div
+        className="nav-drawer"
+        id="site-menu"
+        ref={drawerRef}
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest('a')) setOpen(false);
+        }}
+      >
         <nav className="drawer-nav" aria-label="Main menu">
           {navItems.map((item) => {
-            const current = pathname === item.href;
+            const current = currentFor(item.href, pathname);
             return (
-              <Link key={item.href} href={item.href} aria-current={current ? 'page' : undefined}>
+              <Link key={item.href} href={item.href} aria-current={current}>
                 <span className="drawer-label">{item.label}</span>
                 {current ? <IconPlane size={15} /> : null}
                 <span className="drawer-code hand">{item.code}</span>
@@ -120,11 +163,10 @@ export function Header() {
           })}
         </nav>
 
+        {/* WhatsApp is already in the header bar above, so the drawer offers
+            the form instead of a second WhatsApp button. */}
         <div className="drawer-actions">
-          <a className="btn btn-wa" href={waLink(defaultWaMessage)} target="_blank" rel="noopener noreferrer">
-            <IconWhatsApp size={18} />
-            Chat With Us
-          </a>
+          <PlanTripButton />
           <a className="drawer-phone" href={site.phoneLink}>
             <IconPhone size={18} />
             {site.phoneDisplay}
