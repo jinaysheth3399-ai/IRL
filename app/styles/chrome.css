@@ -1,2 +1,245 @@
 /* chrome: area styles, loaded after globals.css so equal-specificity rules here win.
    Owned by one area of the site; see app/layout.tsx for the load order. */
+
+/* ---- Desktop nav ---- */
+
+/* The dashed lime rule is the flight path parked under the page you are on, and
+   only there. Hover is the quieter lime wash from globals.css, so a hovered link
+   never looks like a second current page. Keyboard focus keeps the global lime
+   outline. */
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  transform: scaleX(0);
+}
+
+/* 'page' for the page itself, 'true' for a trip or tour inside that section.
+   After the hover rule, so the current link keeps its rule while hovered. */
+.site-nav a[aria-current] {
+  color: var(--lime);
+}
+
+.site-nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.site-nav a.nav-minor:hover:not([aria-current]) {
+  color: var(--paper);
+}
+
+/* ---- Phone drawer ---- */
+
+.drawer-nav a[aria-current] {
+  color: var(--lime);
+}
+
+.drawer-nav a[aria-current] .drawer-code {
+  color: var(--lime);
+}
+
+/* --drawer-top is the header's bottom edge, set by the header while the drawer
+   is open: above the page top the announcement bar pushes the header down, and
+   the drawer must still end at the bottom of the screen. */
+.nav-drawer {
+  max-height: calc(100dvh - var(--drawer-top, 100%));
+  overscroll-behavior: contain;
+}
+
+/* On shorter phones the rows give up a little height (still above 44px) so the
+   button, phone number and hours fit under them without scrolling. */
+@media (max-height: 860px) {
+  .drawer-nav a {
+    min-height: 50px;
+  }
+}
+
+.drawer-actions .btn-primary {
+  width: 100%;
+  justify-content: center;
+}
+
+/* The phone action bar would sit over the drawer's phone number and hours, and
+   its WhatsApp button would be the second one on screen. */
+body:has(.site-header.menu-open) .cta-bar {
+  display: none;
+}
+
+/* ---- Announcement bar ---- */
+
+/* The two messages share one grid cell instead of being pinned over a fixed
+   height, so the bar is as tall as the longer message needs: one line where it
+   fits, two where it does not, and never a clipped word. */
+.announce {
+  display: grid;
+  height: auto;
+  min-height: 2.3rem;
+}
+
+.announce span {
+  grid-area: 1 / 1;
+  position: relative;
+  inset: auto;
+  padding: 0 1rem;
+}
+
+/* The whole height of the bar is the link's tap area, so the vertical padding
+   sits on the link, not around it. */
+.announce a {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding-block: 0.3rem;
+}
+
+/* The global lime focus ring vanishes on the lime bar. */
+.announce a:focus-visible {
+  outline-color: var(--night);
+  outline-offset: -3px;
+}
+
+/* On phones: 13px, slightly tighter, so the longer message stays on one line
+   from 390px up; at 360px it breaks after the first sentence, not mid-phrase. */
+@media (max-width: 640px) {
+  .announce {
+    min-height: 44px;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .announce span {
+    padding-inline: 0.6rem;
+  }
+  .announce a {
+    padding-block: 0.4rem;
+  }
+}
+
+/* Both messages sit in the same spot, so the one painted last (the office
+   hours) was on top even while invisible and swallowed taps meant for the group
+   tours link. The message on show now also comes to the top. */
+.announce span {
+  animation-name: announce-swap-top;
+}
+
+@keyframes announce-swap-top {
+  0% { opacity: 0; transform: translateY(8px); z-index: 2; }
+  3% { opacity: 1; transform: translateY(0); z-index: 2; }
+  47% { opacity: 1; transform: translateY(0); z-index: 2; }
+  50% { opacity: 0; transform: translateY(-8px); z-index: 1; }
+  100% { opacity: 0; z-index: 1; }
+}
+
+/* Hold still while someone is reading or about to tap. */
+.announce:hover span {
+  animation-play-state: paused;
+}
+
+/* A keyboard user who tabs onto the link sees the message it belongs to. */
+.announce span:focus-within {
+  animation: none;
+  opacity: 1;
+  z-index: 3;
+}
+
+.announce:focus-within span:not(:focus-within) {
+  animation: none;
+  opacity: 0;
+}
+
+/* ---- Footer ---- */
+
+.brand-mark-footer {
+  margin-bottom: 0.6rem;
+}
+
+.footer-tagline {
+  color: var(--cloud);
+  font-size: 1.1rem;
+}
+
+.footer-blurb {
+  margin-top: 0.6rem;
+  color: var(--cloud);
+}
+
+.site-footer .footer-phone {
+  min-height: 44px;
+  margin-block: 0.2rem 0;
+}
+
+/* Every footer link is a 44px tap target: the height comes from the link box,
+   not from extra space between lines. */
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.6rem;
+}
+
+.footer-contact span {
+  color: var(--cloud);
+}
+
+.footer-contact a,
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  vertical-align: top;
+}
+
+.site-footer h3.footer-follow {
+  margin-top: 1rem;
+}
+
+/* Two columns read top to bottom: trips and planning, then the company. */
+.footer-links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  column-gap: 1.25rem;
+}
+
+.footer-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  transition: color 0.2s ease-out;
+}
+
+.footer-links a:hover {
+  color: var(--lime);
+}
+
+/* globals.css spans the closing line and its dashed rule across the container;
+   on phones it wraps, so even out the lines. */
+.footer-bottom {
+  text-wrap: balance;
+}
+
+.footer-copy {
+  max-width: none;
+  margin-top: 0.6rem;
+  color: var(--cloud);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ---- Reduced motion ---- */
+
+/* globals.css shows the first message only and stops the swap; this keeps the
+   swap stopped (the animation-name above would restart it) and the bar the same
+   height as with motion. */
+@media (prefers-reduced-motion: reduce) {
+  .announce {
+    padding-block: 0;
+  }
+  .announce span {
+    animation: none;
+  }
+}
