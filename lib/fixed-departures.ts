@@ -86,8 +86,22 @@ export const fdAsOf = longDate(data.builtOn);
  */
 const PREVIEW_DRAFTS = process.env.FD_PREVIEW_DRAFTS === '1';
 
+/**
+ * Cheapest plan first, so the first plan a visitor sees carries the tour's own
+ * "from" price. The ERP lists plans in supplier order (a Combo before the
+ * cheaper Saver). Unpriced plans go last; ties keep the supplier order.
+ */
+function cheapestFirst(plans: FdPlan[]): FdPlan[] {
+  return plans
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => (a.p.fromPrice ?? Infinity) - (b.p.fromPrice ?? Infinity) || a.i - b.i)
+    .map((x) => x.p);
+}
+
 /** Every tour a visitor may see. Drafts never leave this file. */
-export const groupTours: FdTour[] = data.tours.filter((t) => t.status === 'live' || PREVIEW_DRAFTS);
+export const groupTours: FdTour[] = data.tours
+  .filter((t) => t.status === 'live' || PREVIEW_DRAFTS)
+  .map((t) => ({ ...t, plans: cheapestFirst(t.plans) }));
 
 /** Drafts, for the build log only. */
 export const draftGroupTours: FdTour[] = data.tours.filter((t) => t.status !== 'live');
@@ -153,6 +167,14 @@ export function routeLine(t: Pick<FdTour, 'route'>): string {
 /** The basis that keeps a group-tour price honest, said the same way everywhere. */
 export function fdBasis(t: Pick<FdTour, 'flightsIncluded' | 'from'>): string {
   return t.flightsIncluded ? `twin sharing, flights from ${t.from} included` : 'twin sharing, flights not included';
+}
+
+/**
+ * The same basis cut to one line for a tour card. Never dropped: the full
+ * fdBasis sits once under each region on /group-tours/ and on the tour page.
+ */
+export function fdBasisShort(t: Pick<FdTour, 'flightsIncluded'>): string {
+  return t.flightsIncluded ? 'Per person, twin sharing, flights incl.' : 'Per person, twin sharing, no flights';
 }
 
 /** Departures of a plan bucketed by month, in order. */

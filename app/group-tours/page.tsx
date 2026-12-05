@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PlanTripButton, SectionHead, IconCheck } from '@/components/ui';
 import { GroupTourCard } from '@/components/fd';
-import { fdAsOf, groupTours, groupToursByRegion } from '@/lib/fixed-departures';
+import { fdAsOf, fdBasis, groupTours, groupToursByRegion, type FdTour } from '@/lib/fixed-departures';
 import { siteUrl } from '@/lib/site';
 
 const listJsonLd = {
@@ -38,8 +38,21 @@ const promises = [
   'The date is fixed. So is the flight.',
   'One price per person covers what the page lists.',
   'The group size is written on every trip, so you know who you travel with.',
+  'Flights are from Mumbai unless the trip says otherwise. We can arrange your travel from Kolhapur to the airport.',
   'Booked through our Kolhapur office, with one person to call.',
 ];
+
+/**
+ * The full price basis, said once per region so the cards can carry the short
+ * form. When a region mixes tours with and without flights, the cards say
+ * which is which.
+ */
+function regionTerms(tours: FdTour[]): string {
+  const bases = [...new Set(tours.map((t) => fdBasis(t)))];
+  return bases.length === 1
+    ? `Prices are per person on ${bases[0]}, as on ${fdAsOf}.`
+    : `Prices are per person on twin sharing, as on ${fdAsOf}. Each tour says whether flights are included.`;
+}
 
 export default function GroupToursPage() {
   const regions = groupToursByRegion();
@@ -51,13 +64,11 @@ export default function GroupToursPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd).replace(/</g, String.fromCharCode(92) + 'u003c') }}
       />
-      <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
+      <section className="section fd-list-top">
         <div className="container">
-          <h1>Group tours with fixed dates</h1>
-          <p style={{ marginTop: '1rem', color: 'var(--cream-soft)', fontSize: '1.15rem', maxWidth: '62ch' }}>
-            These trips leave on set dates with the flights, hotels and sightseeing already arranged. You pick a date,
-            we hold your seats. Flights are from Mumbai unless the trip says otherwise, and we can arrange your travel from
-            Kolhapur to the airport.
+          <h1 className="fd-list-h1">Group tours with fixed dates</h1>
+          <p className="fd-list-lead">
+            Pick a date and we hold your seats, with the flights, hotels and sightseeing already arranged.
           </p>
           {regions.length > 1 ? (
             <nav className="fd-jump" aria-label="Jump to a region">
@@ -72,10 +83,11 @@ export default function GroupToursPage() {
       </section>
 
       {regions.map((r) => (
-        <section key={r.key} className="section" id={r.key} style={{ paddingTop: '2.5rem' }}>
+        <section key={r.key} className="section fd-region-sec" id={r.key}>
           <div className="container">
             <h2 className="hand fd-region">{r.label}</h2>
-            <div className="grid-cards">
+            {r.tours.some((t) => t.fromPrice != null) ? <p className="fd-region-terms">{regionTerms(r.tours)}</p> : null}
+            <div className="grid-cards fd-grid">
               {r.tours.map((t) => (
                 <GroupTourCard key={t.slug} tour={t} />
               ))}

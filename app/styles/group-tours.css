@@ -1,2 +1,683 @@
 /* group-tours: area styles, loaded after globals.css so equal-specificity rules here win.
    Owned by one area of the site; see app/layout.tsx for the load order. */
+
+/* ==== Group tour pass (components/fd.tsx) ====
+   Used on the home page, /group-tours/ and under "More group tours".
+   Everything on the pass is paper, so green is Deep Leaf. */
+
+/* Passes in a row are one height: the link, the print and the meta strip all
+   stretch, and the fare foot sits on the bottom edge, so prices line up across
+   the row. globals.css holds passes at align-self:start so a short pass never
+   leaves its hit area hanging into empty night; a stretched pass fills its
+   whole cell, so there is no empty night to guard against. */
+.grid-cards > a.fd-card,
+.fd-more > a.fd-card {
+  align-self: stretch;
+}
+
+a.fd-card {
+  display: flex;
+  min-width: 0;
+}
+
+a.fd-card .fd-pass {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fd-pass-photo {
+  display: block;
+  flex: none;
+  aspect-ratio: 4 / 3;
+}
+
+.fd-pass .fd-pass-meta {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  /* Route row, then the name takes the slack, then the dates line, so the
+     dates and the fare below them sit at the same height on every pass. */
+  grid-template-rows: auto 1fr auto;
+  padding-bottom: 0;
+}
+
+.fd-pass .pass-name {
+  align-self: start;
+}
+
+/* Route and nights never wrap. When the city is too long, the city gives way
+   with an ellipsis; BOM, the plane and the nights always show in full. */
+.fd-pass .fd-pass-route {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.fd-pass-route > * {
+  flex: none;
+}
+
+.fd-pass-route > .fd-pass-city {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fd-pass-season {
+  grid-column: 1 / -1;
+  margin-top: 0.45rem;
+  text-wrap: balance;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* The fare foot: price in the display face, then the one-line basis. The tear
+   rule runs the full width of the print, the same extent as the rule above
+   the meta strip. */
+.fd-pass-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.75rem;
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.35rem 0.1rem;
+  border-top: 1px dashed rgba(20, 19, 14, 0.3);
+}
+
+.fd-pass-fare {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+/* Currency is a mono word at full ink, never a glyph and never dimmed. */
+.fd-pass-cur {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.fd-pass-num {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.fd-pass-num.is-ask {
+  font-size: 1.05rem;
+}
+
+/* The basis is the honesty line: full ink, readable body face. It may wrap on
+   the narrowest passes; it is never cut. */
+.fd-pass-basis {
+  /* Always its own line, so every pass in a row has the same foot. */
+  flex-basis: 100%;
+  /* On the narrowest four-up passes (about 1000px screens) it takes two
+     even lines rather than leaving one word alone. */
+  text-wrap: balance;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+/* ---- Sideways pass: phones, and every compact pass ----
+   Photo on the left, details on the right, the fare foot across the bottom
+   like a ticket stub. One rule set per trigger, kept in step by hand. */
+
+a.fd-card.is-compact .fd-pass {
+  display: grid;
+  grid-template-columns: clamp(5.25rem, 24vw, 6.5rem) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: 0.75rem;
+}
+
+.fd-card.is-compact .fd-pass-photo {
+  aspect-ratio: auto;
+  min-height: 4.5rem;
+}
+
+.fd-card.is-compact .fd-pass-photo img {
+  position: absolute;
+  inset: 0;
+}
+
+.fd-card.is-compact .fd-pass-meta {
+  margin-top: 0;
+  padding: 0.1rem 0 0;
+  border-top: 0;
+}
+
+.fd-card.is-compact .pass-route {
+  letter-spacing: 0.1em;
+}
+
+.fd-card.is-compact .pass-duration {
+  letter-spacing: 0.08em;
+}
+
+.fd-card.is-compact .fd-pass-season {
+  letter-spacing: 0.04em;
+}
+
+.fd-card.is-compact .pass-name {
+  font-size: 1.02rem;
+}
+
+.fd-card.is-compact .fd-pass-foot {
+  grid-column: 1 / -1;
+  margin-top: 0.6rem;
+}
+
+/* The tick on the top-right corner would sit on the nights. */
+.fd-card.is-compact .corner.tr {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  /* One pass per row. The home page grid is not ours, hence :has(). */
+  .fd-grid,
+  .grid-cards:has(> a.fd-card) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  a.fd-card .fd-pass {
+    display: grid;
+    /* The photo gives way first on the narrowest phones, so the dates line
+       and the route keep their room. */
+    grid-template-columns: clamp(5.25rem, 24vw, 7.5rem) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 0.75rem;
+  }
+
+  .fd-card .fd-pass-photo {
+    aspect-ratio: auto;
+    min-height: 4.5rem;
+  }
+
+  .fd-card .fd-pass-photo img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .fd-card .fd-pass-meta {
+    margin-top: 0;
+    padding: 0.1rem 0 0;
+    border-top: 0;
+  }
+
+  .fd-card .pass-route {
+    letter-spacing: 0.1em;
+  }
+
+  .fd-card .pass-duration {
+    letter-spacing: 0.08em;
+  }
+
+  .fd-card .fd-pass-season {
+    letter-spacing: 0.04em;
+  }
+
+  .fd-card .pass-name {
+    font-size: 1.02rem;
+  }
+
+  .fd-card .fd-pass-foot {
+    grid-column: 1 / -1;
+    margin-top: 0.6rem;
+  }
+
+  .fd-card .corner.tr {
+    display: none;
+  }
+}
+
+/* ==== /group-tours/ ==== */
+
+.fd-list-top {
+  padding-top: clamp(1.75rem, 5vw, 4rem);
+}
+
+.fd-list-h1 {
+  font-size: clamp(2rem, 6.4vw, 4.6rem);
+}
+
+.fd-list-lead {
+  margin-top: 0.75rem;
+  max-width: 60ch;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--cloud);
+}
+
+/* Jump chips are links, so they get a full 44px tap height. */
+.fd-jump {
+  margin-top: 1.25rem;
+  gap: 0.5rem;
+}
+
+.fd-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 44px;
+  padding-inline: 0.85rem;
+}
+
+/* On phones the chips ride one scrolling row, like the header nav, fading at
+   the right edge, instead of three rows of wrapped chips above the first tour.
+   The row bleeds to the screen edges; the padding keeps focus rings unclipped. */
+@media (max-width: 640px) {
+  .fd-jump {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -1.25rem;
+    padding: 6px 1.25rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.25rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2.25rem), transparent);
+  }
+
+  .fd-jump::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fd-jump a {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+.fd-region-sec {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  /* Clears the sticky header when a jump chip lands here. */
+  scroll-margin-top: 3.5rem;
+}
+
+.fd-region {
+  margin-bottom: 0.3rem;
+}
+
+/* The full price basis, once per region; the passes carry the short form. */
+.fd-region-terms {
+  margin-bottom: 1.25rem;
+  max-width: 70ch;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--cloud);
+}
+
+/* ==== Tour page: first screen ==== */
+
+.fd-hero {
+  padding-top: clamp(1.25rem, 4vw, 3rem);
+}
+
+.fd-hero-grid {
+  align-items: center;
+  gap: 3rem;
+}
+
+/* Breadcrumb links get a 44px tap height; the line itself stays tight. */
+.fd-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.55rem;
+  margin-bottom: 0.15rem;
+}
+
+.fd-kicker a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.fd-h1 {
+  font-size: clamp(2.3rem, 5.6vw, 4.4rem);
+}
+
+/* Long tour names would run four lines on a phone at full display size. */
+.fd-h1.is-long {
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+}
+
+.fd-h1.is-longer {
+  font-size: clamp(1.75rem, 3.7vw, 2.8rem);
+}
+
+.fd-hero-route {
+  margin-top: 0.7rem;
+  font-size: 1.1rem;
+  color: var(--cloud);
+}
+
+/* The page's one fare numeral, in a stub on night, right under the name. */
+.fd-hero-fare {
+  margin-top: 1.25rem;
+  width: fit-content;
+  max-width: 100%;
+  transform: rotate(-0.6deg);
+}
+
+.fd-next {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cloud);
+}
+
+.fd-next strong {
+  color: var(--paper);
+}
+
+.fd-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.fd-facts-sec {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.fd-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.fd-facts {
+  gap: 1rem;
+}
+
+.fd-dates-sec {
+  scroll-margin-top: 2.5rem;
+}
+
+/* Focus on paper takes leaf: a lime ring all but disappears on paper. */
+.fd-plan :focus-visible,
+.fd-itin :focus-visible {
+  outline-color: var(--leaf);
+}
+
+/* ==== Plan switcher (components/fd-plans.tsx) ====
+   Native radios, one per plan, then the option labels, then the panels. The
+   sibling rules below show the panel and mark the label for the checked
+   radio, for up to six plans. */
+
+.fd-switch {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.fd-switch-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  clip: rect(0, 0, 0, 0);
+}
+
+.fd-switch-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.6rem;
+  max-width: 50rem;
+  margin-bottom: 1.5rem;
+}
+
+.fd-switch-opt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  min-height: 3.6rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(243, 239, 230, 0.4);
+  border-radius: 8px;
+  color: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.2s ease-out, background-color 0.2s ease-out, color 0.2s ease-out;
+}
+
+.fd-switch-opt:hover {
+  border-color: var(--lime);
+}
+
+.fd-switch-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 1.08rem;
+  line-height: 1.15;
+}
+
+/* The radio mark, drawn so it reads as a choice of one. */
+.fd-switch-name::before {
+  content: '';
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.fd-switch-from {
+  padding-left: 1.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cloud);
+}
+
+/* Chosen: the option turns to paper, like the card it opens. */
+.fd-switch > .fd-switch-input:nth-of-type(1):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(1),
+.fd-switch > .fd-switch-input:nth-of-type(2):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(2),
+.fd-switch > .fd-switch-input:nth-of-type(3):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(3),
+.fd-switch > .fd-switch-input:nth-of-type(4):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(4),
+.fd-switch > .fd-switch-input:nth-of-type(5):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(5),
+.fd-switch > .fd-switch-input:nth-of-type(6):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(6) {
+  background-color: var(--paper);
+  background-image: var(--grain), linear-gradient(150deg, rgba(255, 252, 244, 0.5), rgba(214, 205, 180, 0.28));
+  border-color: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+.fd-switch > .fd-switch-input:nth-of-type(1):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(1) .fd-switch-from,
+.fd-switch > .fd-switch-input:nth-of-type(2):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(2) .fd-switch-from,
+.fd-switch > .fd-switch-input:nth-of-type(3):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(3) .fd-switch-from,
+.fd-switch > .fd-switch-input:nth-of-type(4):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(4) .fd-switch-from,
+.fd-switch > .fd-switch-input:nth-of-type(5):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(5) .fd-switch-from,
+.fd-switch > .fd-switch-input:nth-of-type(6):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(6) .fd-switch-from {
+  color: var(--leaf);
+}
+
+.fd-switch > .fd-switch-input:nth-of-type(1):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(1) .fd-switch-name::before,
+.fd-switch > .fd-switch-input:nth-of-type(2):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(2) .fd-switch-name::before,
+.fd-switch > .fd-switch-input:nth-of-type(3):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(3) .fd-switch-name::before,
+.fd-switch > .fd-switch-input:nth-of-type(4):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(4) .fd-switch-name::before,
+.fd-switch > .fd-switch-input:nth-of-type(5):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(5) .fd-switch-name::before,
+.fd-switch > .fd-switch-input:nth-of-type(6):checked ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(6) .fd-switch-name::before {
+  border-color: var(--leaf);
+  background: var(--leaf);
+  box-shadow: inset 0 0 0 2px var(--paper);
+}
+
+.fd-switch > .fd-switch-input:nth-of-type(1):focus-visible ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(1),
+.fd-switch > .fd-switch-input:nth-of-type(2):focus-visible ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(2),
+.fd-switch > .fd-switch-input:nth-of-type(3):focus-visible ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(3),
+.fd-switch > .fd-switch-input:nth-of-type(4):focus-visible ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(4),
+.fd-switch > .fd-switch-input:nth-of-type(5):focus-visible ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(5),
+.fd-switch > .fd-switch-input:nth-of-type(6):focus-visible ~ .fd-switch-bar > .fd-switch-opt:nth-of-type(6) {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.fd-switch-panels > .fd-plan {
+  display: none;
+}
+
+.fd-switch > .fd-switch-input:nth-of-type(1):checked ~ .fd-switch-panels > .fd-plan:nth-of-type(1),
+.fd-switch > .fd-switch-input:nth-of-type(2):checked ~ .fd-switch-panels > .fd-plan:nth-of-type(2),
+.fd-switch > .fd-switch-input:nth-of-type(3):checked ~ .fd-switch-panels > .fd-plan:nth-of-type(3),
+.fd-switch > .fd-switch-input:nth-of-type(4):checked ~ .fd-switch-panels > .fd-plan:nth-of-type(4),
+.fd-switch > .fd-switch-input:nth-of-type(5):checked ~ .fd-switch-panels > .fd-plan:nth-of-type(5),
+.fd-switch > .fd-switch-input:nth-of-type(6):checked ~ .fd-switch-panels > .fd-plan:nth-of-type(6) {
+  display: block;
+}
+
+/* ---- Inside a plan card ---- */
+
+.fd-plan-body {
+  display: grid;
+  gap: 1rem 2.5rem;
+}
+
+.fd-plan-what > * + * {
+  margin-top: 0.75rem;
+}
+
+.fd-plan-what > .fd-month:first-child {
+  margin-top: 0;
+}
+
+/* One plain line for the sights a plan leaves out, after what it includes. */
+.fd-plan-off {
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(20, 19, 14, 0.28);
+}
+
+.fd-plan-off svg {
+  flex: none;
+  transform: translateY(3px);
+}
+
+@media (min-width: 860px) {
+  .fd-plan-body {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  /* Side by side, the dates need no rule above them. */
+  .fd-plan-body > .fd-fold {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* ==== Day-wise plan: an accordion of native details ==== */
+
+.fd-itin {
+  max-width: 56rem;
+}
+
+.fd-itin-title {
+  font-size: 1.25rem;
+}
+
+.fd-itin-note {
+  margin-top: 0.35rem;
+}
+
+.fd-days > li {
+  padding: 0;
+}
+
+.fd-dayfold > summary {
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+}
+
+/* The day label sits on its own line, the title always on the next. */
+.fd-dayfold .fd-day-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.fd-day-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.fd-dayfold > summary:hover .fd-day-title {
+  color: var(--leaf);
+}
+
+.fd-dayfold > summary .chev {
+  flex: none;
+  color: var(--leaf);
+}
+
+.fd-day-body {
+  padding-bottom: 1rem;
+}
+
+.fd-day-body > p + p {
+  margin-top: 0.45rem;
+}
+
+/* ==== More group tours: compact passes ==== */
+
+.fd-more {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .fd-hero-grid {
+    gap: 2rem;
+  }
+
+  .fd-more {
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.fd-card .print,
+  .fd-switch-opt,
+  .fd-dayfold .chev,
+  .fd-fold .chev {
+    transition: none;
+  }
+
+  a.fd-card:hover .print,
+  a.fd-card:focus-visible .print {
+    transform: none;
+  }
+}
