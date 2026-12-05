@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { PhotoPrint, PlanTripButton, SectionHead, WaButton, IconCheck, IconMinus, IconChevron } from '@/components/ui';
+import { PhotoPrint, SectionHead, WaButton, IconCheck, IconMinus, IconChevron } from '@/components/ui';
 import { GroupTourCard } from '@/components/fd';
+import { PlanSwitch } from '@/components/fd-plans';
 import {
   byMonth,
   fdAsOf,
@@ -57,6 +58,16 @@ function enquiryHref(t: FdTour, date?: string, plan?: string, price?: number) {
   if (plan) q.set('plan', plan);
   if (price != null) q.set('price', String(price));
   return `/plan-my-trip/?${q.toString()}`;
+}
+
+/** "Saver, Popular and Premium" */
+function andList(items: string[]): string {
+  return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+/** "Phi Phi Island Tour with Lunch (shared coach) (national park fee extra)" becomes "Phi Phi Island Tour with Lunch". */
+function plainSight(name: string): string {
+  return name.replace(/\s*\([^)]*\)/g, '').trim() || name;
 }
 
 function Dates({ tour, plan, open }: { tour: FdTour; plan: FdPlan; open: boolean }) {
@@ -136,18 +147,87 @@ function Inclusions({ plan }: { plan: FdPlan }) {
   );
 }
 
+/**
+ * One plan. On a multi-plan tour it leads with what the plan includes, says in
+ * one line which sights it leaves out, then gives its dates; on a single-plan
+ * tour it is the hotels and the dates, as the inclusions have their own notes.
+ */
+function PlanCard({ tour, plan, multi }: { tour: FdTour; plan: FdPlan; multi: boolean }) {
+  const name = plan.name || 'This plan';
+  const off = plan.sights.filter((s) => !s.included).map((s) => plainSight(s.name));
+  return (
+    <div className="note fd-plan">
+      {/* Under the plan switcher the chosen option is the card's handle; tape there would sit between them. */}
+      {multi ? null : <i className="tape" aria-hidden="true" />}
+      {multi ? (
+        <div className="fd-plan-head">
+          <h3>{name} plan</h3>
+          {plan.fromPrice != null ? (
+            <p className="fd-plan-from hand">From Rs {rupees(plan.fromPrice)} per person</p>
+          ) : null}
+        </div>
+      ) : null}
+      {multi ? (
+        <div className="fd-plan-body">
+          <div className="fd-plan-what">
+            <p className="fd-month hand">What is included</p>
+            <Hotels plan={plan} />
+            <Inclusions plan={plan} />
+            {off.length ? (
+              <p className="fd-plan-off">
+                <IconMinus />
+                <span>
+                  <strong>Not in {name}:</strong> {off.join(', ')}
+                </span>
+              </p>
+            ) : null}
+            {plan.excluded.length ? (
+              <details className="fold fd-fold">
+                <summary>
+                  <IconChevron />
+                  <span className="fd-fold-title">Not included</span>
+                </summary>
+                <ul className="list-plain" style={{ marginTop: '0.4rem' }}>
+                  {plan.excluded.map((item) => (
+                    <li key={item}>
+                      <IconMinus />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
+          </div>
+          <Dates tour={tour} plan={plan} open />
+        </div>
+      ) : (
+        <>
+          <Hotels plan={plan} />
+          <Dates tour={tour} plan={plan} open />
+        </>
+      )}
+    </div>
+  );
+}
+
 export default async function GroupTourPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const t = getGroupTour(slug);
   if (!t) notFound();
 
+  // Plans arrive cheapest first (lib/fixed-departures.ts), so the first plan
+  // shown carries the same "from" price as the hero.
   const multi = t.plans.length > 1;
   const main = t.plans.find((p) => p.itinerary.length) ?? t.plans[0];
+  const withDays = t.plans.filter((p) => p.itinerary.length).map((p) => p.name).filter(Boolean);
+  const dayNote = multi && withDays.length < t.plans.length ? `Day plan for the ${andList(withDays)} plan${withDays.length > 1 ? 's' : ''}.` : null;
   const priced = t.fromPrice != null;
   const basis = fdBasis(t);
   const more = groupTours.filter((x) => x.slug !== t.slug).sort((a, b) => Number(b.region === t.region) - Number(a.region === t.region)).slice(0, 3);
   const pageUrl = `${siteUrl}/group-tours/${t.slug}/`;
   const allPrices = t.plans.flatMap((p) => p.departures.map((d) => d.price)).filter((p): p is number => p != null);
+  // Long names would run four lines on a phone at the full display size.
+  const h1Size = t.title.length > 34 ? ' is-longer' : t.title.length > 20 ? ' is-long' : '';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -193,23 +273,52 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, BACKSLASH + 'u003c') }}
       />
 
-      <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
-        <div className="container grid-2" style={{ alignItems: 'center', gap: '3rem' }}>
+      {/* First screen: name, price with its basis, next date, and the button. */}
+      <section className="section fd-hero">
+        <div className="container grid-2 fd-hero-grid">
           <div>
-            <p className="hand fd-kicker">
-              <Link href="/group-tours/">Group tours</Link> / {t.regionLabel}
-            </p>
-            <h1 data-enquiry-destination={t.title} data-enquiry-nights={t.nights} data-enquiry-kind="group">
+            <nav className="hand fd-kicker" aria-label="Breadcrumb">
+              <Link href="/group-tours/">Group tours</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`/group-tours/#${t.region}`}>{t.regionLabel}</Link>
+            </nav>
+            <h1
+              className={`fd-h1${h1Size}`}
+              data-enquiry-destination={t.title}
+              data-enquiry-nights={t.nights}
+              data-enquiry-kind="group"
+            >
               {t.title}
             </h1>
-            <p style={{ marginTop: '1rem', color: 'var(--cream-soft)', fontSize: '1.15rem' }}>{routeLine(t)}</p>
-            <span className="sr-only">This trip includes:</span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '1.5rem' }}>
-              {t.features.map((f) => (
-                <span key={f} className="tag">
-                  {f}
-                </span>
-              ))}
+            <p className="fd-hero-route">{routeLine(t)}</p>
+            <p className="stub stub-fare fd-hero-fare">
+              <span className="stub-label">{priced ? 'From' : 'Price'}</span>
+              {priced ? (
+                <>
+                  <span className="fare-amount">
+                    <span className="fare-cur">Rs</span>
+                    <span className="fare-num">{rupees(t.fromPrice!)}</span>
+                    <span className="fare-unit">per person</span>
+                  </span>
+                  <span className="fare-basis">On {basis}</span>
+                  <span className="fare-stamp">As on {fdAsOf}</span>
+                </>
+              ) : (
+                <span className="fare-basis">Depends on your date and group. Ask us and we send it on WhatsApp.</span>
+              )}
+            </p>
+            {t.firstDate ? (
+              <p className="fd-next hand">
+                Next departure <strong>{longDate(t.firstDate)}</strong>
+              </p>
+            ) : null}
+            <div className="fd-hero-cta">
+              <Link className="btn btn-primary" href={enquiryHref(t)}>
+                {priced ? 'Book My Seat' : 'Request Pricing'}
+              </Link>
+              <a className="btn btn-ghost" href="#dates">
+                See All Dates
+              </a>
             </div>
           </div>
           {t.photo ? (
@@ -225,9 +334,21 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: '2.5rem' }}>
+      <section className="section fd-facts-sec">
         <div className="container">
-          <div className="grid-3" style={{ gap: '1rem' }}>
+          {t.features.length ? (
+            <>
+              <span className="sr-only">This trip includes:</span>
+              <div className="fd-features">
+                {t.features.map((f) => (
+                  <span key={f} className="tag">
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </>
+          ) : null}
+          <div className="grid-2 fd-facts">
             <p className="stub" style={{ transform: 'rotate(-0.6deg)', margin: 0 }}>
               <span className="stub-label">Departures</span>
               {seasonLabel(t)}
@@ -252,24 +373,6 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
                 </>
               ) : null}
             </p>
-            <p className="stub stub-fare" style={{ transform: 'rotate(-0.4deg)', margin: 0 }}>
-              <span className="stub-label">{priced ? 'From' : 'Price'}</span>
-              {priced ? (
-                <>
-                  <span className="fare-amount">
-                    <span className="fare-cur">Rs</span>
-                    <span className="fare-num">{rupees(t.fromPrice!)}</span>
-                    <span className="fare-unit">per person</span>
-                  </span>
-                  <span className="fare-basis">On {basis}</span>
-                  <span className="fare-stamp">As on {fdAsOf}</span>
-                </>
-              ) : (
-                <>
-                  <span className="fare-basis">Depends on your date and group. Ask us and we send it on WhatsApp.</span>
-                </>
-              )}
-            </p>
           </div>
           {t.description ? <p style={{ marginTop: '1.75rem', fontSize: '1.1rem' }}>{t.description}</p> : null}
           {t.highlights.length ? (
@@ -292,62 +395,32 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
       </section>
 
       {/* Plans, dates and prices */}
-      <section className="section" id="dates">
+      <section className="section fd-dates-sec" id="dates">
         <div className="container">
           <SectionHead
             title={multi ? 'Pick your plan and date' : 'Pick your date'}
             lead={
               priced
-                ? `Tap a date to send us your request. Prices are per person on ${basis}, as on ${fdAsOf}.`
-                : 'Tap a date to send us your request. We reply with the price for that date.'
+                ? `${multi ? 'Pick a plan, then tap' : 'Tap'} a date to send us your request. Prices are per person on ${basis}, as on ${fdAsOf}.`
+                : `${multi ? 'Pick a plan, then tap' : 'Tap'} a date to send us your request. We reply with the price for that date.`
             }
           />
-          <div className={multi ? 'grid-2 fd-plans' : 'fd-plans'}>
-            {t.plans.map((p, i) => (
-              <div key={p.name || 'plan'} className="note fd-plan">
-                <i className="tape" aria-hidden="true" />
-                {multi ? (
-                  <div className="fd-plan-head">
-                    <h3>{p.name}</h3>
-                    {p.fromPrice != null ? <p className="fd-plan-from hand">From Rs {rupees(p.fromPrice)}</p> : null}
-                  </div>
-                ) : null}
-                <Hotels plan={p} />
-                {multi && p.sights.length ? (
-                  <ul className="list-plain fd-sights">
-                    {p.sights.map((s) => (
-                      <li key={s.name} className={s.included ? undefined : 'is-off'}>
-                        {s.included ? <IconCheck /> : <IconMinus />}
-                        <span>
-                          {s.name}
-                          {s.included ? '' : ' (not in this plan)'}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                <Dates tour={t} plan={p} open={!multi || i === 0} />
-                {multi ? (
-                  <details className="fold fd-fold">
-                    <summary>
-                      <IconChevron />
-                      <span className="fd-fold-title">What is included</span>
-                    </summary>
-                    <Inclusions plan={p} />
-                    <p className="fd-month hand">Not included</p>
-                    <ul className="list-plain" style={{ marginTop: '0.4rem' }}>
-                      {p.excluded.map((item) => (
-                        <li key={item}>
-                          <IconMinus />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                ) : null}
-              </div>
-            ))}
-          </div>
+          {multi ? (
+            <PlanSwitch
+              plans={t.plans.map((p) => ({
+                name: p.name,
+                from: p.fromPrice != null ? `From Rs ${rupees(p.fromPrice)}` : 'Price on request',
+              }))}
+            >
+              {t.plans.map((p) => (
+                <PlanCard key={p.name} tour={t} plan={p} multi />
+              ))}
+            </PlanSwitch>
+          ) : (
+            <div className="fd-plans">
+              <PlanCard tour={t} plan={t.plans[0]} multi={false} />
+            </div>
+          )}
           {priced ? (
             <p className="fare-footnote">
               Prices and seats change often. We confirm both on WhatsApp before you pay. GST and TCS are extra as
@@ -357,33 +430,37 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
         </div>
       </section>
 
-      {/* Day-wise plan */}
+      {/* Day-wise plan: every day title in view, one day open at a time by
+          default. Native details, so it opens and closes without script. */}
       {main.itinerary.length ? (
         <section className="section">
           <div className="container">
-            <div className="note" style={{ maxWidth: '56rem' }}>
+            <div className="note fd-itin">
               <i className="tape" aria-hidden="true" />
               <span className="stamp">Fixed plan</span>
-              <details className="fold" open>
-                <summary>
-                  <h3 style={{ fontSize: '1.25rem' }}>Your {t.days} days</h3>
-                  <IconChevron />
-                </summary>
-                <ol className="fd-days">
-                  {main.itinerary.map((d) => (
-                    <li key={d.day}>
-                      <p className="fd-day-head">
-                        <span className="d hand">{d.day}</span>
-                        <strong>{d.title}</strong>
-                      </p>
-                      {d.paragraphs.map((para) => (
-                        <p key={para}>{para}</p>
-                      ))}
-                      {d.meals ? <p className="fd-meals hand">Meals: {d.meals}</p> : null}
-                    </li>
-                  ))}
-                </ol>
-              </details>
+              <h3 className="fd-itin-title">Your {t.days} days</h3>
+              {dayNote ? <p className="fd-itin-note">{dayNote}</p> : null}
+              <ol className="fd-days">
+                {main.itinerary.map((d, i) => (
+                  <li key={d.day}>
+                    <details className="fold fd-dayfold" open={i === 0}>
+                      <summary>
+                        <span className="fd-day-head">
+                          <span className="d hand">{d.day}</span>
+                          <span className="fd-day-title">{d.title}</span>
+                        </span>
+                        <IconChevron />
+                      </summary>
+                      <div className="fd-day-body">
+                        {d.paragraphs.map((para) => (
+                          <p key={para}>{para}</p>
+                        ))}
+                        {d.meals ? <p className="fd-meals hand">Meals: {d.meals}</p> : null}
+                      </div>
+                    </details>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
@@ -490,9 +567,9 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
         <section className="section">
           <div className="container">
             <SectionHead title="More group tours" />
-            <div className="grid-3">
+            <div className="fd-more">
               {more.map((m) => (
-                <GroupTourCard key={m.slug} tour={m} />
+                <GroupTourCard key={m.slug} tour={m} compact />
               ))}
             </div>
           </div>
@@ -508,7 +585,8 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
               Tell us your date and how many people. We check the seats and reply on WhatsApp
               {t.firstDate ? `. Next departure: ${longDate(t.firstDate)}.` : '.'}
             </p>
-            <Link className="btn btn-primary" href={enquiryHref(t)}>
+            {/* On paper the primary button is leaf, not lime (DESIGN.md, Leaf Translation Rule). */}
+            <Link className="btn btn-leaf" href={enquiryHref(t)}>
               {priced ? 'Book My Seat' : 'Request Pricing'}
             </Link>
           </div>
