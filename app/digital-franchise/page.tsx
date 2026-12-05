@@ -247,7 +247,10 @@ export default function FranchisePage() {
       <section className="section">
         <div className="container" style={{ textAlign: 'center' }}>
           <h2>Build your travel business with IRL.</h2>
-          <p className="hand" style={{ color: 'var(--marigold)', fontSize: '1.25rem', marginTop: '0.75rem' }}>
+          <p
+            className="hand"
+            style={{ color: 'var(--marigold)', fontSize: '1.25rem', marginTop: '0.75rem', marginInline: 'auto' }}
+          >
             Your network. Our expertise.
           </p>
           <div style={{ marginTop: '1.75rem' }}>

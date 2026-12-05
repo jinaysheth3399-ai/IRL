@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { PlanTripButton } from '@/components/ui';
 import { whyBookPoints } from '@/lib/content';
 
 export const metadata: Metadata = {
@@ -36,9 +36,7 @@ export default function WhyUsPage() {
             ))}
           </div>
           <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-            <Link className="btn btn-primary" href="/plan-my-trip/">
-              Plan My Trip
-            </Link>
+            <PlanTripButton />
           </div>
         </div>
       </section>

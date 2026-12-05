@@ -1,2 +1,302 @@
 /* pages: area styles, loaded after globals.css so equal-specificity rules here win.
    Owned by one area of the site; see app/layout.tsx for the load order. */
+
+/* ---- Compact page title ----
+   Plan My Trip, Contact and How It Works exist to get someone to act. At the
+   display step their long headlines ran three or four lines and pushed the
+   form below the first screen, so they speak one step quieter: between the
+   headline and display steps, still Archivo 900 and balanced. */
+.h1-compact {
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+}
+
+/* ---- Plan My Trip: split hero ----
+   The franchise hero's grammar: the promise on the left, the form card on the
+   right, so the first screen is the form. The "in a hurry" fallback sits under
+   the promise on desktop and after the form on phones, where the form must
+   come first. */
+.plan-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 34rem);
+  grid-template-areas:
+    'intro form'
+    'hurry form';
+  grid-template-rows: auto 1fr;
+  column-gap: 3rem;
+  row-gap: 2.25rem;
+  align-items: start;
+}
+
+.plan-hero > * {
+  min-width: 0;
+}
+
+.plan-hero-intro {
+  grid-area: intro;
+}
+
+.plan-hero-intro h1 {
+  max-width: 14ch;
+}
+
+.plan-promise {
+  margin-top: 1.1rem;
+  color: var(--cloud);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  max-width: 38ch;
+}
+
+.plan-form-card {
+  grid-area: form;
+  padding: 2rem 1.75rem 1.75rem;
+}
+
+.plan-hurry {
+  grid-area: hurry;
+  max-width: 30rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed rgba(166, 212, 32, 0.35);
+}
+
+.plan-hurry p {
+  color: var(--cloud);
+  max-width: 40ch;
+}
+
+.plan-hurry .plan-hurry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+}
+
+@media (max-width: 980px) {
+  .plan-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'intro'
+      'form'
+      'hurry';
+    grid-template-rows: none;
+    row-gap: 2rem;
+  }
+
+  .plan-form-card {
+    width: 100%;
+    max-width: 40rem;
+  }
+
+  .plan-hero-intro h1 {
+    max-width: 18ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .plan-form-card {
+    padding: 1.75rem 1.25rem 1.5rem;
+  }
+}
+
+/* ---- Contact: facts and form side by side, the map across the page below ----
+   On phones the order is facts (call and WhatsApp first), form, then map. */
+.contact-title {
+  max-width: 22ch;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 34rem);
+  grid-template-areas:
+    'facts form'
+    'map map';
+  gap: 2.5rem 3rem;
+  align-items: start;
+}
+
+.contact-grid > * {
+  min-width: 0;
+}
+
+.contact-facts {
+  grid-area: facts;
+}
+
+.contact-form-card {
+  grid-area: form;
+  padding: 2rem 1.75rem 1.75rem;
+}
+
+.contact-form-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.contact-map {
+  grid-area: map;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'facts'
+      'form'
+      'map';
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-form-card {
+    padding: 1.75rem 1.25rem 1.5rem;
+  }
+}
+
+/* ---- About: the numbers, read as numbers ----
+   Each owner-supplied line splits at its first space: the figure in the display
+   face, the rest under it as a ticket label. Four across, two on tablets, one
+   on phones, where "1,00,000+" would not fit half a column at a readable size. */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.about-stat {
+  margin: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.25rem 1rem 1.2rem 1.9rem;
+}
+
+.about-stat-num {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.9rem, 2.7vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.about-stat-label {
+  margin-top: 0.55rem;
+  font-family: var(--font-hand), monospace;
+  font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+
+@media (max-width: 980px) {
+  .about-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .about-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* ---- Closing card: every page ends in a conversation ---- */
+.page-close {
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+  padding: 2.5rem 2rem;
+}
+
+.page-close p {
+  margin: 0.75rem auto 1.5rem;
+}
+
+.page-close-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .page-close {
+    padding: 2.25rem 1.25rem 2rem;
+  }
+}
+
+/* ---- Reviews ----
+   Cards keep their own height: stretched to the longest review, the two
+   shorter ones were a third blank paper. */
+.reviews-grid {
+  margin-top: 2.25rem;
+  align-items: start;
+}
+
+/* Google rating stamp. Zero-specificity fallback so a shared .rating-stamp
+   style, wherever it is defined, always wins over this one. Ticket grammar on
+   night: a lime hairline, mono metadata, the figure in the display face. */
+:where(.rating-stamp) {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(166, 212, 32, 0.35);
+  border-radius: 4px;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease-out,
+    background-color 0.2s ease-out;
+}
+
+:where(.rating-stamp):hover {
+  border-color: var(--lime);
+  background-color: rgba(166, 212, 32, 0.08);
+}
+
+:where(.rating-stamp) :where(.rating-stars) {
+  color: var(--lime);
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+}
+
+:where(.rating-stamp) :where(.rating-num) {
+  color: var(--paper);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+:where(.rating-stamp) :where(.rating-meta) {
+  color: var(--cloud);
+  font-family: var(--font-hand), monospace;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.rating-stamp) {
+    transition: none;
+  }
+}
+
+/* ---- FAQ: the questions hang from the same left edge as the title ---- */
+.faq-list {
+  max-width: 52rem;
+  display: grid;
+  gap: 1rem;
+}

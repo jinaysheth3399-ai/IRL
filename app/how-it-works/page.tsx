@@ -15,7 +15,7 @@ export default function HowItWorksPage() {
     <>
       <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
         <div className="container" style={{ maxWidth: '52rem', textAlign: 'center' }}>
-          <h1>From one message to your dream trip. Here is exactly how.</h1>
+          <h1 className="h1-compact">From one message to your dream trip. Here is exactly how.</h1>
         </div>
       </section>
 
