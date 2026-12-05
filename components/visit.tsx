@@ -3,11 +3,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { site, waLink, defaultWaMessage } from '@/lib/site';
-import { IconPhone, IconPlane, IconWhatsApp } from '@/components/ui';
-import { EnquiryForm } from '@/components/enquiry-form';
+import { IconChevron, IconPhone, IconPlane, IconWhatsApp } from '@/components/ui';
+import { EnquiryForm, TicketLine, readEnquiryQuery, type TourPick } from '@/components/enquiry-form';
 import { rememberAdSource, track } from '@/lib/track';
+// Titles only (a few hundred bytes); the enquiry form already carries them.
+import groupTourNames from '@/data/fixed-departure-names.json';
 
-type Preset = { destination?: string; date?: string; nights?: number };
+type Preset = TourPick & { destination?: string; nights?: number; kind?: 'group' };
+/** `short` stands in on a narrow screen where `text` would be cut off. */
+type NudgeCopy = { text: string; short: string; go: string; group: boolean };
 
 const NUDGE_KEY = 'irl-nudge-until';
 const NUDGE_AFTER_MS = 45000;
@@ -17,39 +21,84 @@ const NUDGE_REST_DAYS = 7;
 /** Pages that already are a form, or speak to partners, not travellers. */
 const QUIET = ['/plan-my-trip/', '/contact/', '/digital-franchise/'];
 
-/** What the current page is about, read from the marker a trip or tour page leaves. */
+/** A group tour page. Lets the static HTML carry the right bar label before the page's marker can be read. */
+const GROUP_PAGE = /^\/group-tours\/[^/]+\/?$/;
+
+/** What the current page is about, read from the marker a trip or tour page leaves on its h1. */
 function pagePreset(): Preset {
   const el = document.querySelector<HTMLElement>('[data-enquiry-destination]');
   if (!el) return {};
   const nights = Number(el.dataset.enquiryNights);
-  return { destination: el.dataset.enquiryDestination, nights: Number.isInteger(nights) && nights > 0 ? nights : undefined };
+  return {
+    destination: el.dataset.enquiryDestination,
+    nights: Number.isInteger(nights) && nights > 0 ? nights : undefined,
+    kind: el.dataset.enquiryKind === 'group' ? 'group' : undefined,
+  };
+}
+
+/** The later prompt's words. A group tour already shows its price, so there the ask is a seat. */
+function nudgeCopy(p: Preset): NudgeCopy {
+  if (p.kind === 'group' && p.destination) {
+    return { text: `Seats are limited on ${p.destination}.`, short: 'Seats are limited.', go: 'Check your date', group: true };
+  }
+  if (p.destination) return { text: `Want the price for ${p.destination}?`, short: 'Want the price?', go: 'Ask us', group: false };
+  return { text: 'Want a price for your trip?', short: 'Want a price?', go: 'Ask us', group: false };
+}
+
+function nudgeResting(): boolean {
+  try {
+    return Number(localStorage.getItem(NUDGE_KEY) ?? 0) > Date.now();
+  } catch {
+    // No storage, no way to keep the weekly promise: stay quiet.
+    return true;
+  }
+}
+
+function restNudge(): void {
+  try {
+    localStorage.setItem(NUDGE_KEY, String(Date.now() + NUDGE_REST_DAYS * 86400000));
+  } catch {
+    // Without storage it may show again next visit; that is acceptable.
+  }
 }
 
 /**
  * Everything that follows a visitor around the site:
  *  - remembers which ad brought them and reports WhatsApp taps and calls;
- *  - the phone action bar (Call, WhatsApp, Get Price), always in reach;
- *  - the price request sheet, which opens over the page instead of sending the
+ *  - the phone action bar (Call, WhatsApp, Get Price or Book My Seat), always in reach;
+ *  - the request sheet, which opens over the page instead of sending the
  *    visitor to a separate form page;
- *  - one quiet prompt later in the visit, at most once a week.
+ *  - one slim prompt later in the visit, at most once a week, which steps
+ *    aside for the footer, the menu and any card that already asks.
  */
 export function VisitLayer() {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const nudgeRef = useRef<HTMLElement>(null);
   const [preset, setPreset] = useState<Preset | null>(null);
   const [opened, setOpened] = useState(0);
-  const [nudge, setNudge] = useState<string | null>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [group, setGroup] = useState(() => GROUP_PAGE.test(pathname));
+  const [nudge, setNudge] = useState<NudgeCopy | null>(null);
+  // Something the visitor is reading or using is where the prompt would sit.
+  const [away, setAway] = useState(true);
+  const seen = useRef(false);
   const quiet = QUIET.includes(pathname);
 
   const open = useCallback((p: Preset, from: string) => {
     setPreset(p);
     setOpened((n) => n + 1);
+    // Asked once is enough: no later prompt on this page or for the next week.
     setNudge(null);
+    restNudge();
     track('price_form_open', { from, destination: p.destination });
     // After the state above has rendered the form for this preset.
     requestAnimationFrame(() => {
       const d = dialogRef.current;
-      if (d && !d.open) d.showModal();
+      if (d && !d.open) {
+        d.showModal();
+        setSheetOpen(true);
+      }
     });
   }, []);
 
@@ -58,6 +107,11 @@ export function VisitLayer() {
   useEffect(() => {
     rememberAdSource();
   }, []);
+
+  // The page's own marker is the truth; the address only guessed for the first paint.
+  useEffect(() => {
+    setGroup(pagePreset().kind === 'group');
+  }, [pathname]);
 
   // One listener for the whole site: count the contact taps, and turn every
   // "request pricing" link into the sheet. The links keep their real address,
@@ -70,38 +124,62 @@ export function VisitLayer() {
       if (href.startsWith('https://wa.me/')) track('whatsapp_click', { page: window.location.pathname });
       else if (href.startsWith('tel:')) track('phone_click', { page: window.location.pathname });
       else if (href.startsWith('/plan-my-trip/?') && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
-        const q = new URLSearchParams(href.slice(href.indexOf('?') + 1));
-        const destination = q.get('destination');
-        if (!destination) return;
+        const q = readEnquiryQuery(new URLSearchParams(href.slice(href.indexOf('?') + 1)));
+        if (!q.destination) return;
         e.preventDefault();
-        const nights = Number(q.get('nights'));
-        open({ destination, date: q.get('date') ?? undefined, nights: nights > 0 ? nights : undefined }, 'button');
+        const page = pagePreset();
+        const seat = (page.kind === 'group' && page.destination === q.destination) || groupTourNames.includes(q.destination);
+        open({ ...q, kind: seat ? 'group' : undefined }, 'button');
       }
     };
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
   }, [open]);
 
-  // The later prompt. Time on page or depth of scroll, whichever comes first.
+  // With the keyboard up, a phone shows only part of the page. Fit the sheet to
+  // the part still visible, so its pinned submit row sits above the keyboard.
+  useEffect(() => {
+    const d = dialogRef.current;
+    const vv = window.visualViewport;
+    if (!sheetOpen || !d || !vv) return;
+    const fit = () => {
+      if (Math.abs(vv.scale - 1) > 0.01) {
+        // Pinch zoom, not a keyboard: leave the sheet as it is.
+        d.style.removeProperty('--vv-h');
+        d.style.removeProperty('--vv-gap');
+        return;
+      }
+      d.style.setProperty('--vv-h', `${Math.round(vv.height)}px`);
+      d.style.setProperty('--vv-gap', `${Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop))}px`);
+    };
+    fit();
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+    return () => {
+      vv.removeEventListener('resize', fit);
+      vv.removeEventListener('scroll', fit);
+      d.style.removeProperty('--vv-h');
+      d.style.removeProperty('--vv-gap');
+    };
+  }, [sheetOpen]);
+
+  // The later prompt is armed by time on page or depth of scroll, whichever comes first.
   useEffect(() => {
     setNudge(null);
-    if (quiet) return;
-    try {
-      if (Number(localStorage.getItem(NUDGE_KEY) ?? 0) > Date.now()) return;
-    } catch {
-      return;
-    }
+    seen.current = false;
+    if (quiet || nudgeResting()) return;
     let done = false;
-    const show = () => {
-      if (done || dialogRef.current?.open) return;
+    const arm = () => {
+      if (done) return;
       done = true;
-      setNudge(pagePreset().destination ?? '');
-      track('nudge_shown', { page: window.location.pathname });
+      if (nudgeResting() || dialogRef.current?.open) return;
+      setAway(true);
+      setNudge(nudgeCopy(pagePreset()));
     };
-    const timer = window.setTimeout(show, NUDGE_AFTER_MS);
+    const timer = window.setTimeout(arm, NUDGE_AFTER_MS);
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 600 && window.scrollY / max > NUDGE_SCROLL) show();
+      if (max > 600 && window.scrollY / max > NUDGE_SCROLL) arm();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
@@ -111,14 +189,104 @@ export function VisitLayer() {
     };
   }, [pathname, quiet]);
 
-  const restNudge = () => {
+  // Once armed, it shows only while nothing it would cover matters more: the
+  // footer, the open menu, the sheet, or a card that already asks. It leaves for
+  // good once the visitor has scrolled on about a screen past it.
+  const armed = nudge !== null;
+  useEffect(() => {
+    if (!armed) return;
+    const header = document.querySelector('.site-header');
+    const bar = document.querySelector('.cta-bar');
+    let frame = 0;
+    let last = window.scrollY;
+    let travelled = 0;
+    // The full wording unless the screen would cut it off. A data attribute,
+    // because React owns the class list.
+    const measure = () => {
+      const n = nudgeRef.current;
+      const t = n?.querySelector<HTMLElement>('.nudge-text');
+      if (!n || !t) return;
+      delete n.dataset.tight;
+      if (t.scrollWidth > t.clientWidth + 1) n.dataset.tight = '';
+    };
+    const check = () => {
+      frame = 0;
+      // On phones the bar covers the bottom of the screen; what is behind it is
+      // not in view, and the prompt sits right on top of it.
+      const barHeight = bar?.getBoundingClientRect().height ?? 0;
+      nudgeRef.current?.style.setProperty('--bar-h', `${barHeight}px`);
+      const bottom = window.innerHeight - barHeight;
+      const inView = (el: Element) => {
+        const r = el.getBoundingClientRect();
+        return r.height > 0 && r.top < bottom && r.bottom > 0;
+      };
+      const asking = Array.from(document.querySelectorAll('.site-footer, .note')).some(
+        (el) => (el.classList.contains('site-footer') || el.querySelector('.btn') !== null) && inView(el),
+      );
+      setAway(asking || !!header?.classList.contains('menu-open') || !!dialogRef.current?.open);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    const onScroll = () => {
+      if (seen.current) {
+        travelled += Math.abs(window.scrollY - last);
+        if (travelled > window.innerHeight) {
+          setNudge(null);
+          return;
+        }
+      }
+      last = window.scrollY;
+      schedule();
+    };
+    const onResize = () => {
+      measure();
+      schedule();
+    };
+    measure();
+    check();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    const menu = new MutationObserver(schedule);
+    if (header) menu.observe(header, { attributes: true, attributeFilter: ['class'] });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      menu.disconnect();
+    };
+  }, [armed]);
+
+  // The first moment it is actually on screen counts as shown, and starts the week's rest.
+  const nudgeVisible = armed && !away && !sheetOpen;
+  useEffect(() => {
+    if (!nudgeVisible || seen.current) return;
+    seen.current = true;
+    restNudge();
+    track('nudge_shown', { page: window.location.pathname });
+  }, [nudgeVisible]);
+
+  const takeNudge = () => {
     setNudge(null);
-    try {
-      localStorage.setItem(NUDGE_KEY, String(Date.now() + NUDGE_REST_DAYS * 86400000));
-    } catch {
-      // Without storage it may show again next visit; that is acceptable.
+    // A group tour's price depends on the date, and the page lists them: go there.
+    const dates = nudge?.group ? document.getElementById('dates') : null;
+    if (dates) {
+      track('nudge_click', { page: window.location.pathname, to: 'dates' });
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Land on the first date that can be tapped, mid screen, clear of the header.
+      const first = dates.querySelector<HTMLElement>('details[open] a.fd-date');
+      (first ?? dates).scrollIntoView({
+        behavior: still ? 'auto' : 'smooth',
+        block: first ? 'center' : 'start',
+      });
+      first?.focus({ preventScroll: true });
+      return;
     }
+    open(pagePreset(), 'nudge');
   };
+
+  const ticket: TourPick = { plan: preset?.plan, date: preset?.date, price: preset?.price };
+  const seat = preset?.kind === 'group' && !!preset.destination;
 
   return (
     <>
@@ -134,38 +302,57 @@ export function VisitLayer() {
           </a>
           <button type="button" className="cta-bar-main" onClick={() => open(pagePreset(), 'bar')}>
             <IconPlane size={16} color="currentColor" />
-            Get Price
+            {group ? 'Book My Seat' : 'Get Price'}
           </button>
         </nav>
       )}
 
       {nudge !== null && !quiet ? (
-        <aside className="nudge" aria-label="Ask for a price">
-          <button type="button" className="nudge-x" onClick={restNudge} aria-label="Close">
-            <span aria-hidden="true">&times;</span>
+        <aside
+          ref={nudgeRef}
+          className={`nudge${nudgeVisible ? '' : ' is-away'}`}
+          aria-label={nudge.group ? 'Check seats' : 'Ask for a price'}
+        >
+          <button type="button" className="nudge-go" onClick={takeNudge}>
+            <span className="nudge-text">
+              <span className="nudge-long">{nudge.text}</span>
+              <span className="nudge-short">{nudge.short}</span>
+            </span>
+            <span className="nudge-cta">
+              {nudge.go}
+              <IconChevron />
+            </span>
           </button>
-          <p className="nudge-title">{nudge ? `Want the price for ${nudge}?` : 'Want a price for your trip?'}</p>
-          <p className="nudge-text">Leave your number. We send it on WhatsApp within 24 hours.</p>
-          <button
-            type="button"
-            className="btn btn-leaf"
-            onClick={() => {
-              restNudge();
-              open(pagePreset(), 'nudge');
-            }}
-          >
-            Get My Price
+          <button type="button" className="nudge-x" onClick={() => setNudge(null)} aria-label="Close">
+            <span aria-hidden="true">&times;</span>
           </button>
         </aside>
       ) : null}
 
-      <dialog ref={dialogRef} className="sheet" aria-labelledby="sheet-title" onClick={(e) => e.target === e.currentTarget && close()}>
+      <dialog
+        ref={dialogRef}
+        className="sheet"
+        aria-labelledby="sheet-title"
+        onClick={(e) => e.target === e.currentTarget && close()}
+        onClose={() => setSheetOpen(false)}
+      >
         <div className="sheet-card">
           <button type="button" className="sheet-x" onClick={close} aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
-          <h2 id="sheet-title">{preset?.destination ? `Get the price for ${preset.destination}` : 'Get a price for your trip'}</h2>
-          <p className="sheet-lead">Three details. A real person from our Kolhapur office replies on WhatsApp within 24 hours.</p>
+          <TicketLine className="ticket-line sheet-ticket" pick={ticket} />
+          <h2 id="sheet-title">
+            {seat
+              ? `Hold my seat on ${preset?.destination}`
+              : preset?.destination
+                ? `Get the price for ${preset.destination}`
+                : 'Get a price for your trip'}
+          </h2>
+          {/* The short form asks where to go only when the page has not said. */}
+          <p className="sheet-lead">
+            {preset?.destination ? 'Three' : 'Four'} details. A real person from our Kolhapur office replies on WhatsApp
+            within 24 hours.
+          </p>
           {preset ? <EnquiryForm key={opened} source="plan-my-trip" compact preset={preset} /> : null}
         </div>
       </dialog>

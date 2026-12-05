@@ -1,2 +1,248 @@
 /* visit: area styles, loaded after globals.css so equal-specificity rules here win.
    Owned by one area of the site; see app/layout.tsx for the load order. */
+
+/* ---- Phone action bar ----
+   Solid night: the page must not show through behind the three buttons. */
+@media (max-width: 760px) {
+  .cta-bar {
+    background: var(--night);
+  }
+}
+
+/* ---- Later prompt: one slim paper strip ----
+   Desktop: bottom right, parked above the floating WhatsApp pill (1.1rem from
+   the bottom, about 52px tall). Phones: sits right on top of the action bar. */
+.nudge {
+  position: fixed;
+  left: auto;
+  right: 1.1rem;
+  bottom: calc(1.1rem + 3.3rem + 0.7rem);
+  z-index: 65;
+  display: flex;
+  align-items: stretch;
+  width: auto;
+  max-width: min(33rem, calc(100vw - 2.2rem));
+  padding: 0;
+  background-color: var(--paper);
+  background-image: var(--grain), linear-gradient(135deg, #f6f2ea, var(--paper-dim));
+  color: var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  animation: none;
+  transition: transform 0.25s ease-out, opacity 0.25s ease-out, visibility 0s;
+}
+
+/* Stepped aside for something more important. Hidden from taps and from the
+   keyboard until it comes back. */
+.nudge.is-away {
+  opacity: 0;
+  transform: translateY(12px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.2s ease-in, opacity 0.2s ease-in, visibility 0s linear 0.2s;
+}
+
+.nudge-go {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.9rem;
+  padding: 0.35rem 0.4rem 0.35rem 1rem;
+  border: none;
+  border-radius: 10px 0 0 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nudge .nudge-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+/* The short wording waits until the full one would be cut off. */
+.nudge-short,
+.nudge[data-tight] .nudge-long {
+  display: none;
+}
+
+.nudge[data-tight] .nudge-short {
+  display: inline;
+}
+
+.nudge-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  color: var(--leaf);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.nudge-cta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease-out;
+}
+
+.nudge-go:hover .nudge-cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nudge-go:hover .nudge-cta svg {
+  transform: translateX(2px);
+}
+
+.nudge .nudge-x {
+  position: static;
+  flex: none;
+  width: 2.9rem;
+  height: auto;
+  min-height: 2.9rem;
+  border-left: 1px dashed rgba(20, 19, 14, 0.3);
+  border-radius: 0 10px 10px 0;
+  font-size: 1.5rem;
+}
+
+/* Focus on paper is leaf, never lime (The Leaf Translation Rule). */
+.nudge :focus-visible,
+.sheet-card :focus-visible {
+  outline-color: var(--leaf);
+}
+
+.nudge :focus-visible {
+  outline-offset: -4px;
+}
+
+@media (max-width: 760px) {
+  .nudge {
+    left: 0;
+    right: 0;
+    bottom: var(--bar-h, calc(4rem + 1px + env(safe-area-inset-bottom)));
+    max-width: none;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.5);
+  }
+
+  .nudge-go {
+    padding-left: 0.85rem;
+    border-radius: 12px 0 0 0;
+  }
+
+  .nudge .nudge-text,
+  .nudge-cta {
+    font-size: 0.92rem;
+  }
+
+  .nudge .nudge-x {
+    border-radius: 0 12px 0 0;
+  }
+}
+
+/* ---- Request sheet ---- */
+
+/* The card scrolls; the submit row stays pinned to its bottom, so with the
+   keyboard up the button is still in sight. --vv-h and --vv-gap come from the
+   visible viewport (components/visit.tsx) while the sheet is open. */
+.sheet {
+  max-height: var(--vv-h, 100dvh);
+}
+
+.sheet-card {
+  max-height: min(92dvh, var(--vv-h, 100dvh));
+  padding-bottom: 0;
+  scroll-padding-bottom: 6rem;
+  overscroll-behavior: contain;
+}
+
+.sheet .form-submit {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 0.2rem -1.4rem 0;
+  padding: 0.9rem 1.4rem 1.4rem;
+  background-color: var(--paper-dim);
+  background-image: var(--grain), linear-gradient(135deg, #efebe0, var(--paper-dim));
+  border-top: 1px dashed rgba(20, 19, 14, 0.3);
+}
+
+/* After sending, the thank-you line has no submit row beneath it. */
+.sheet-card > [role='status'] {
+  padding-bottom: 1.4rem;
+}
+
+@media (max-width: 640px) {
+  .sheet {
+    margin: auto 0 var(--vv-gap, 0px);
+  }
+
+  .sheet-card {
+    max-height: min(94dvh, var(--vv-h, 100dvh));
+    padding-bottom: 0;
+  }
+
+  .sheet .form-submit {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  .sheet-card > [role='status'] {
+    padding-bottom: calc(1.4rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* The departure the visitor tapped, in the ticket voice: plan and date in
+   leaf, the fare in ink. On paper, so never lime. */
+.ticket-line,
+.note p.ticket-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.9rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-hand), monospace;
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+
+.ticket-line .ticket-fare {
+  color: var(--ink);
+}
+
+/* Clear of the close button in the corner. */
+.sheet-ticket {
+  padding-right: 2.75rem;
+}
+
+.form-ticket {
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px dashed rgba(20, 19, 14, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nudge,
+  .nudge.is-away,
+  .nudge-cta svg {
+    transition: none;
+  }
+}
