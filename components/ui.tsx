@@ -153,6 +153,8 @@ export function TripCard({
   photo,
   code,
   fare,
+  season,
+  suits,
 }: {
   slug: string;
   name: string;
@@ -163,13 +165,21 @@ export function TripCard({
   code?: string;
   /** Prepared by fare() so the pass and the page can never format one rate two ways. */
   fare?: Fare | null;
+  /** Short best-time line, e.g. "October to March". The list pages pass it; the home grid does not. */
+  season?: string;
+  /** Who the trip suits, a few words each, e.g. ["Family", "Honeymoon"]. */
+  suits?: string[];
 }) {
+  const suitsLine = suits && suits.length > 0 ? suits.join(', ') : '';
   return (
     <Link className="print-link" href={`/trips/${slug}/`}>
-      {/* The visible card is aria-hidden, so the price has to be spoken here or
-          it is disclosed to sighted visitors only. Never the number alone. */}
+      {/* The visible card is aria-hidden, so everything it says (the price, the
+          season, who it suits) has to be spoken here or it reaches sighted
+          visitors only. Never the price number alone. */}
       <span className="sr-only">
-        {name} trip details.{fare ? ` ${fare.spoken}` : ''}
+        {name} trip details.{season ? ` Best time: ${season}.` : ''}
+        {suitsLine ? ` Good for: ${suitsLine}.` : ''}
+        {fare ? ` ${fare.spoken}` : ''}
       </span>
       <span aria-hidden="true">
         <span className="print pass" style={{ display: 'block' }}>
@@ -187,11 +197,32 @@ export function TripCard({
             />
           </span>
           <span className="pass-meta">
-            <span className="pass-route hand">
-              KLH <IconPlane size={13} color="var(--leaf)" /> {code ?? 'TRIP'}
+            {/* Route and duration share a row that wraps as a pair: on a narrow
+                phone card the duration drops under the route instead of the
+                route breaking between KLH and its code. */}
+            <span className="pass-top">
+              <span className="pass-route hand">
+                KLH <IconPlane size={13} color="var(--leaf)" /> {code ?? 'TRIP'}
+              </span>
+              <span className="pass-duration hand">{durationShort}</span>
             </span>
             <span className="pass-name">{name}</span>
-            <span className="pass-duration hand">{durationShort}</span>
+            {season || suitsLine ? (
+              <span className="pass-facts">
+                {season ? (
+                  <span className="pass-fact">
+                    <span className="pass-fact-k hand">Best time</span>
+                    <span className="pass-fact-v">{season}</span>
+                  </span>
+                ) : null}
+                {suitsLine ? (
+                  <span className="pass-fact">
+                    <span className="pass-fact-k hand">Good for</span>
+                    <span className="pass-fact-v">{suitsLine}</span>
+                  </span>
+                ) : null}
+              </span>
+            ) : null}
             {fare ? (
               <span className="pass-fare hand">
                 <span className="pass-fare-amt">

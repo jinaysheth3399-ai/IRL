@@ -28,7 +28,7 @@ export function SeasonNow({ seasons }: { seasons: Season[] }) {
             className="note"
             style={{
               transform: `rotate(${[-0.7, 0.5, -0.4][i]}deg)`,
-              outline: current ? '3px solid var(--marigold)' : 'none',
+              outline: current ? '3px solid var(--lime)' : 'none',
               outlineOffset: '3px',
             }}
           >
@@ -36,19 +36,19 @@ export function SeasonNow({ seasons }: { seasons: Season[] }) {
             {current ? <span className="stamp">Now boarding</span> : null}
             <h3 style={{ margin: '0.25rem 0 0.5rem' }}>{s.months}</h3>
             <p>{s.text}</p>
-            <p style={{ marginTop: '0.7rem' }}>
-              {s.slugs.map((slug, j) => (
-                <span key={slug}>
-                  {j > 0 ? ' · ' : ''}
-                  <Link href={`/trips/${slug}/`} style={{ color: 'var(--kumkum-deep)' }}>
+            {/* A list of real tap targets (44px tall), not words in a sentence. */}
+            <ul className="season-links" aria-label={`Trips for ${s.months}`}>
+              {s.slugs.map((slug) => (
+                <li key={slug}>
+                  <Link href={`/trips/${slug}/`}>
                     {slug
                       .split('-')
                       .map((w) => w[0].toUpperCase() + w.slice(1))
                       .join(' ')}
                   </Link>
-                </span>
+                </li>
               ))}
-            </p>
+            </ul>
           </div>
         );
       })}
