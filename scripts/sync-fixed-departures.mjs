@@ -215,6 +215,8 @@ function buildTour(t, settings, today, cutoff) {
 
   const special = /solo travel/i.test(`${t.card?.title ?? ''} ${t.card?.group ?? ''}`) ? ' Solo Travel Special' : '';
   const title = t.title.replace(/\s*[-–—]?\s*20\d\d\s*$/, '').trim() + special;
+  // Shown as "7N Japan: Cherry Blossom Getaway". The slug stays on the raw title
+  // so addresses already published never change.
   const route = t.route.split('│').map((part) => {
     const m = /^\s*(\d+)N\s+(.+?)\s*$/.exec(part);
     return m ? { city: m[2], nights: Number(m[1]) } : { city: part.trim(), nights: 0 };
@@ -230,7 +232,7 @@ function buildTour(t, settings, today, cutoff) {
   return {
     tour: {
       slug: slugify(title),
-      title,
+      title: title.replace(/\s+-\s+/g, ': '),
       region: region.key,
       regionLabel: region.label,
       status: markup != null ? 'live' : 'draft',

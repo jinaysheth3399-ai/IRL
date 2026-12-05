@@ -1,6 +1,14 @@
 import type { Metadata } from 'next';
 import { Archivo, Chivo_Mono, Mukta } from 'next/font/google';
 import './globals.css';
+// Area styles, one file per part of the site, after the base so they can
+// refine it. Order among them does not matter: they style different things.
+import './styles/chrome.css';
+import './styles/visit.css';
+import './styles/home.css';
+import './styles/trip.css';
+import './styles/group-tours.css';
+import './styles/pages.css';
 import { site, siteUrl } from '@/lib/site';
 import { AnnouncementBar, Footer } from '@/components/chrome';
 import { Header } from '@/components/site-header';

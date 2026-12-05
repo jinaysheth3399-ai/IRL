@@ -40,6 +40,9 @@ export const site = {
     embed: 'https://maps.google.com/maps?cid=8335604660928947464&output=embed',
     reviews: 'https://search.google.com/local/reviews?placeid=ChIJzUMK3LcBwTsRCKXCckYErnM',
     writeReview: 'https://search.google.com/local/writereview?placeid=ChIJzUMK3LcBwTsRCKXCckYErnM',
+    // Read off the profile on 2026-12-05. Update both numbers when they change:
+    // a stale rating is a false claim.
+    rating: { value: '5.0', count: 16, asOf: '2026-12-05' },
     lat: 16.703809,
     lng: 74.239323,
   },

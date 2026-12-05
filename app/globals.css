@@ -1085,6 +1085,7 @@ a.print-link:hover .caption {
 }
 
 .footer-bottom {
+  max-width: none;
   margin-top: 2.5rem;
   padding-top: 1.25rem;
   border-top: 1px dashed rgba(166, 212, 32, 0.3);
@@ -1293,6 +1294,21 @@ details.fold summary {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  min-height: 2.75rem;
+}
+
+/* A question card that holds only its fold: the whole card is the tap target,
+   not just the line of text. The card's padding moves onto the summary. */
+.note:has(> details.fold:only-child) {
+  padding: 0 !important;
+}
+
+.note > details.fold:only-child > summary {
+  padding: 0.9rem 1.4rem;
+}
+
+.note > details.fold:only-child > :not(summary) {
+  margin: 0 1.4rem 1.1rem;
 }
 
 details.fold summary::-webkit-details-marker {

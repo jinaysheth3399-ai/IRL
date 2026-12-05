@@ -1,0 +1,2 @@
+/* pages: area styles, loaded after globals.css so equal-specificity rules here win.
+   Owned by one area of the site; see app/layout.tsx for the load order. */

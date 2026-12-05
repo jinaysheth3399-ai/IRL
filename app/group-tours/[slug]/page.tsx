@@ -46,10 +46,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-/** The form opens with this tour chosen, and with the date when a date was tapped. */
-function enquiryHref(t: FdTour, date?: string) {
+/**
+ * The form opens with this tour chosen, and with the date, plan and price when
+ * a date was tapped. components/visit.tsx reads these same parameters to fill
+ * the price sheet, so keep the names in step with it.
+ */
+function enquiryHref(t: FdTour, date?: string, plan?: string, price?: number) {
   const q = new URLSearchParams({ destination: t.title, nights: String(t.nights) });
   if (date) q.set('date', date);
+  if (plan) q.set('plan', plan);
+  if (price != null) q.set('price', String(price));
   return `/plan-my-trip/?${q.toString()}`;
 }
 
@@ -74,7 +80,7 @@ function Dates({ tour, plan, open }: { tour: FdTour; plan: FdPlan; open: boolean
                   </li>
                 ) : (
                   <li key={d.date}>
-                    <Link className="fd-date" href={enquiryHref(tour, d.date)}>
+                    <Link className="fd-date" href={enquiryHref(tour, d.date, plan.name || undefined, d.price)}>
                       <span className="fd-day">{shortDate(d.date)}</span>
                       <span className="fd-amt">{d.price != null ? `Rs ${rupees(d.price)}` : 'Ask price'}</span>
                     </Link>
@@ -193,7 +199,7 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
             <p className="hand fd-kicker">
               <Link href="/group-tours/">Group tours</Link> / {t.regionLabel}
             </p>
-            <h1 data-enquiry-destination={t.title} data-enquiry-nights={t.nights}>
+            <h1 data-enquiry-destination={t.title} data-enquiry-nights={t.nights} data-enquiry-kind="group">
               {t.title}
             </h1>
             <p style={{ marginTop: '1rem', color: 'var(--cream-soft)', fontSize: '1.15rem' }}>{routeLine(t)}</p>
