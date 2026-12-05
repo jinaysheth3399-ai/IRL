@@ -51,7 +51,7 @@ function regionTerms(tours: FdTour[]): string {
   const bases = [...new Set(tours.map((t) => fdBasis(t)))];
   return bases.length === 1
     ? `Prices are per person on ${bases[0]}, as on ${fdAsOf}.`
-    : `Prices are per person on twin sharing, as on ${fdAsOf}. Each tour says whether flights are included.`;
+    : `Prices are per person on twin sharing, as on ${fdAsOf}. Each tour says which flights are included and where they leave from.`;
 }
 
 export default function GroupToursPage() {

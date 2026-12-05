@@ -50,6 +50,8 @@ export type FdTour = {
   days: number;
   route: { city: string; nights: number }[];
   from: string;
+  /** Airport code of the departure city, e.g. 'BOM'. */
+  fromCode?: string;
   airline: string | null;
   flightsIncluded: boolean;
   features: string[];

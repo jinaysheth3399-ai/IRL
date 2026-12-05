@@ -12,7 +12,6 @@ import './styles/pages.css';
 import { site, siteUrl } from '@/lib/site';
 import { AnnouncementBar, Footer } from '@/components/chrome';
 import { Header } from '@/components/site-header';
-import { FloatingWhatsApp } from '@/components/floating-wa';
 import { SiteLoader } from '@/components/loader';
 import { VisitLayer } from '@/components/visit';
 import Script from 'next/script';
@@ -148,7 +147,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
-        <FloatingWhatsApp />
         <VisitLayer />
         {GA_ID || ADS_ID ? (
           <>

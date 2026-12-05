@@ -204,6 +204,20 @@ function buildPlan(t, plan, planNames, markup, today) {
   };
 }
 
+const ORIGINS = [
+  { city: 'Bengaluru', code: 'BLR', test: /\bex-?\s*(bangalore|bengaluru)\b|\bBLR\s*-\s*[A-Z]{3}/i },
+  { city: 'Delhi', code: 'DEL', test: /\bex-?\s*(new\s+)?delhi\b|^DEL\s*-\s*[A-Z]{3}/i },
+  { city: 'Chennai', code: 'MAA', test: /\bex-?\s*chennai\b|\bMAA\s*-\s*[A-Z]{3}/i },
+  { city: 'Hyderabad', code: 'HYD', test: /\bex-?\s*hyderabad\b|\bHYD\s*-\s*[A-Z]{3}/i },
+];
+
+/** Where the group flies from: Mumbai unless the flight details say another city. */
+function originOf(t) {
+  const text = [t.description ?? '', ...t.plans.flatMap((p) => p.sections.filter((s) => /^flight/i.test(s.title)).map((s) => s.text))].join('\n');
+  const found = ORIGINS.find((o) => o.test.test(text));
+  return found ? { from: found.city, fromCode: found.code } : { from: 'Mumbai', fromCode: 'BOM' };
+}
+
 function buildTour(t, settings, today, cutoff) {
   const openDates = t.plans.flatMap((p) => p.departures.filter((d) => d.date >= today && !d.soldOut && d.price != null).map((d) => d.date)).sort();
   if (!openDates.length) return { skip: 'no open dates' };
@@ -240,7 +254,9 @@ function buildTour(t, settings, today, cutoff) {
       nights,
       days: dayTag ? Number(dayTag[1]) : nights + 1,
       route,
-      from: 'Mumbai',
+      // The supplier lists these under Mumbai departures, but a few fly from
+      // elsewhere (Japan Hanami flies from Bengaluru). Read it off the flights.
+      ...originOf(t),
       airline,
       flightsIncluded: (t.features ?? []).some((f) => /flights?/i.test(f)),
       features: (t.features ?? []).map((f) => (/^flights$/i.test(f) ? 'Flights Included' : f)),

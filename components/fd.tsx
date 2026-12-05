@@ -39,7 +39,7 @@ export function GroupTourCard({ tour, compact = false }: { tour: FdTour; compact
         </span>
         <span className="pass-meta fd-pass-meta">
           <span className="pass-route hand fd-pass-route">
-            <span>BOM</span>
+            <span>{tour.fromCode ?? 'BOM'}</span>
             <IconPlane size={13} color="var(--leaf)" />
             <span className="fd-pass-city">{city}</span>
           </span>

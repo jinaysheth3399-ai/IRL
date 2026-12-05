@@ -252,7 +252,7 @@ The hero's authored moment: a full-bleed SVG dashed lime route (stroke 2.5, dash
 - **Do** provide the static fallback whenever motion is authored: reduced-motion disables the flight animation, announcement swap, and transitions.
 
 ### Don't:
-- **Don't** show a price anywhere - no amounts, no "starting from", no currency symbols. Price lives in the WhatsApp conversation (binding product commitment).
+- **Don't** show a price without its basis, and don't hand-type one. Custom trips show no price until the owner supplies new brochure rates (one "from" anchor with its group size). Group tours show ERP selling prices (net plus markup) with "per person, twin sharing" and the flights line, stamped with the sync date. The exact quote still happens on WhatsApp.
 - **Don't** put brand lime on a WhatsApp action or WhatsApp green on anything that is not a WhatsApp action (The Two Greens Rule).
 - **Don't** set lime text on paper surfaces, or shadow a night-on-night panel (The Paper Floats Rule); night chrome separates with lime hairlines.
 - **Don't** use em dashes anywhere in copy or UI text (binding voice commitment).
