@@ -10,6 +10,306 @@
       "source": "/franchise/",
       "destination": "/digital-franchise/",
       "permanent": true
+    },
+    {
+      "source": "/group-tours/4n-phuket-krabi",
+      "destination": "/group-tours/phuket-and-krabi-island-escape-4-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/4n-phuket-krabi/",
+      "destination": "/group-tours/phuket-and-krabi-island-escape-4-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/7n-japan-cherry-blossom-getaway",
+      "destination": "/group-tours/japan-cherry-blossom-getaway-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/7n-japan-cherry-blossom-getaway/",
+      "destination": "/group-tours/japan-cherry-blossom-getaway-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/5n-phuket-krabi",
+      "destination": "/group-tours/phuket-and-krabi-island-escape-5-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/5n-phuket-krabi/",
+      "destination": "/group-tours/phuket-and-krabi-island-escape-5-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/5n-phuket-krabi-solo-travel-special",
+      "destination": "/group-tours/phuket-and-krabi-solo-escape-5-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/5n-phuket-krabi-solo-travel-special/",
+      "destination": "/group-tours/phuket-and-krabi-solo-escape-5-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/best-of-japan-with-hiroshima",
+      "destination": "/group-tours/japan-highlights-with-hiroshima-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/best-of-japan-with-hiroshima/",
+      "destination": "/group-tours/japan-highlights-with-hiroshima-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/best-of-japan",
+      "destination": "/group-tours/japan-highlights-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/best-of-japan/",
+      "destination": "/group-tours/japan-highlights-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/japan-hanami-tour-cherry-blossom-early-bloom",
+      "destination": "/group-tours/japan-early-cherry-blossom-6-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/japan-hanami-tour-cherry-blossom-early-bloom/",
+      "destination": "/group-tours/japan-early-cherry-blossom-6-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/japan-alpine-route-and-ashikaga",
+      "destination": "/group-tours/japan-alpine-route-and-wisteria-9-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/japan-alpine-route-and-ashikaga/",
+      "destination": "/group-tours/japan-alpine-route-and-wisteria-9-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/sakura-moments-cherry-blossom-with-hiroshima",
+      "destination": "/group-tours/japan-cherry-blossom-with-hiroshima-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/sakura-moments-cherry-blossom-with-hiroshima/",
+      "destination": "/group-tours/japan-cherry-blossom-with-hiroshima-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/best-of-japan-cherry-blossom-with-universal-studios",
+      "destination": "/group-tours/japan-cherry-blossom-with-universal-studios-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/best-of-japan-cherry-blossom-with-universal-studios/",
+      "destination": "/group-tours/japan-cherry-blossom-with-universal-studios-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/essence-of-europe",
+      "destination": "/group-tours/europe-italy-and-switzerland-6-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/essence-of-europe/",
+      "destination": "/group-tours/europe-italy-and-switzerland-6-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/swiss-paris-with-amsterdam",
+      "destination": "/group-tours/europe-switzerland-paris-and-amsterdam-8-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/swiss-paris-with-amsterdam/",
+      "destination": "/group-tours/europe-switzerland-paris-and-amsterdam-8-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/italy-swiss-paris-with-amsterdam",
+      "destination": "/group-tours/europe-rome-to-amsterdam-11-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/italy-swiss-paris-with-amsterdam/",
+      "destination": "/group-tours/europe-rome-to-amsterdam-11-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/grand-tour-of-europe-premium",
+      "destination": "/group-tours/europe-grand-tour-premium-15-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/grand-tour-of-europe-premium/",
+      "destination": "/group-tours/europe-grand-tour-premium-15-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/italy-swiss-paris-highlights",
+      "destination": "/group-tours/europe-rome-to-paris-9-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/italy-swiss-paris-highlights/",
+      "destination": "/group-tours/europe-rome-to-paris-9-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/grand-spain-and-portugal",
+      "destination": "/group-tours/spain-and-portugal-grand-tour-11-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/grand-spain-and-portugal/",
+      "destination": "/group-tours/spain-and-portugal-grand-tour-11-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/classic-spain",
+      "destination": "/group-tours/spain-classic-cities-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/classic-spain/",
+      "destination": "/group-tours/spain-classic-cities-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/alpine-austria-highlights",
+      "destination": "/group-tours/austria-alpine-highlights-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/alpine-austria-highlights/",
+      "destination": "/group-tours/austria-alpine-highlights-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/imperial-europe-classic",
+      "destination": "/group-tours/europe-imperial-capitals-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/imperial-europe-classic/",
+      "destination": "/group-tours/europe-imperial-capitals-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/classical-uk-and-scotland",
+      "destination": "/group-tours/uk-england-and-scotland-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/classical-uk-and-scotland/",
+      "destination": "/group-tours/uk-england-and-scotland-7-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/swiss-paris-magic",
+      "destination": "/group-tours/europe-switzerland-and-paris-6-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/swiss-paris-magic/",
+      "destination": "/group-tours/europe-switzerland-and-paris-6-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/glimpses-of-europe",
+      "destination": "/group-tours/europe-paris-to-zurich-8-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/glimpses-of-europe/",
+      "destination": "/group-tours/europe-paris-to-zurich-8-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/european-splendors",
+      "destination": "/group-tours/europe-london-to-zurich-11-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/european-splendors/",
+      "destination": "/group-tours/europe-london-to-zurich-11-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/wonders-of-europe",
+      "destination": "/group-tours/europe-paris-to-rome-12-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/wonders-of-europe/",
+      "destination": "/group-tours/europe-paris-to-rome-12-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/grand-tour-of-europe",
+      "destination": "/group-tours/europe-grand-tour-15-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/grand-tour-of-europe/",
+      "destination": "/group-tours/europe-grand-tour-15-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/best-of-vietnam",
+      "destination": "/group-tours/vietnam-north-to-south-10-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/best-of-vietnam/",
+      "destination": "/group-tours/vietnam-north-to-south-10-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/vietnam-grand-explorer-saigon-to-ha-long",
+      "destination": "/group-tours/vietnam-south-to-north-10-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/vietnam-grand-explorer-saigon-to-ha-long/",
+      "destination": "/group-tours/vietnam-south-to-north-10-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/grand-nordics-with-tromso-and-northern-lights",
+      "destination": "/group-tours/scandinavia-northern-lights-with-tromso-10-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/grand-nordics-with-tromso-and-northern-lights/",
+      "destination": "/group-tours/scandinavia-northern-lights-with-tromso-10-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/grand-scandinavia-with-northern-lights",
+      "destination": "/group-tours/scandinavia-northern-lights-grand-tour-10-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/grand-scandinavia-with-northern-lights/",
+      "destination": "/group-tours/scandinavia-northern-lights-grand-tour-10-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/classical-scandinavia-with-northern-lights",
+      "destination": "/group-tours/scandinavia-northern-lights-classic-8-nights/",
+      "permanent": true
+    },
+    {
+      "source": "/group-tours/classical-scandinavia-with-northern-lights/",
+      "destination": "/group-tours/scandinavia-northern-lights-classic-8-nights/",
+      "permanent": true
     }
   ]
 }

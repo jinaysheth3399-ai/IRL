@@ -13,13 +13,34 @@ import { fdBasis, fdBasisShort, rupees, seasonLabel, type FdTour } from '@/lib/f
  * details on the right, one per row. The full basis is said once per region on
  * /group-tours/ and on the tour page; the card carries the one-line form.
  */
-export function GroupTourCard({ tour, compact = false }: { tour: FdTour; compact?: boolean }) {
+export function GroupTourCard({
+  tour,
+  compact = false,
+  filterable = false,
+}: {
+  tour: FdTour;
+  compact?: boolean;
+  /** On /group-tours/ the cards carry what FdFilters filters on. */
+  filterable?: boolean;
+}) {
   const priced = tour.fromPrice != null;
   const season = seasonLabel(tour);
   const city = tour.route[0]?.city ?? tour.regionLabel;
   const spoken = priced ? `From Rs ${rupees(tour.fromPrice!)} per person, ${fdBasis(tour)}` : 'Price on request';
   return (
-    <Link className={compact ? 'print-link fd-card is-compact' : 'print-link fd-card'} href={`/group-tours/${tour.slug}/`}>
+    <Link
+      className={compact ? 'print-link fd-card is-compact' : 'print-link fd-card'}
+      href={`/group-tours/${tour.slug}/`}
+      {...(filterable
+        ? {
+            'data-fd-card': '',
+            'data-fd-region': tour.region,
+            'data-fd-nights': String(tour.nights),
+            'data-fd-months': tour.months.join(' '),
+            'data-fd-price': tour.fromPrice != null ? String(tour.fromPrice) : '',
+          }
+        : {})}
+    >
       <span className="sr-only">
         {tour.title} group tour, {tour.nights} nights, departures {season}. {spoken}.
       </span>

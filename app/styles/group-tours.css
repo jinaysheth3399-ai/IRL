@@ -681,3 +681,196 @@ a.fd-card.is-compact .fd-pass {
     transform: none;
   }
 }
+
+/* ---- Names: "Place: theme", nights in their own tag ---- */
+
+.fd-h1-place {
+  display: block;
+  font-family: var(--font-hand), monospace;
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 0.35rem;
+}
+
+.fd-h1-theme {
+  display: block;
+}
+
+.fd-nights-tag {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(166, 212, 32, 0.45);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+/* ---- Filters on /group-tours/ ---- */
+
+/* Cards and sections the filters switch off. Author display rules would
+   otherwise beat the hidden attribute. */
+[data-fd-card][hidden],
+[data-fd-section][hidden] {
+  display: none !important;
+}
+
+.fd-filters {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.fd-filter-regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.3rem 0.95rem;
+  border: 1px solid rgba(243, 239, 230, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font-hand), monospace;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease-out, background-color 0.2s ease-out, color 0.2s ease-out;
+}
+
+.fd-chip:hover {
+  border-color: var(--lime);
+}
+
+.fd-chip[aria-pressed='true'] {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--night);
+}
+
+.fd-chip-n {
+  opacity: 0.7;
+}
+
+.fd-filter-selects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 13rem));
+  gap: 0.6rem;
+}
+
+.fd-select {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.fd-select-label {
+  font-family: var(--font-hand), monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cloud);
+}
+
+.fd-select select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgba(243, 239, 230, 0.45);
+  border-radius: 8px;
+  background: var(--night-panel);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.fd-select select:focus-visible,
+.fd-chip:focus-visible,
+.fd-clear:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.fd-filter-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cloud);
+}
+
+.fd-clear {
+  min-height: 44px;
+  padding: 0 0.2rem;
+  border: none;
+  background: transparent;
+  color: var(--lime);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.fd-empty {
+  max-width: 40rem;
+}
+
+.fd-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.fd-empty .fd-empty-clear {
+  color: var(--ink);
+  border-color: rgba(20, 19, 14, 0.45);
+}
+
+@media (max-width: 640px) {
+  /* One scrolling row of destinations, three compact selects below it. */
+  .fd-filter-regions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+  }
+
+  .fd-filter-regions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fd-chip {
+    flex: none;
+  }
+
+  .fd-filter-selects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .fd-select select {
+    font-size: 0.88rem;
+    padding-inline: 0.4rem;
+  }
+}

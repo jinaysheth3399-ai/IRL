@@ -40,7 +40,17 @@ export type FdPlan = {
 
 export type FdTour = {
   slug: string;
+  /** Stable key from the supplier's own title; photos live under it. */
+  key: string;
+  /** The name shown everywhere, owner's pattern "Place: theme" (no nights in it). */
   title: string;
+  /** "Japan" from "Japan: Cherry Blossom Getaway". */
+  place: string;
+  /** "Cherry Blossom Getaway". */
+  theme: string;
+  /** Unique name with the nights, for enquiries and the CRM: "Japan: Cherry Blossom Getaway (7 nights)". */
+  label: string;
+  supplierTitle?: string;
   region: string;
   regionLabel: string;
   /** Drafts are in the data but are never built, listed or linked. */

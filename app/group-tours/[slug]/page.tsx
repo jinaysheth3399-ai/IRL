@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const t = getGroupTour(slug);
   if (!t) return {};
-  const title = `${t.title} Group Tour | ${t.nights}N ${t.days}D from ${t.from} | IRL`;
+  const title = `${t.title} Group Tour | ${t.nights} Nights from ${t.from} | IRL`;
   const description = `${t.title}: ${routeLine(t)}. Fixed departures ${seasonLabel(t)}${
     t.flightsIncluded ? `, flights from ${t.from} included` : ''
   }. Booked from Kolhapur with IRL.`;
@@ -53,7 +53,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
  * the price sheet, so keep the names in step with it.
  */
 function enquiryHref(t: FdTour, date?: string, plan?: string, price?: number) {
-  const q = new URLSearchParams({ destination: t.title, nights: String(t.nights) });
+  // The label carries the nights: two tours can share a name (Phuket & Krabi, 4 and 5 nights).
+  const q = new URLSearchParams({ destination: t.label, nights: String(t.nights) });
   if (date) q.set('date', date);
   if (plan) q.set('plan', plan);
   if (price != null) q.set('price', String(price));
@@ -227,14 +228,14 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
   const pageUrl = `${siteUrl}/group-tours/${t.slug}/`;
   const allPrices = t.plans.flatMap((p) => p.departures.map((d) => d.price)).filter((p): p is number => p != null);
   // Long names would run four lines on a phone at the full display size.
-  const h1Size = t.title.length > 34 ? ' is-longer' : t.title.length > 20 ? ' is-long' : '';
+  const h1Size = t.theme.length > 30 ? ' is-longer' : t.theme.length > 18 ? ' is-long' : '';
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Product',
-        name: `${t.title} Group Tour (${t.nights}N ${t.days}D)`,
+        name: `${t.title} Group Tour, ${t.nights} Nights`,
         description: `${routeLine(t)}. Fixed departures ${seasonLabel(t)}. ${
           priced ? `From Rs ${rupees(t.fromPrice!)} per person, ${basis}.` : 'Price on request.'
         }`,
@@ -280,16 +281,25 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
             <nav className="hand fd-kicker" aria-label="Breadcrumb">
               <Link href="/group-tours/">Group tours</Link>
               <span aria-hidden="true">/</span>
-              <Link href={`/group-tours/#${t.region}`}>{t.regionLabel}</Link>
+              <Link href={`/group-tours/?region=${t.region}`}>{t.regionLabel}</Link>
             </nav>
             <h1
               className={`fd-h1${h1Size}`}
-              data-enquiry-destination={t.title}
+              data-enquiry-destination={t.label}
               data-enquiry-nights={t.nights}
               data-enquiry-kind="group"
             >
-              {t.title}
+              {/* "Place: theme". The place sits on its own line; the colon stays in
+                  the text so the heading reads as one name aloud and in search. */}
+              <span className="fd-h1-place">
+                {t.place}
+                <span className="sr-only">:</span>
+              </span>{' '}
+              <span className="fd-h1-theme">{t.theme}</span>
             </h1>
+            <p className="fd-nights-tag hand">
+              {t.nights} Nights <span aria-hidden="true">·</span> {t.days} Days
+            </p>
             <p className="fd-hero-route">{routeLine(t)}</p>
             <p className="stub stub-fare fd-hero-fare">
               <span className="stub-label">{priced ? 'From' : 'Price'}</span>
@@ -389,7 +399,7 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
             <Link className="btn btn-primary" href={enquiryHref(t)}>
               {priced ? 'Book My Seat' : 'Request Pricing'}
             </Link>
-            <WaButton message={`Hi IRL, I want to know more about the ${t.title} group tour.`}>Ask on WhatsApp</WaButton>
+            <WaButton message={`Hi IRL, I want to know more about the ${t.label} group tour.`}>Ask on WhatsApp</WaButton>
           </div>
         </div>
       </section>

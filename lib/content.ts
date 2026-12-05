@@ -56,7 +56,22 @@ export const howItWorksFull = [
   },
 ];
 
+// In calendar order, covering all twelve months so one block is always
+// highlighted. Every claim here comes from the trips' own best-time notes in
+// lib/destinations.ts.
 export const seasons = [
+  {
+    months: 'January to March',
+    monthNumbers: [1, 2, 3],
+    text: 'Thailand, Vietnam, Sri Lanka. Great weather, great prices.',
+    slugs: ['thailand', 'vietnam', 'sri-lanka'],
+  },
+  {
+    months: 'April to July',
+    monthNumbers: [4, 5, 6, 7],
+    text: 'Escape the summer heat. Sikkim flower valleys bloom in April and May, Ladakh roads open in May, and Bali is in its best season.',
+    slugs: ['sikkim-darjeeling', 'ladakh', 'bali'],
+  },
   {
     months: 'August to September',
     monthNumbers: [8, 9],
@@ -68,12 +83,6 @@ export const seasons = [
     monthNumbers: [10, 11, 12],
     text: 'Best time for Dubai, Andaman, and Kashmir snow season starts.',
     slugs: ['dubai', 'andaman', 'kashmir'],
-  },
-  {
-    months: 'January to March',
-    monthNumbers: [1, 2, 3],
-    text: 'Thailand, Vietnam, Sri Lanka. Great weather, great prices.',
-    slugs: ['thailand', 'vietnam', 'sri-lanka'],
   },
 ];
 

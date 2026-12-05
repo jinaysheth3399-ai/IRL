@@ -290,7 +290,7 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
               {fdCount > 0 ? (
                 <p className="trip-fd-link">
                   Want fixed dates with flights from Mumbai included?{' '}
-                  <Link href={`/group-tours/#${fdRegion}`}>See our {d.name} group tours</Link>.
+                  <Link href={`/group-tours/?region=${fdRegion}`}>See our {d.name} group tours</Link>.
                 </p>
               ) : null}
             </section>

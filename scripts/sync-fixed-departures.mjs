@@ -136,7 +136,7 @@ const REGIONS = [
   { key: 'vietnam', label: 'Vietnam', test: /hanoi|da nang|ho chi minh|halong|phu quoc/i },
   { key: 'japan', label: 'Japan', test: /tokyo|osaka|kyoto|hiroshima/i },
   { key: 'bhutan', label: 'Bhutan', test: /thimphu|paro|punakha/i },
-  { key: 'scandinavia', label: 'Scandinavia and Northern Lights', test: /oslo|helsinki|copenhagen|stockholm|rovaniemi|tromso/i },
+  { key: 'scandinavia', label: 'Scandinavia', test: /oslo|helsinki|copenhagen|stockholm|rovaniemi|tromso/i },
   { key: 'europe', label: 'Europe', test: /./ },
 ];
 const regionOf = (text) => REGIONS.find((r) => r.test.test(text));
@@ -229,8 +229,9 @@ function buildTour(t, settings, today, cutoff) {
 
   const special = /solo travel/i.test(`${t.card?.title ?? ''} ${t.card?.group ?? ''}`) ? ' Solo Travel Special' : '';
   const title = t.title.replace(/\s*[-–—]?\s*20\d\d\s*$/, '').trim() + special;
-  // Shown as "7N Japan: Cherry Blossom Getaway". The slug stays on the raw title
-  // so addresses already published never change.
+  // The supplier's title only provides a stable key. The name a visitor sees
+  // comes from data/fixed-departures.config.json "names" (pattern
+  // "Place: theme", nights never in the name), applied in the main loop.
   const route = t.route.split('│').map((part) => {
     const m = /^\s*(\d+)N\s+(.+?)\s*$/.exec(part);
     return m ? { city: m[2], nights: Number(m[1]) } : { city: part.trim(), nights: 0 };
@@ -245,8 +246,8 @@ function buildTour(t, settings, today, cutoff) {
 
   return {
     tour: {
-      slug: slugify(title),
-      title: title.replace(/\s+-\s+/g, ': '),
+      key: slugify(title),
+      supplierTitle: title.replace(/\s+-\s+/g, ': '),
       region: region.key,
       regionLabel: region.label,
       status: markup != null ? 'live' : 'draft',
@@ -295,8 +296,8 @@ async function savePhoto(url, file, width) {
 }
 
 async function attachPhotos(tour, urls) {
-  const dir = join(ROOT, 'public/photos/fd', tour.slug);
-  const web = `/photos/fd/${tour.slug}`;
+  const dir = join(ROOT, 'public/photos/fd', tour.key);
+  const web = `/photos/fd/${tour.key}`;
   const unique = [...new Set(urls)];
   if (unique[0] && (await savePhoto(unique[0], join(dir, 'cover.jpg'), 1600))) {
     tour.photo = `${web}/cover.jpg`;
@@ -322,9 +323,21 @@ const cutoff = ymd(new Date(now.getTime() + MIN_DAYS_AHEAD * 86400000));
 
 const { tours: source, syncedAt, settings } = await readErp();
 const config = JSON.parse(readFileSync(join(ROOT, 'data/fixed-departures.config.json'), 'utf8'));
+const names = config.names ?? {};
 const tours = [];
 const skipped = [];
+const unnamed = [];
 const slugs = new Set();
+const labels = new Set();
+
+/** The place a new, not yet named tour is filed under until the owner names it. */
+const PLACE = { thailand: 'Thailand', vietnam: 'Vietnam', japan: 'Japan', bhutan: 'Bhutan', scandinavia: 'Scandinavia', europe: 'Europe' };
+
+// The addresses each tour had before this sync, to redirect any that change.
+const previous = existsSync(join(ROOT, 'data/fixed-departures.json'))
+  ? JSON.parse(readFileSync(join(ROOT, 'data/fixed-departures.json'), 'utf8')).tours ?? []
+  : [];
+const previousSlug = new Map(previous.map((p) => [p.key ?? p.slug, p.slug]));
 
 for (const t of source) {
   const built = buildTour(t, settings, today, cutoff);
@@ -333,19 +346,32 @@ for (const t of source) {
     continue;
   }
   const tour = deepPlain(built.tour);
-  let slug = tour.slug;
-  for (let i = 2; slugs.has(slug); i++) slug = `${tour.slug}-${i}`;
+  const name = names[tour.key] ?? `${PLACE[tour.region] ?? tour.regionLabel}: ${tour.supplierTitle.replace(/^\d+N\s+/, '')}`;
+  if (!names[tour.key]) unnamed.push(`${tour.key}  (shown for now as "${name}")`);
+  const cut = name.indexOf(': ');
+  tour.title = name;
+  tour.place = cut > 0 ? name.slice(0, cut) : tour.regionLabel;
+  tour.theme = cut > 0 ? name.slice(cut + 2) : name;
+  // Two tours may share a name and differ in length (Phuket & Krabi, 4 and 5
+  // nights), so the address and the enquiry label carry the nights.
+  const base = slugify(`${name} ${tour.nights} nights`);
+  let slug = base;
+  for (let i = 2; slugs.has(slug); i++) slug = `${base}-${i}`;
   tour.slug = slug;
   slugs.add(slug);
-  if (config.hold.includes(slug)) {
+  let label = `${name} (${tour.nights} nights)`;
+  for (let i = 2; labels.has(label); i++) label = `${name} (${tour.nights} nights, ${i})`;
+  tour.label = label;
+  labels.add(label);
+  if (config.hold.includes(tour.key) || config.hold.includes(slug)) {
     tour.status = 'draft';
     tour.draftReason = 'held back in data/fixed-departures.config.json';
-  } else if (config.forceLive.includes(slug)) {
+  } else if (config.forceLive.includes(tour.key) || config.forceLive.includes(slug)) {
     tour.status = 'live';
     tour.draftReason = null;
   }
   if (WITH_PHOTOS) await attachPhotos(tour, built.photos);
-  else if (existsSync(join(ROOT, 'public/photos/fd', slug, 'cover.jpg'))) tour.photo = `/photos/fd/${slug}/cover.jpg`;
+  else if (existsSync(join(ROOT, 'public/photos/fd', tour.key, 'cover.jpg'))) tour.photo = `/photos/fd/${tour.key}/cover.jpg`;
   tours.push(tour);
 }
 
@@ -358,7 +384,7 @@ const json = JSON.stringify(out, null, 1);
 if (/https?:\/\//i.test(json)) throw new Error('Refusing to write: the output carries a web address.');
 for (const t of tours) {
   const prices = t.plans.flatMap((p) => p.departures.map((d) => d.price)).filter((p) => p != null);
-  if (t.status === 'draft' && (prices.length || t.fromPrice != null) && !config.hold.includes(t.slug)) {
+  if (t.status === 'draft' && (prices.length || t.fromPrice != null) && !config.hold.includes(t.key) && !config.hold.includes(t.slug)) {
     throw new Error(`Refusing to write: draft "${t.title}" has a price.`);
   }
 }
@@ -367,14 +393,49 @@ writeFileSync(join(ROOT, 'data/fixed-departures.json'), json + '\n');
 const live = tours.filter((t) => t.status === 'live');
 writeFileSync(
   join(ROOT, 'data/fixed-departure-names.json'),
-  JSON.stringify(live.map((t) => t.title), null, 1) + '\n',
+  JSON.stringify(live.map((t) => t.label), null, 1) + '\n',
 );
+
+// Old addresses keep working: every tour whose address changed gets a
+// permanent redirect, and older redirects that pointed at it follow along.
+{
+  const file = join(ROOT, 'vercel.json');
+  const vercel = JSON.parse(readFileSync(file, 'utf8'));
+  const moved = new Map();
+  for (const t of tours) {
+    const old = previousSlug.get(t.key);
+    if (old && old !== t.slug) moved.set(old, t.slug);
+  }
+  const redirects = (vercel.redirects ?? []).map((r) => {
+    const m = /^\/group-tours\/([^/]+)\/?$/.exec(r.destination);
+    if (!m || !moved.has(m[1])) return r;
+    return { ...r, destination: r.destination.replace(m[1], moved.get(m[1])) };
+  });
+  for (const [from, to] of moved) {
+    for (const tail of ['', '/']) {
+      const source = `/group-tours/${from}${tail}`;
+      if (!redirects.some((r) => r.source === source)) redirects.push({ source, destination: `/group-tours/${to}/`, permanent: true });
+    }
+  }
+  // A redirect must never shadow a page that exists now.
+  const liveSlugs = new Set(tours.filter((t) => t.status === 'live').map((t) => t.slug));
+  vercel.redirects = redirects.filter((r) => {
+    const m = /^\/group-tours\/([^/]+)\/?$/.exec(r.source);
+    return !m || !liveSlugs.has(m[1]);
+  });
+  writeFileSync(file, JSON.stringify(vercel, null, 2) + '\n');
+  if (moved.size) console.log(`\nREDIRECTED ${moved.size} old addresses in vercel.json.`);
+}
 
 const rupees = (n) => (n == null ? 'no price' : 'Rs ' + n.toLocaleString('en-IN'));
 console.log(`\nLIVE (${live.length})`);
 for (const t of live) console.log(`  ${t.regionLabel.padEnd(14)} ${t.title.padEnd(44)} ${rupees(t.fromPrice).padEnd(14)} ${t.firstDate} to ${t.lastDate}  /group-tours/${t.slug}/`);
 console.log(`\nDRAFT, built but not published (${tours.length - live.length})`);
 for (const t of tours.filter((x) => x.status !== 'live')) console.log(`  ${t.regionLabel.padEnd(14)} ${t.title.padEnd(52)} ${t.draftReason}`);
+if (unnamed.length) {
+  console.log(`\nNEEDS A NAME in data/fixed-departures.config.json (${unnamed.length})`);
+  for (const u of unnamed) console.log(`  ${u}`);
+}
 console.log(`\nSKIPPED (${skipped.length})`);
 for (const s of skipped) console.log(`  ${s}`);
 console.log(`\nWrote data/fixed-departures.json (${Math.round(json.length / 1024)} KB), ERP read at ${syncedAt}.`);

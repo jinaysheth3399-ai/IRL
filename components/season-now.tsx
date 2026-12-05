@@ -19,7 +19,8 @@ export function SeasonNow({ seasons }: { seasons: Season[] }) {
   }, []);
 
   return (
-    <div className="grid-3">
+    // Four seasons sit as a 2 by 2 block; three would leave an orphan.
+    <div className={seasons.length % 2 === 0 ? 'grid-2' : 'grid-3'}>
       {seasons.map((s, i) => {
         const current = month !== null && s.monthNumbers.includes(month);
         return (
@@ -27,7 +28,7 @@ export function SeasonNow({ seasons }: { seasons: Season[] }) {
             key={s.months}
             className="note"
             style={{
-              transform: `rotate(${[-0.7, 0.5, -0.4][i]}deg)`,
+              transform: `rotate(${[-0.7, 0.5, -0.4, 0.6][i % 4]}deg)`,
               outline: current ? '3px solid var(--lime)' : 'none',
               outlineOffset: '3px',
             }}

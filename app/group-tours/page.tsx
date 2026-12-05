@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PlanTripButton, SectionHead, IconCheck } from '@/components/ui';
 import { GroupTourCard } from '@/components/fd';
-import { fdAsOf, fdBasis, groupTours, groupToursByRegion, type FdTour } from '@/lib/fixed-departures';
+import { FdFilters } from '@/components/fd-filters';
+import { fdAsOf, fdBasis, groupTours, groupToursByRegion, monthName, type FdTour } from '@/lib/fixed-departures';
 import { siteUrl } from '@/lib/site';
 
 const listJsonLd = {
@@ -54,9 +55,28 @@ function regionTerms(tours: FdTour[]): string {
     : `Prices are per person on twin sharing, as on ${fdAsOf}. Each tour says which flights are included and where they leave from.`;
 }
 
+/** Length and budget bands, shown only when at least one tour falls in them. */
+const NIGHT_BANDS = [
+  { key: '1-5', label: 'Up to 5 nights', min: 1, max: 5 },
+  { key: '6-8', label: '6 to 8 nights', min: 6, max: 8 },
+  { key: '9-11', label: '9 to 11 nights', min: 9, max: 11 },
+  { key: '12-99', label: '12 nights or more', min: 12, max: 99 },
+];
+const BUDGET_BANDS = [
+  { key: '0-1', label: 'Under Rs 1 lakh', min: 0, max: 100000 },
+  { key: '1-2.5', label: 'Rs 1 to 2.5 lakh', min: 100000, max: 250000 },
+  { key: '2.5-3.5', label: 'Rs 2.5 to 3.5 lakh', min: 250000, max: 350000 },
+  { key: '3.5-99', label: 'Over Rs 3.5 lakh', min: 350000, max: 99000000 },
+];
+
 export default function GroupToursPage() {
   const regions = groupToursByRegion();
   const anyPrice = groupTours.some((t) => t.fromPrice != null);
+  const months = [...new Set(groupTours.flatMap((t) => t.months))].sort().map((m) => ({ key: m, label: monthName(m) }));
+  const nightBands = NIGHT_BANDS.filter((b) => groupTours.some((t) => t.nights >= b.min && t.nights <= b.max));
+  const budgetBands = BUDGET_BANDS.filter((b) =>
+    groupTours.some((t) => t.fromPrice != null && t.fromPrice >= b.min && t.fromPrice < b.max),
+  );
 
   return (
     <>
@@ -70,26 +90,24 @@ export default function GroupToursPage() {
           <p className="fd-list-lead">
             Pick a date and we hold your seats, with the flights, hotels and sightseeing already arranged.
           </p>
-          {regions.length > 1 ? (
-            <nav className="fd-jump" aria-label="Jump to a region">
-              {regions.map((r) => (
-                <a key={r.key} className="tag" href={`#${r.key}`}>
-                  {r.label} <span className="fd-jump-n">{r.tours.length}</span>
-                </a>
-              ))}
-            </nav>
-          ) : null}
+          <FdFilters
+            regions={regions.map((r) => ({ key: r.key, label: r.label, count: r.tours.length }))}
+            months={months}
+            nights={nightBands}
+            budgets={budgetBands}
+            total={groupTours.length}
+          />
         </div>
       </section>
 
       {regions.map((r) => (
-        <section key={r.key} className="section fd-region-sec" id={r.key}>
+        <section key={r.key} className="section fd-region-sec" id={r.key} data-fd-section="">
           <div className="container">
             <h2 className="hand fd-region">{r.label}</h2>
             {r.tours.some((t) => t.fromPrice != null) ? <p className="fd-region-terms">{regionTerms(r.tours)}</p> : null}
             <div className="grid-cards fd-grid">
               {r.tours.map((t) => (
-                <GroupTourCard key={t.slug} tour={t} />
+                <GroupTourCard key={t.slug} tour={t} filterable />
               ))}
             </div>
           </div>
