@@ -2409,3 +2409,26 @@ a.fd-date:focus-visible {
   letter-spacing: 0;
   color: var(--cloud);
 }
+
+/* Boarding passes in a two-column phone grid. A long city or tour name must
+   wrap inside its card, never widen the column past the screen. */
+.grid-cards > a.print-link,
+.grid-3 > a.print-link {
+  min-width: 0;
+}
+
+.pass-meta > * {
+  min-width: 0;
+}
+
+.pass-route {
+  flex-wrap: wrap;
+}
+
+.pass-name {
+  overflow-wrap: anywhere;
+}
+
+.pass-duration {
+  white-space: nowrap;
+}

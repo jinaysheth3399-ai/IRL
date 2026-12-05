@@ -2207,8 +2207,8 @@
    "title": "Best of Japan with Hiroshima",
    "region": "japan",
    "regionLabel": "Japan",
-   "status": "draft",
-   "draftReason": "markup in the ERP is only Rs 100, which looks like a test value",
+   "status": "live",
+   "draftReason": null,
    "nights": 7,
    "days": 8,
    "route": [
@@ -2253,7 +2253,7 @@
     "All driver and tour manager tips included",
     "7 Continental Breakfasts, 6 Lunches and 7 Dinners (Choice of Veg/Non Veg/Jain Food where available)"
    ],
-   "fromPrice": null,
+   "fromPrice": 298669,
    "firstDate": "2027-04-19",
    "lastDate": "2027-05-01",
    "months": [
@@ -2261,11 +2261,16 @@
     "2027-05"
    ],
    "photo": "/photos/fd/best-of-japan-with-hiroshima/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/best-of-japan-with-hiroshima/g1.jpg",
+    "/photos/fd/best-of-japan-with-hiroshima/g2.jpg",
+    "/photos/fd/best-of-japan-with-hiroshima/g3.jpg",
+    "/photos/fd/best-of-japan-with-hiroshima/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 298669,
      "hotels": [
       {
        "city": "Osaka",
@@ -2472,25 +2477,32 @@
      ],
      "departures": [
       {
-       "date": "2027-04-19"
+       "date": "2027-04-19",
+       "price": 298669
       },
       {
-       "date": "2027-04-20"
+       "date": "2027-04-20",
+       "price": 298669
       },
       {
-       "date": "2027-04-26"
+       "date": "2027-04-26",
+       "price": 298669
       },
       {
-       "date": "2027-04-27"
+       "date": "2027-04-27",
+       "price": 298669
       },
       {
-       "date": "2027-04-29"
+       "date": "2027-04-29",
+       "price": 298669
       },
       {
-       "date": "2027-04-30"
+       "date": "2027-04-30",
+       "price": 298669
       },
       {
-       "date": "2027-05-01"
+       "date": "2027-05-01",
+       "price": 298669
       }
      ]
     }
@@ -2501,8 +2513,8 @@
    "title": "Best of Japan",
    "region": "japan",
    "regionLabel": "Japan",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 7,
    "days": 8,
    "route": [
@@ -2548,7 +2560,7 @@
     "All driver and tour manager tips included",
     "7 Continental Breakfasts, 6 Lunches and 7 Dinners (Choice of Veg/Non Veg/Jain Food where available)"
    ],
-   "fromPrice": null,
+   "fromPrice": 289758,
    "firstDate": "2027-03-05",
    "lastDate": "2027-09-23",
    "months": [
@@ -2561,11 +2573,16 @@
     "2027-09"
    ],
    "photo": "/photos/fd/best-of-japan/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/best-of-japan/g1.jpg",
+    "/photos/fd/best-of-japan/g2.jpg",
+    "/photos/fd/best-of-japan/g3.jpg",
+    "/photos/fd/best-of-japan/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 289758,
      "hotels": [
       {
        "city": "Tokyo",
@@ -2757,55 +2774,72 @@
      ],
      "departures": [
       {
-       "date": "2027-03-05"
+       "date": "2027-03-05",
+       "price": 289758
       },
       {
-       "date": "2027-04-19"
+       "date": "2027-04-19",
+       "price": 289758
       },
       {
-       "date": "2027-04-26"
+       "date": "2027-04-26",
+       "price": 289758
       },
       {
-       "date": "2027-05-06"
+       "date": "2027-05-06",
+       "price": 289758
       },
       {
-       "date": "2027-05-13"
+       "date": "2027-05-13",
+       "price": 289758
       },
       {
-       "date": "2027-05-20"
+       "date": "2027-05-20",
+       "price": 289758
       },
       {
-       "date": "2027-05-27"
+       "date": "2027-05-27",
+       "price": 289758
       },
       {
-       "date": "2027-06-03"
+       "date": "2027-06-03",
+       "price": 289758
       },
       {
-       "date": "2027-06-10"
+       "date": "2027-06-10",
+       "price": 289758
       },
       {
-       "date": "2027-06-17"
+       "date": "2027-06-17",
+       "price": 289758
       },
       {
-       "date": "2027-06-24"
+       "date": "2027-06-24",
+       "price": 289758
       },
       {
-       "date": "2027-07-01"
+       "date": "2027-07-01",
+       "price": 289758
       },
       {
-       "date": "2027-07-22"
+       "date": "2027-07-22",
+       "price": 289758
       },
       {
-       "date": "2027-08-05"
+       "date": "2027-08-05",
+       "price": 289758
       },
       {
-       "date": "2027-08-26"
+       "date": "2027-08-26",
+       "price": 289758
       },
       {
-       "date": "2027-09-02"
+       "date": "2027-09-02",
+       "price": 289758
       },
       {
-       "date": "2027-09-23"
+       "date": "2027-09-23",
+       "price": 289758
       }
      ]
     }
@@ -2816,8 +2850,8 @@
    "title": "Japan Hanami Tour - Cherry Blossom Early Bloom",
    "region": "japan",
    "regionLabel": "Japan",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 6,
    "days": 7,
    "route": [
@@ -2872,18 +2906,23 @@
     "Japan tourist visa, travel insurance (up to 69 years) and all tips included",
     "Luggage transfer from Tokyo to Osaka (one bag per person) and 2 x 500ml water bottles per day"
    ],
-   "fromPrice": null,
+   "fromPrice": 275121,
    "firstDate": "2027-02-20",
    "lastDate": "2027-02-20",
    "months": [
     "2027-02"
    ],
    "photo": "/photos/fd/japan-hanami-tour-cherry-blossom-early-bloom/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/japan-hanami-tour-cherry-blossom-early-bloom/g1.jpg",
+    "/photos/fd/japan-hanami-tour-cherry-blossom-early-bloom/g2.jpg",
+    "/photos/fd/japan-hanami-tour-cherry-blossom-early-bloom/g3.jpg",
+    "/photos/fd/japan-hanami-tour-cherry-blossom-early-bloom/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 275121,
      "hotels": [
       {
        "city": "Tokyo",
@@ -3092,7 +3131,8 @@
      ],
      "departures": [
       {
-       "date": "2027-02-20"
+       "date": "2027-02-20",
+       "price": 275121
       }
      ]
     }
@@ -3103,8 +3143,8 @@
    "title": "Japan Alpine Route & Ashikaga",
    "region": "japan",
    "regionLabel": "Japan",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 9,
    "days": 10,
    "route": [
@@ -3161,7 +3201,7 @@
     "All driver and tour manager tips included",
     "9 Continental Breakfasts, 8 Lunches and 9 Dinners (Indian cuisine throughout)"
    ],
-   "fromPrice": null,
+   "fromPrice": 368648,
    "firstDate": "2027-04-17",
    "lastDate": "2027-06-26",
    "months": [
@@ -3170,11 +3210,16 @@
     "2027-06"
    ],
    "photo": "/photos/fd/japan-alpine-route-and-ashikaga/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/japan-alpine-route-and-ashikaga/g1.jpg",
+    "/photos/fd/japan-alpine-route-and-ashikaga/g2.jpg",
+    "/photos/fd/japan-alpine-route-and-ashikaga/g3.jpg",
+    "/photos/fd/japan-alpine-route-and-ashikaga/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 368648,
      "hotels": [
       {
        "city": "Tokyo",
@@ -3432,37 +3477,48 @@
      ],
      "departures": [
       {
-       "date": "2027-04-17"
+       "date": "2027-04-17",
+       "price": 368648
       },
       {
-       "date": "2027-04-24"
+       "date": "2027-04-24",
+       "price": 368648
       },
       {
-       "date": "2027-05-01"
+       "date": "2027-05-01",
+       "price": 368648
       },
       {
-       "date": "2027-05-08"
+       "date": "2027-05-08",
+       "price": 368648
       },
       {
-       "date": "2027-05-15"
+       "date": "2027-05-15",
+       "price": 368648
       },
       {
-       "date": "2027-05-22"
+       "date": "2027-05-22",
+       "price": 368648
       },
       {
-       "date": "2027-05-29"
+       "date": "2027-05-29",
+       "price": 368648
       },
       {
-       "date": "2027-06-05"
+       "date": "2027-06-05",
+       "price": 368648
       },
       {
-       "date": "2027-06-12"
+       "date": "2027-06-12",
+       "price": 368648
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 368648
       },
       {
-       "date": "2027-06-26"
+       "date": "2027-06-26",
+       "price": 368648
       }
      ]
     }
@@ -3473,8 +3529,8 @@
    "title": "Sakura Moments: Cherry Blossom with Hiroshima",
    "region": "japan",
    "regionLabel": "Japan",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 7,
    "days": 8,
    "route": [
@@ -3520,7 +3576,7 @@
     "Dedicated private transportation and English/Hindi-speaking Tour Manager",
     "Sightseeing including entry fees as per itinerary"
    ],
-   "fromPrice": null,
+   "fromPrice": 328306,
    "firstDate": "2027-03-19",
    "lastDate": "2027-04-15",
    "months": [
@@ -3528,11 +3584,16 @@
     "2027-04"
    ],
    "photo": "/photos/fd/sakura-moments-cherry-blossom-with-hiroshima/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/sakura-moments-cherry-blossom-with-hiroshima/g1.jpg",
+    "/photos/fd/sakura-moments-cherry-blossom-with-hiroshima/g2.jpg",
+    "/photos/fd/sakura-moments-cherry-blossom-with-hiroshima/g3.jpg",
+    "/photos/fd/sakura-moments-cherry-blossom-with-hiroshima/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 328306,
      "hotels": [
       {
        "city": "Osaka",
@@ -3735,49 +3796,64 @@
      ],
      "departures": [
       {
-       "date": "2027-03-19"
+       "date": "2027-03-19",
+       "price": 328306
       },
       {
-       "date": "2027-03-22"
+       "date": "2027-03-22",
+       "price": 328306
       },
       {
-       "date": "2027-03-24"
+       "date": "2027-03-24",
+       "price": 328306
       },
       {
-       "date": "2027-03-26"
+       "date": "2027-03-26",
+       "price": 328306
       },
       {
-       "date": "2027-03-29"
+       "date": "2027-03-29",
+       "price": 328306
       },
       {
-       "date": "2027-03-31"
+       "date": "2027-03-31",
+       "price": 328306
       },
       {
-       "date": "2027-04-02"
+       "date": "2027-04-02",
+       "price": 328306
       },
       {
-       "date": "2027-04-06"
+       "date": "2027-04-06",
+       "price": 328306
       },
       {
-       "date": "2027-04-07"
+       "date": "2027-04-07",
+       "price": 328306
       },
       {
-       "date": "2027-04-08"
+       "date": "2027-04-08",
+       "price": 328306
       },
       {
-       "date": "2027-04-11"
+       "date": "2027-04-11",
+       "price": 328306
       },
       {
-       "date": "2027-04-12"
+       "date": "2027-04-12",
+       "price": 328306
       },
       {
-       "date": "2027-04-13"
+       "date": "2027-04-13",
+       "price": 328306
       },
       {
-       "date": "2027-04-14"
+       "date": "2027-04-14",
+       "price": 328306
       },
       {
-       "date": "2027-04-15"
+       "date": "2027-04-15",
+       "price": 328306
       }
      ]
     }
@@ -3788,8 +3864,8 @@
    "title": "Best of Japan: Cherry Blossom with Universal Studios",
    "region": "japan",
    "regionLabel": "Japan",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 7,
    "days": 8,
    "route": [
@@ -3835,18 +3911,23 @@
     "All driver and tour manager tips included",
     "7 Continental Breakfasts, 6 Lunches and 7 Dinners (Choice of Veg/Non Veg/Jain Food where available)"
    ],
-   "fromPrice": null,
+   "fromPrice": 336254,
    "firstDate": "2027-03-19",
    "lastDate": "2027-03-31",
    "months": [
     "2027-03"
    ],
    "photo": "/photos/fd/best-of-japan-cherry-blossom-with-universal-studios/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/best-of-japan-cherry-blossom-with-universal-studios/g1.jpg",
+    "/photos/fd/best-of-japan-cherry-blossom-with-universal-studios/g2.jpg",
+    "/photos/fd/best-of-japan-cherry-blossom-with-universal-studios/g3.jpg",
+    "/photos/fd/best-of-japan-cherry-blossom-with-universal-studios/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 336254,
      "hotels": [
       {
        "city": "Tokyo",
@@ -4038,16 +4119,20 @@
      ],
      "departures": [
       {
-       "date": "2027-03-19"
+       "date": "2027-03-19",
+       "price": 336254
       },
       {
-       "date": "2027-03-21"
+       "date": "2027-03-21",
+       "price": 336254
       },
       {
-       "date": "2027-03-23"
+       "date": "2027-03-23",
+       "price": 336254
       },
       {
-       "date": "2027-03-31"
+       "date": "2027-03-31",
+       "price": 336254
       }
      ]
     }
@@ -4058,8 +4143,8 @@
    "title": "Essence of Europe",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 6,
    "days": 7,
    "route": [
@@ -4122,7 +4207,7 @@
     "Lake Geneva Cruise, Lausanne to Montreux",
     "Chillon Castle Photo Stop"
    ],
-   "fromPrice": null,
+   "fromPrice": 236534,
    "firstDate": "2027-01-08",
    "lastDate": "2027-09-26",
    "months": [
@@ -4137,11 +4222,16 @@
     "2027-09"
    ],
    "photo": "/photos/fd/essence-of-europe/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/essence-of-europe/g1.jpg",
+    "/photos/fd/essence-of-europe/g2.jpg",
+    "/photos/fd/essence-of-europe/g3.jpg",
+    "/photos/fd/essence-of-europe/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 236534,
      "hotels": [
       {
        "city": "Rome",
@@ -4337,364 +4427,484 @@
      ],
      "departures": [
       {
-       "date": "2027-01-08"
+       "date": "2027-01-08",
+       "price": 236534
       },
       {
-       "date": "2027-01-13"
+       "date": "2027-01-13",
+       "price": 236534
       },
       {
-       "date": "2027-01-23"
+       "date": "2027-01-23",
+       "price": 236534
       },
       {
-       "date": "2027-01-25"
+       "date": "2027-01-25",
+       "price": 236534
       },
       {
-       "date": "2027-01-30"
+       "date": "2027-01-30",
+       "price": 236534
       },
       {
-       "date": "2027-02-06"
+       "date": "2027-02-06",
+       "price": 236534
       },
       {
-       "date": "2027-02-08"
+       "date": "2027-02-08",
+       "price": 236534
       },
       {
-       "date": "2027-02-16"
+       "date": "2027-02-16",
+       "price": 236534
       },
       {
-       "date": "2027-02-25"
+       "date": "2027-02-25",
+       "price": 236534
       },
       {
-       "date": "2027-03-02"
+       "date": "2027-03-02",
+       "price": 236534
       },
       {
-       "date": "2027-03-07"
+       "date": "2027-03-07",
+       "price": 236534
       },
       {
-       "date": "2027-03-16"
+       "date": "2027-03-16",
+       "price": 236534
       },
       {
-       "date": "2027-03-21"
+       "date": "2027-03-21",
+       "price": 236534
       },
       {
-       "date": "2027-03-26"
+       "date": "2027-03-26",
+       "price": 236534
       },
       {
-       "date": "2027-03-31"
+       "date": "2027-03-31",
+       "price": 236534
       },
       {
-       "date": "2027-04-02"
+       "date": "2027-04-02",
+       "price": 236534
       },
       {
-       "date": "2027-04-04"
+       "date": "2027-04-04",
+       "price": 236534
       },
       {
-       "date": "2027-04-09"
+       "date": "2027-04-09",
+       "price": 236534
       },
       {
-       "date": "2027-04-11"
+       "date": "2027-04-11",
+       "price": 236534
       },
       {
-       "date": "2027-04-16"
+       "date": "2027-04-16",
+       "price": 236534
       },
       {
-       "date": "2027-04-17"
+       "date": "2027-04-17",
+       "price": 236534
       },
       {
-       "date": "2027-04-18"
+       "date": "2027-04-18",
+       "price": 236534
       },
       {
-       "date": "2027-04-21"
+       "date": "2027-04-21",
+       "price": 236534
       },
       {
-       "date": "2027-04-22"
+       "date": "2027-04-22",
+       "price": 236534
       },
       {
-       "date": "2027-04-23"
+       "date": "2027-04-23",
+       "price": 236534
       },
       {
-       "date": "2027-04-24"
+       "date": "2027-04-24",
+       "price": 236534
       },
       {
-       "date": "2027-04-25"
+       "date": "2027-04-25",
+       "price": 236534
       },
       {
-       "date": "2027-04-26"
+       "date": "2027-04-26",
+       "price": 236534
       },
       {
-       "date": "2027-04-28"
+       "date": "2027-04-28",
+       "price": 236534
       },
       {
-       "date": "2027-04-29"
+       "date": "2027-04-29",
+       "price": 236534
       },
       {
-       "date": "2027-04-30"
+       "date": "2027-04-30",
+       "price": 236534
       },
       {
-       "date": "2027-05-01"
+       "date": "2027-05-01",
+       "price": 236534
       },
       {
-       "date": "2027-05-02"
+       "date": "2027-05-02",
+       "price": 236534
       },
       {
-       "date": "2027-05-03"
+       "date": "2027-05-03",
+       "price": 236534
       },
       {
-       "date": "2027-05-04"
+       "date": "2027-05-04",
+       "price": 236534
       },
       {
-       "date": "2027-05-05"
+       "date": "2027-05-05",
+       "price": 236534
       },
       {
-       "date": "2027-05-06"
+       "date": "2027-05-06",
+       "price": 236534
       },
       {
-       "date": "2027-05-07"
+       "date": "2027-05-07",
+       "price": 236534
       },
       {
-       "date": "2027-05-08"
+       "date": "2027-05-08",
+       "price": 236534
       },
       {
-       "date": "2027-05-09"
+       "date": "2027-05-09",
+       "price": 236534
       },
       {
-       "date": "2027-05-10"
+       "date": "2027-05-10",
+       "price": 236534
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 236534
       },
       {
-       "date": "2027-05-12"
+       "date": "2027-05-12",
+       "price": 236534
       },
       {
-       "date": "2027-05-13"
+       "date": "2027-05-13",
+       "price": 236534
       },
       {
-       "date": "2027-05-14"
+       "date": "2027-05-14",
+       "price": 236534
       },
       {
-       "date": "2027-05-15"
+       "date": "2027-05-15",
+       "price": 236534
       },
       {
-       "date": "2027-05-16"
+       "date": "2027-05-16",
+       "price": 236534
       },
       {
-       "date": "2027-05-17"
+       "date": "2027-05-17",
+       "price": 236534
       },
       {
-       "date": "2027-05-18"
+       "date": "2027-05-18",
+       "price": 236534
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 236534
       },
       {
-       "date": "2027-05-20"
+       "date": "2027-05-20",
+       "price": 236534
       },
       {
-       "date": "2027-05-21"
+       "date": "2027-05-21",
+       "price": 236534
       },
       {
-       "date": "2027-05-22"
+       "date": "2027-05-22",
+       "price": 236534
       },
       {
-       "date": "2027-05-23"
+       "date": "2027-05-23",
+       "price": 236534
       },
       {
-       "date": "2027-05-24"
+       "date": "2027-05-24",
+       "price": 236534
       },
       {
-       "date": "2027-05-25"
+       "date": "2027-05-25",
+       "price": 236534
       },
       {
-       "date": "2027-05-26"
+       "date": "2027-05-26",
+       "price": 236534
       },
       {
-       "date": "2027-05-27"
+       "date": "2027-05-27",
+       "price": 236534
       },
       {
-       "date": "2027-05-28"
+       "date": "2027-05-28",
+       "price": 236534
       },
       {
-       "date": "2027-05-29"
+       "date": "2027-05-29",
+       "price": 236534
       },
       {
-       "date": "2027-05-30"
+       "date": "2027-05-30",
+       "price": 236534
       },
       {
-       "date": "2027-05-31"
+       "date": "2027-05-31",
+       "price": 236534
       },
       {
-       "date": "2027-06-01"
+       "date": "2027-06-01",
+       "price": 236534
       },
       {
-       "date": "2027-06-02"
+       "date": "2027-06-02",
+       "price": 236534
       },
       {
-       "date": "2027-06-03"
+       "date": "2027-06-03",
+       "price": 236534
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 236534
       },
       {
-       "date": "2027-06-05"
+       "date": "2027-06-05",
+       "price": 236534
       },
       {
-       "date": "2027-06-06"
+       "date": "2027-06-06",
+       "price": 236534
       },
       {
-       "date": "2027-06-07"
+       "date": "2027-06-07",
+       "price": 236534
       },
       {
-       "date": "2027-06-08"
+       "date": "2027-06-08",
+       "price": 236534
       },
       {
-       "date": "2027-06-09"
+       "date": "2027-06-09",
+       "price": 236534
       },
       {
-       "date": "2027-06-10"
+       "date": "2027-06-10",
+       "price": 236534
       },
       {
-       "date": "2027-06-11"
+       "date": "2027-06-11",
+       "price": 236534
       },
       {
-       "date": "2027-06-12"
+       "date": "2027-06-12",
+       "price": 236534
       },
       {
-       "date": "2027-06-13"
+       "date": "2027-06-13",
+       "price": 236534
       },
       {
-       "date": "2027-06-14"
+       "date": "2027-06-14",
+       "price": 236534
       },
       {
-       "date": "2027-06-15"
+       "date": "2027-06-15",
+       "price": 236534
       },
       {
-       "date": "2027-06-16"
+       "date": "2027-06-16",
+       "price": 236534
       },
       {
-       "date": "2027-06-17"
+       "date": "2027-06-17",
+       "price": 236534
       },
       {
-       "date": "2027-06-18"
+       "date": "2027-06-18",
+       "price": 236534
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 236534
       },
       {
-       "date": "2027-06-20"
+       "date": "2027-06-20",
+       "price": 236534
       },
       {
-       "date": "2027-06-22"
+       "date": "2027-06-22",
+       "price": 236534
       },
       {
-       "date": "2027-06-24"
+       "date": "2027-06-24",
+       "price": 236534
       },
       {
-       "date": "2027-06-25"
+       "date": "2027-06-25",
+       "price": 236534
       },
       {
-       "date": "2027-06-26"
+       "date": "2027-06-26",
+       "price": 236534
       },
       {
-       "date": "2027-06-27"
+       "date": "2027-06-27",
+       "price": 236534
       },
       {
-       "date": "2027-06-29"
+       "date": "2027-06-29",
+       "price": 236534
       },
       {
-       "date": "2027-07-01"
+       "date": "2027-07-01",
+       "price": 236534
       },
       {
-       "date": "2027-07-02"
+       "date": "2027-07-02",
+       "price": 236534
       },
       {
-       "date": "2027-07-03"
+       "date": "2027-07-03",
+       "price": 236534
       },
       {
-       "date": "2027-07-04"
+       "date": "2027-07-04",
+       "price": 236534
       },
       {
-       "date": "2027-07-05"
+       "date": "2027-07-05",
+       "price": 236534
       },
       {
-       "date": "2027-07-06"
+       "date": "2027-07-06",
+       "price": 236534
       },
       {
-       "date": "2027-07-07"
+       "date": "2027-07-07",
+       "price": 236534
       },
       {
-       "date": "2027-07-08"
+       "date": "2027-07-08",
+       "price": 236534
       },
       {
-       "date": "2027-07-09"
+       "date": "2027-07-09",
+       "price": 236534
       },
       {
-       "date": "2027-07-10"
+       "date": "2027-07-10",
+       "price": 236534
       },
       {
-       "date": "2027-07-11"
+       "date": "2027-07-11",
+       "price": 236534
       },
       {
-       "date": "2027-07-12"
+       "date": "2027-07-12",
+       "price": 236534
       },
       {
-       "date": "2027-07-13"
+       "date": "2027-07-13",
+       "price": 236534
       },
       {
-       "date": "2027-07-19"
+       "date": "2027-07-19",
+       "price": 236534
       },
       {
-       "date": "2027-07-22"
+       "date": "2027-07-22",
+       "price": 236534
       },
       {
-       "date": "2027-07-26"
+       "date": "2027-07-26",
+       "price": 236534
       },
       {
-       "date": "2027-07-29"
+       "date": "2027-07-29",
+       "price": 236534
       },
       {
-       "date": "2027-08-02"
+       "date": "2027-08-02",
+       "price": 236534
       },
       {
-       "date": "2027-08-05"
+       "date": "2027-08-05",
+       "price": 236534
       },
       {
-       "date": "2027-08-09"
+       "date": "2027-08-09",
+       "price": 236534
       },
       {
-       "date": "2027-08-12"
+       "date": "2027-08-12",
+       "price": 236534
       },
       {
-       "date": "2027-08-16"
+       "date": "2027-08-16",
+       "price": 236534
       },
       {
-       "date": "2027-08-19"
+       "date": "2027-08-19",
+       "price": 236534
       },
       {
-       "date": "2027-08-23"
+       "date": "2027-08-23",
+       "price": 236534
       },
       {
-       "date": "2027-08-26"
+       "date": "2027-08-26",
+       "price": 236534
       },
       {
-       "date": "2027-08-30"
+       "date": "2027-08-30",
+       "price": 236534
       },
       {
-       "date": "2027-09-09"
+       "date": "2027-09-09",
+       "price": 236534
       },
       {
-       "date": "2027-09-12"
+       "date": "2027-09-12",
+       "price": 236534
       },
       {
-       "date": "2027-09-16"
+       "date": "2027-09-16",
+       "price": 236534
       },
       {
-       "date": "2027-09-19"
+       "date": "2027-09-19",
+       "price": 236534
       },
       {
-       "date": "2027-09-23"
+       "date": "2027-09-23",
+       "price": 236534
       },
       {
-       "date": "2027-09-26"
+       "date": "2027-09-26",
+       "price": 236534
       }
      ]
     }
@@ -4705,8 +4915,8 @@
    "title": "Swiss Paris with Amsterdam",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 8,
    "days": 9,
    "route": [
@@ -4765,7 +4975,7 @@
     "Disneyland Paris (Optional Upgrade)",
     "Brussels Grand Place & Manneken Pis"
    ],
-   "fromPrice": null,
+   "fromPrice": 275468,
    "firstDate": "2027-02-26",
    "lastDate": "2027-09-23",
    "months": [
@@ -4779,11 +4989,16 @@
     "2027-09"
    ],
    "photo": "/photos/fd/swiss-paris-with-amsterdam/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/swiss-paris-with-amsterdam/g1.jpg",
+    "/photos/fd/swiss-paris-with-amsterdam/g2.jpg",
+    "/photos/fd/swiss-paris-with-amsterdam/g3.jpg",
+    "/photos/fd/swiss-paris-with-amsterdam/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 275468,
      "hotels": [
       {
        "city": "Zurich",
@@ -4984,109 +5199,144 @@
      ],
      "departures": [
       {
-       "date": "2027-02-26"
+       "date": "2027-02-26",
+       "price": 275468
       },
       {
-       "date": "2027-03-10"
+       "date": "2027-03-10",
+       "price": 275468
       },
       {
-       "date": "2027-03-24"
+       "date": "2027-03-24",
+       "price": 275468
       },
       {
-       "date": "2027-04-03"
+       "date": "2027-04-03",
+       "price": 275468
       },
       {
-       "date": "2027-04-12"
+       "date": "2027-04-12",
+       "price": 275468
       },
       {
-       "date": "2027-04-19"
+       "date": "2027-04-19",
+       "price": 275468
       },
       {
-       "date": "2027-04-24"
+       "date": "2027-04-24",
+       "price": 275468
       },
       {
-       "date": "2027-04-29"
+       "date": "2027-04-29",
+       "price": 275468
       },
       {
-       "date": "2027-05-04"
+       "date": "2027-05-04",
+       "price": 275468
       },
       {
-       "date": "2027-05-09"
+       "date": "2027-05-09",
+       "price": 275468
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 275468
       },
       {
-       "date": "2027-05-15"
+       "date": "2027-05-15",
+       "price": 275468
       },
       {
-       "date": "2027-05-17"
+       "date": "2027-05-17",
+       "price": 275468
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 275468
       },
       {
-       "date": "2027-05-21"
+       "date": "2027-05-21",
+       "price": 275468
       },
       {
-       "date": "2027-05-24"
+       "date": "2027-05-24",
+       "price": 275468
       },
       {
-       "date": "2027-05-26"
+       "date": "2027-05-26",
+       "price": 275468
       },
       {
-       "date": "2027-05-29"
+       "date": "2027-05-29",
+       "price": 275468
       },
       {
-       "date": "2027-06-01"
+       "date": "2027-06-01",
+       "price": 275468
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 290468
       },
       {
-       "date": "2027-06-06"
+       "date": "2027-06-06",
+       "price": 290468
       },
       {
-       "date": "2027-06-09"
+       "date": "2027-06-09",
+       "price": 290468
       },
       {
-       "date": "2027-06-12"
+       "date": "2027-06-12",
+       "price": 290468
       },
       {
-       "date": "2027-06-14"
+       "date": "2027-06-14",
+       "price": 290468
       },
       {
-       "date": "2027-06-20"
+       "date": "2027-06-20",
+       "price": 290468
       },
       {
-       "date": "2027-06-27"
+       "date": "2027-06-27",
+       "price": 290468
       },
       {
-       "date": "2027-07-04"
+       "date": "2027-07-04",
+       "price": 290468
       },
       {
-       "date": "2027-07-09"
+       "date": "2027-07-09",
+       "price": 290468
       },
       {
-       "date": "2027-07-15"
+       "date": "2027-07-15",
+       "price": 275468
       },
       {
-       "date": "2027-07-29"
+       "date": "2027-07-29",
+       "price": 275468
       },
       {
-       "date": "2027-08-05"
+       "date": "2027-08-05",
+       "price": 275468
       },
       {
-       "date": "2027-08-12"
+       "date": "2027-08-12",
+       "price": 275468
       },
       {
-       "date": "2027-09-02"
+       "date": "2027-09-02",
+       "price": 275468
       },
       {
-       "date": "2027-09-09"
+       "date": "2027-09-09",
+       "price": 275468
       },
       {
-       "date": "2027-09-23"
+       "date": "2027-09-23",
+       "price": 275468
       }
      ]
     }
@@ -5097,8 +5347,8 @@
    "title": "Italy Swiss Paris with Amsterdam",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 11,
    "days": 12,
    "route": [
@@ -5169,7 +5419,7 @@
     "Lake Geneva Cruise, Lausanne to Montreux",
     "Chillon Castle Photo Stop"
    ],
-   "fromPrice": null,
+   "fromPrice": 319401,
    "firstDate": "2027-02-23",
    "lastDate": "2027-11-18",
    "months": [
@@ -5185,11 +5435,16 @@
     "2027-11"
    ],
    "photo": "/photos/fd/italy-swiss-paris-with-amsterdam/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/italy-swiss-paris-with-amsterdam/g1.jpg",
+    "/photos/fd/italy-swiss-paris-with-amsterdam/g2.jpg",
+    "/photos/fd/italy-swiss-paris-with-amsterdam/g3.jpg",
+    "/photos/fd/italy-swiss-paris-with-amsterdam/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 319401,
      "hotels": [
       {
        "city": "Rome",
@@ -5465,121 +5720,160 @@
      ],
      "departures": [
       {
-       "date": "2027-02-23"
+       "date": "2027-02-23",
+       "price": 319401
       },
       {
-       "date": "2027-03-07"
+       "date": "2027-03-07",
+       "price": 319401
       },
       {
-       "date": "2027-03-21"
+       "date": "2027-03-21",
+       "price": 319401
       },
       {
-       "date": "2027-03-31"
+       "date": "2027-03-31",
+       "price": 319401
       },
       {
-       "date": "2027-04-09"
+       "date": "2027-04-09",
+       "price": 319401
       },
       {
-       "date": "2027-04-16"
+       "date": "2027-04-16",
+       "price": 319401
       },
       {
-       "date": "2027-04-21"
+       "date": "2027-04-21",
+       "price": 319401
       },
       {
-       "date": "2027-04-26"
+       "date": "2027-04-26",
+       "price": 319401
       },
       {
-       "date": "2027-05-01"
+       "date": "2027-05-01",
+       "price": 319401
       },
       {
-       "date": "2027-05-06"
+       "date": "2027-05-06",
+       "price": 319401
       },
       {
-       "date": "2027-05-08"
+       "date": "2027-05-08",
+       "price": 319401
       },
       {
-       "date": "2027-05-12"
+       "date": "2027-05-12",
+       "price": 319401
       },
       {
-       "date": "2027-05-14"
+       "date": "2027-05-14",
+       "price": 319401
       },
       {
-       "date": "2027-05-16"
+       "date": "2027-05-16",
+       "price": 319401
       },
       {
-       "date": "2027-05-18"
+       "date": "2027-05-18",
+       "price": 319401
       },
       {
-       "date": "2027-05-21"
+       "date": "2027-05-21",
+       "price": 319401
       },
       {
-       "date": "2027-05-23"
+       "date": "2027-05-23",
+       "price": 319401
       },
       {
-       "date": "2027-05-26"
+       "date": "2027-05-26",
+       "price": 319401
       },
       {
-       "date": "2027-05-29"
+       "date": "2027-05-29",
+       "price": 319401
       },
       {
-       "date": "2027-06-01"
+       "date": "2027-06-01",
+       "price": 319401
       },
       {
-       "date": "2027-06-03"
+       "date": "2027-06-03",
+       "price": 319401
       },
       {
-       "date": "2027-06-06"
+       "date": "2027-06-06",
+       "price": 319401
       },
       {
-       "date": "2027-06-09"
+       "date": "2027-06-09",
+       "price": 319401
       },
       {
-       "date": "2027-06-11"
+       "date": "2027-06-11",
+       "price": 319401
       },
       {
-       "date": "2027-06-17"
+       "date": "2027-06-17",
+       "price": 319401
       },
       {
-       "date": "2027-06-24"
+       "date": "2027-06-24",
+       "price": 319401
       },
       {
-       "date": "2027-07-01"
+       "date": "2027-07-01",
+       "price": 319401
       },
       {
-       "date": "2027-07-06"
+       "date": "2027-07-06",
+       "price": 319401
       },
       {
-       "date": "2027-07-12"
+       "date": "2027-07-12",
+       "price": 319401
       },
       {
-       "date": "2027-07-26"
+       "date": "2027-07-26",
+       "price": 319401
       },
       {
-       "date": "2027-08-02"
+       "date": "2027-08-02",
+       "price": 319401
       },
       {
-       "date": "2027-08-09"
+       "date": "2027-08-09",
+       "price": 319401
       },
       {
-       "date": "2027-08-30"
+       "date": "2027-08-30",
+       "price": 319401
       },
       {
-       "date": "2027-09-09"
+       "date": "2027-09-09",
+       "price": 319401
       },
       {
-       "date": "2027-09-23"
+       "date": "2027-09-23",
+       "price": 319401
       },
       {
-       "date": "2027-10-07"
+       "date": "2027-10-07",
+       "price": 319401
       },
       {
-       "date": "2027-10-21"
+       "date": "2027-10-21",
+       "price": 319401
       },
       {
-       "date": "2027-11-04"
+       "date": "2027-11-04",
+       "price": 319401
       },
       {
-       "date": "2027-11-18"
+       "date": "2027-11-18",
+       "price": 319401
       }
      ]
     }
@@ -5590,8 +5884,8 @@
    "title": "Grand Tour of Europe Premium",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 15,
    "days": 16,
    "route": [
@@ -5670,7 +5964,7 @@
     "Amsterdam Canal Cruise",
     "Keukenhof Gardens / Madurodam"
    ],
-   "fromPrice": null,
+   "fromPrice": 461468,
    "firstDate": "2027-04-05",
    "lastDate": "2027-11-16",
    "months": [
@@ -5684,11 +5978,16 @@
     "2027-11"
    ],
    "photo": "/photos/fd/grand-tour-of-europe-premium/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/grand-tour-of-europe-premium/g1.jpg",
+    "/photos/fd/grand-tour-of-europe-premium/g2.jpg",
+    "/photos/fd/grand-tour-of-europe-premium/g3.jpg",
+    "/photos/fd/grand-tour-of-europe-premium/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 461468,
      "hotels": [
       {
        "city": "London",
@@ -6131,73 +6430,96 @@
      ],
      "departures": [
       {
-       "date": "2027-04-05"
+       "date": "2027-04-05",
+       "price": 461468
       },
       {
-       "date": "2027-04-14"
+       "date": "2027-04-14",
+       "price": 461468
       },
       {
-       "date": "2027-04-20"
+       "date": "2027-04-20",
+       "price": 461468
       },
       {
-       "date": "2027-04-27"
+       "date": "2027-04-27",
+       "price": 461468
       },
       {
-       "date": "2027-05-04"
+       "date": "2027-05-04",
+       "price": 461468
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 461468
       },
       {
-       "date": "2027-05-14"
+       "date": "2027-05-14",
+       "price": 461468
       },
       {
-       "date": "2027-05-21"
+       "date": "2027-05-21",
+       "price": 461468
       },
       {
-       "date": "2027-05-28"
+       "date": "2027-05-28",
+       "price": 461468
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 461468
       },
       {
-       "date": "2027-06-08"
+       "date": "2027-06-08",
+       "price": 461468
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 461468
       },
       {
-       "date": "2027-06-26"
+       "date": "2027-06-26",
+       "price": 461468
       },
       {
-       "date": "2027-07-06"
+       "date": "2027-07-06",
+       "price": 461468
       },
       {
-       "date": "2027-07-20"
+       "date": "2027-07-20",
+       "price": 461468
       },
       {
-       "date": "2027-08-03"
+       "date": "2027-08-03",
+       "price": 461468
       },
       {
-       "date": "2027-08-17"
+       "date": "2027-08-17",
+       "price": 461468
       },
       {
-       "date": "2027-09-14"
+       "date": "2027-09-14",
+       "price": 476468
       },
       {
-       "date": "2027-09-28"
+       "date": "2027-09-28",
+       "price": 476468
       },
       {
-       "date": "2027-10-05"
+       "date": "2027-10-05",
+       "price": 461468
       },
       {
-       "date": "2027-10-19"
+       "date": "2027-10-19",
+       "price": 461468
       },
       {
-       "date": "2027-11-02"
+       "date": "2027-11-02",
+       "price": 461468
       },
       {
-       "date": "2027-11-16"
+       "date": "2027-11-16",
+       "price": 461468
       }
      ]
     }
@@ -6208,8 +6530,8 @@
    "title": "Italy Swiss Paris Highlights",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 9,
    "days": 10,
    "route": [
@@ -6276,7 +6598,7 @@
     "Lake Geneva Cruise, Lausanne to Montreux",
     "Chillon Castle Photo Stop"
    ],
-   "fromPrice": null,
+   "fromPrice": 285201,
    "firstDate": "2027-01-13",
    "lastDate": "2027-11-21",
    "months": [
@@ -6293,11 +6615,16 @@
     "2027-11"
    ],
    "photo": "/photos/fd/italy-swiss-paris-highlights/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/italy-swiss-paris-highlights/g1.jpg",
+    "/photos/fd/italy-swiss-paris-highlights/g2.jpg",
+    "/photos/fd/italy-swiss-paris-highlights/g3.jpg",
+    "/photos/fd/italy-swiss-paris-highlights/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 285201,
      "hotels": [
       {
        "city": "Rome",
@@ -6538,403 +6865,536 @@
      ],
      "departures": [
       {
-       "date": "2027-01-13"
+       "date": "2027-01-13",
+       "price": 285201
       },
       {
-       "date": "2027-01-25"
+       "date": "2027-01-25",
+       "price": 285201
       },
       {
-       "date": "2027-02-06"
+       "date": "2027-02-06",
+       "price": 285201
       },
       {
-       "date": "2027-02-08"
+       "date": "2027-02-08",
+       "price": 285201
       },
       {
-       "date": "2027-02-16"
+       "date": "2027-02-16",
+       "price": 285201
       },
       {
-       "date": "2027-02-25"
+       "date": "2027-02-25",
+       "price": 285201
       },
       {
-       "date": "2027-03-02"
+       "date": "2027-03-02",
+       "price": 285201
       },
       {
-       "date": "2027-03-07"
+       "date": "2027-03-07",
+       "price": 285201
       },
       {
-       "date": "2027-03-16"
+       "date": "2027-03-16",
+       "price": 285201
       },
       {
-       "date": "2027-03-21"
+       "date": "2027-03-21",
+       "price": 285201
       },
       {
-       "date": "2027-03-26"
+       "date": "2027-03-26",
+       "price": 285201
       },
       {
-       "date": "2027-03-31"
+       "date": "2027-03-31",
+       "price": 285201
       },
       {
-       "date": "2027-04-02"
+       "date": "2027-04-02",
+       "price": 285201
       },
       {
-       "date": "2027-04-04"
+       "date": "2027-04-04",
+       "price": 285201
       },
       {
-       "date": "2027-04-09"
+       "date": "2027-04-09",
+       "price": 285201
       },
       {
-       "date": "2027-04-11"
+       "date": "2027-04-11",
+       "price": 285201
       },
       {
-       "date": "2027-04-16"
+       "date": "2027-04-16",
+       "price": 285201
       },
       {
-       "date": "2027-04-17"
+       "date": "2027-04-17",
+       "price": 285201
       },
       {
-       "date": "2027-04-18"
+       "date": "2027-04-18",
+       "price": 285201
       },
       {
-       "date": "2027-04-21"
+       "date": "2027-04-21",
+       "price": 285201
       },
       {
-       "date": "2027-04-22"
+       "date": "2027-04-22",
+       "price": 285201
       },
       {
-       "date": "2027-04-23"
+       "date": "2027-04-23",
+       "price": 285201
       },
       {
-       "date": "2027-04-24"
+       "date": "2027-04-24",
+       "price": 285201
       },
       {
-       "date": "2027-04-25"
+       "date": "2027-04-25",
+       "price": 285201
       },
       {
-       "date": "2027-04-26"
+       "date": "2027-04-26",
+       "price": 285201
       },
       {
-       "date": "2027-04-28"
+       "date": "2027-04-28",
+       "price": 285201
       },
       {
-       "date": "2027-04-29"
+       "date": "2027-04-29",
+       "price": 285201
       },
       {
-       "date": "2027-04-30"
+       "date": "2027-04-30",
+       "price": 285201
       },
       {
-       "date": "2027-05-01"
+       "date": "2027-05-01",
+       "price": 285201
       },
       {
-       "date": "2027-05-02"
+       "date": "2027-05-02",
+       "price": 285201
       },
       {
-       "date": "2027-05-03"
+       "date": "2027-05-03",
+       "price": 285201
       },
       {
-       "date": "2027-05-04"
+       "date": "2027-05-04",
+       "price": 285201
       },
       {
-       "date": "2027-05-05"
+       "date": "2027-05-05",
+       "price": 285201
       },
       {
-       "date": "2027-05-06"
+       "date": "2027-05-06",
+       "price": 285201
       },
       {
-       "date": "2027-05-07"
+       "date": "2027-05-07",
+       "price": 285201
       },
       {
-       "date": "2027-05-08"
+       "date": "2027-05-08",
+       "price": 285201
       },
       {
-       "date": "2027-05-09"
+       "date": "2027-05-09",
+       "price": 285201
       },
       {
-       "date": "2027-05-10"
+       "date": "2027-05-10",
+       "price": 285201
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 285201
       },
       {
-       "date": "2027-05-12"
+       "date": "2027-05-12",
+       "price": 285201
       },
       {
-       "date": "2027-05-13"
+       "date": "2027-05-13",
+       "price": 285201
       },
       {
-       "date": "2027-05-14"
+       "date": "2027-05-14",
+       "price": 285201
       },
       {
-       "date": "2027-05-15"
+       "date": "2027-05-15",
+       "price": 285201
       },
       {
-       "date": "2027-05-16"
+       "date": "2027-05-16",
+       "price": 285201
       },
       {
-       "date": "2027-05-17"
+       "date": "2027-05-17",
+       "price": 285201
       },
       {
-       "date": "2027-05-18"
+       "date": "2027-05-18",
+       "price": 285201
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 285201
       },
       {
-       "date": "2027-05-20"
+       "date": "2027-05-20",
+       "price": 285201
       },
       {
-       "date": "2027-05-21"
+       "date": "2027-05-21",
+       "price": 285201
       },
       {
-       "date": "2027-05-22"
+       "date": "2027-05-22",
+       "price": 285201
       },
       {
-       "date": "2027-05-23"
+       "date": "2027-05-23",
+       "price": 285201
       },
       {
-       "date": "2027-05-24"
+       "date": "2027-05-24",
+       "price": 285201
       },
       {
-       "date": "2027-05-25"
+       "date": "2027-05-25",
+       "price": 285201
       },
       {
-       "date": "2027-05-26"
+       "date": "2027-05-26",
+       "price": 285201
       },
       {
-       "date": "2027-05-27"
+       "date": "2027-05-27",
+       "price": 285201
       },
       {
-       "date": "2027-05-28"
+       "date": "2027-05-28",
+       "price": 285201
       },
       {
-       "date": "2027-05-29"
+       "date": "2027-05-29",
+       "price": 285201
       },
       {
-       "date": "2027-05-30"
+       "date": "2027-05-30",
+       "price": 285201
       },
       {
-       "date": "2027-05-31"
+       "date": "2027-05-31",
+       "price": 285201
       },
       {
-       "date": "2027-06-01"
+       "date": "2027-06-01",
+       "price": 285201
       },
       {
-       "date": "2027-06-02"
+       "date": "2027-06-02",
+       "price": 285201
       },
       {
-       "date": "2027-06-03"
+       "date": "2027-06-03",
+       "price": 285201
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 285201
       },
       {
-       "date": "2027-06-05"
+       "date": "2027-06-05",
+       "price": 285201
       },
       {
-       "date": "2027-06-06"
+       "date": "2027-06-06",
+       "price": 285201
       },
       {
-       "date": "2027-06-07"
+       "date": "2027-06-07",
+       "price": 285201
       },
       {
-       "date": "2027-06-08"
+       "date": "2027-06-08",
+       "price": 285201
       },
       {
-       "date": "2027-06-09"
+       "date": "2027-06-09",
+       "price": 285201
       },
       {
-       "date": "2027-06-10"
+       "date": "2027-06-10",
+       "price": 285201
       },
       {
-       "date": "2027-06-11"
+       "date": "2027-06-11",
+       "price": 285201
       },
       {
-       "date": "2027-06-12"
+       "date": "2027-06-12",
+       "price": 285201
       },
       {
-       "date": "2027-06-13"
+       "date": "2027-06-13",
+       "price": 285201
       },
       {
-       "date": "2027-06-14"
+       "date": "2027-06-14",
+       "price": 285201
       },
       {
-       "date": "2027-06-15"
+       "date": "2027-06-15",
+       "price": 285201
       },
       {
-       "date": "2027-06-16"
+       "date": "2027-06-16",
+       "price": 285201
       },
       {
-       "date": "2027-06-17"
+       "date": "2027-06-17",
+       "price": 285201
       },
       {
-       "date": "2027-06-18"
+       "date": "2027-06-18",
+       "price": 285201
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 285201
       },
       {
-       "date": "2027-06-20"
+       "date": "2027-06-20",
+       "price": 285201
       },
       {
-       "date": "2027-06-22"
+       "date": "2027-06-22",
+       "price": 285201
       },
       {
-       "date": "2027-06-24"
+       "date": "2027-06-24",
+       "price": 285201
       },
       {
-       "date": "2027-06-25"
+       "date": "2027-06-25",
+       "price": 285201
       },
       {
-       "date": "2027-06-26"
+       "date": "2027-06-26",
+       "price": 285201
       },
       {
-       "date": "2027-06-27"
+       "date": "2027-06-27",
+       "price": 285201
       },
       {
-       "date": "2027-06-29"
+       "date": "2027-06-29",
+       "price": 285201
       },
       {
-       "date": "2027-07-01"
+       "date": "2027-07-01",
+       "price": 285201
       },
       {
-       "date": "2027-07-02"
+       "date": "2027-07-02",
+       "price": 285201
       },
       {
-       "date": "2027-07-03"
+       "date": "2027-07-03",
+       "price": 285201
       },
       {
-       "date": "2027-07-04"
+       "date": "2027-07-04",
+       "price": 285201
       },
       {
-       "date": "2027-07-05"
+       "date": "2027-07-05",
+       "price": 285201
       },
       {
-       "date": "2027-07-06"
+       "date": "2027-07-06",
+       "price": 285201
       },
       {
-       "date": "2027-07-07"
+       "date": "2027-07-07",
+       "price": 285201
       },
       {
-       "date": "2027-07-08"
+       "date": "2027-07-08",
+       "price": 285201
       },
       {
-       "date": "2027-07-09"
+       "date": "2027-07-09",
+       "price": 285201
       },
       {
-       "date": "2027-07-10"
+       "date": "2027-07-10",
+       "price": 285201
       },
       {
-       "date": "2027-07-11"
+       "date": "2027-07-11",
+       "price": 285201
       },
       {
-       "date": "2027-07-12"
+       "date": "2027-07-12",
+       "price": 285201
       },
       {
-       "date": "2027-07-13"
+       "date": "2027-07-13",
+       "price": 285201
       },
       {
-       "date": "2027-07-19"
+       "date": "2027-07-19",
+       "price": 285201
       },
       {
-       "date": "2027-07-22"
+       "date": "2027-07-22",
+       "price": 285201
       },
       {
-       "date": "2027-07-26"
+       "date": "2027-07-26",
+       "price": 285201
       },
       {
-       "date": "2027-07-29"
+       "date": "2027-07-29",
+       "price": 285201
       },
       {
-       "date": "2027-08-02"
+       "date": "2027-08-02",
+       "price": 285201
       },
       {
-       "date": "2027-08-05"
+       "date": "2027-08-05",
+       "price": 285201
       },
       {
-       "date": "2027-08-09"
+       "date": "2027-08-09",
+       "price": 285201
       },
       {
-       "date": "2027-08-12"
+       "date": "2027-08-12",
+       "price": 285201
       },
       {
-       "date": "2027-08-16"
+       "date": "2027-08-16",
+       "price": 285201
       },
       {
-       "date": "2027-08-19"
+       "date": "2027-08-19",
+       "price": 285201
       },
       {
-       "date": "2027-08-23"
+       "date": "2027-08-23",
+       "price": 285201
       },
       {
-       "date": "2027-08-26"
+       "date": "2027-08-26",
+       "price": 285201
       },
       {
-       "date": "2027-08-30"
+       "date": "2027-08-30",
+       "price": 285201
       },
       {
-       "date": "2027-09-09"
+       "date": "2027-09-09",
+       "price": 285201
       },
       {
-       "date": "2027-09-12"
+       "date": "2027-09-12",
+       "price": 285201
       },
       {
-       "date": "2027-09-16"
+       "date": "2027-09-16",
+       "price": 285201
       },
       {
-       "date": "2027-09-19"
+       "date": "2027-09-19",
+       "price": 285201
       },
       {
-       "date": "2027-09-23"
+       "date": "2027-09-23",
+       "price": 285201
       },
       {
-       "date": "2027-09-26"
+       "date": "2027-09-26",
+       "price": 285201
       },
       {
-       "date": "2027-09-30"
+       "date": "2027-09-30",
+       "price": 285201
       },
       {
-       "date": "2027-10-03"
+       "date": "2027-10-03",
+       "price": 285201
       },
       {
-       "date": "2027-10-07"
+       "date": "2027-10-07",
+       "price": 285201
       },
       {
-       "date": "2027-10-10"
+       "date": "2027-10-10",
+       "price": 285201
       },
       {
-       "date": "2027-10-14"
+       "date": "2027-10-14",
+       "price": 285201
       },
       {
-       "date": "2027-10-17"
+       "date": "2027-10-17",
+       "price": 285201
       },
       {
-       "date": "2027-10-21"
+       "date": "2027-10-21",
+       "price": 285201
       },
       {
-       "date": "2027-10-24"
+       "date": "2027-10-24",
+       "price": 285201
       },
       {
-       "date": "2027-10-28"
+       "date": "2027-10-28",
+       "price": 285201
       },
       {
-       "date": "2027-10-31"
+       "date": "2027-10-31",
+       "price": 285201
       },
       {
-       "date": "2027-11-04"
+       "date": "2027-11-04",
+       "price": 285201
       },
       {
-       "date": "2027-11-07"
+       "date": "2027-11-07",
+       "price": 285201
       },
       {
-       "date": "2027-11-11"
+       "date": "2027-11-11",
+       "price": 285201
       },
       {
-       "date": "2027-11-14"
+       "date": "2027-11-14",
+       "price": 285201
       },
       {
-       "date": "2027-11-18"
+       "date": "2027-11-18",
+       "price": 285201
       },
       {
-       "date": "2027-11-21"
+       "date": "2027-11-21",
+       "price": 285201
       }
      ]
     }
@@ -6945,8 +7405,8 @@
    "title": "Grand Spain and Portugal",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 11,
    "days": 12,
    "route": [
@@ -7017,7 +7477,7 @@
     "Porto Guided City Tour",
     "Salamanca Orientation"
    ],
-   "fromPrice": null,
+   "fromPrice": 331268,
    "firstDate": "2027-03-20",
    "lastDate": "2027-09-16",
    "months": [
@@ -7030,11 +7490,16 @@
     "2027-09"
    ],
    "photo": "/photos/fd/grand-spain-and-portugal/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/grand-spain-and-portugal/g1.jpg",
+    "/photos/fd/grand-spain-and-portugal/g2.jpg",
+    "/photos/fd/grand-spain-and-portugal/g3.jpg",
+    "/photos/fd/grand-spain-and-portugal/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 331268,
      "hotels": [
       {
        "city": "Barcelona",
@@ -7326,106 +7791,140 @@
      ],
      "departures": [
       {
-       "date": "2027-03-20"
+       "date": "2027-03-20",
+       "price": 331268
       },
       {
-       "date": "2027-04-09"
+       "date": "2027-04-09",
+       "price": 331268
       },
       {
-       "date": "2027-04-15"
+       "date": "2027-04-15",
+       "price": 331268
       },
       {
-       "date": "2027-04-22"
+       "date": "2027-04-22",
+       "price": 331268
       },
       {
-       "date": "2027-04-29"
+       "date": "2027-04-29",
+       "price": 331268
       },
       {
-       "date": "2027-05-03"
+       "date": "2027-05-03",
+       "price": 331268
       },
       {
-       "date": "2027-05-05"
+       "date": "2027-05-05",
+       "price": 331268
       },
       {
-       "date": "2027-05-07"
+       "date": "2027-05-07",
+       "price": 331268
       },
       {
-       "date": "2027-05-10"
+       "date": "2027-05-10",
+       "price": 331268
       },
       {
-       "date": "2027-05-12"
+       "date": "2027-05-12",
+       "price": 331268
       },
       {
-       "date": "2027-05-14"
+       "date": "2027-05-14",
+       "price": 331268
       },
       {
-       "date": "2027-05-17"
+       "date": "2027-05-17",
+       "price": 331268
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 331268
       },
       {
-       "date": "2027-05-23"
+       "date": "2027-05-23",
+       "price": 331268
       },
       {
-       "date": "2027-05-25"
+       "date": "2027-05-25",
+       "price": 331268
       },
       {
-       "date": "2027-05-27"
+       "date": "2027-05-27",
+       "price": 331268
       },
       {
-       "date": "2027-05-30"
+       "date": "2027-05-30",
+       "price": 331268
       },
       {
-       "date": "2027-06-01"
+       "date": "2027-06-01",
+       "price": 331268
       },
       {
-       "date": "2027-06-03"
+       "date": "2027-06-03",
+       "price": 331268
       },
       {
-       "date": "2027-06-06"
+       "date": "2027-06-06",
+       "price": 331268
       },
       {
-       "date": "2027-06-08"
+       "date": "2027-06-08",
+       "price": 331268
       },
       {
-       "date": "2027-06-12"
+       "date": "2027-06-12",
+       "price": 331268
       },
       {
-       "date": "2027-06-14"
+       "date": "2027-06-14",
+       "price": 331268
       },
       {
-       "date": "2027-06-16"
+       "date": "2027-06-16",
+       "price": 331268
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 331268
       },
       {
-       "date": "2027-06-21"
+       "date": "2027-06-21",
+       "price": 331268
       },
       {
-       "date": "2027-06-23"
+       "date": "2027-06-23",
+       "price": 331268
       },
       {
-       "date": "2027-06-26"
+       "date": "2027-06-26",
+       "price": 331268
       },
       {
-       "date": "2027-06-28"
+       "date": "2027-06-28",
+       "price": 331268
       },
       {
-       "date": "2027-07-04"
+       "date": "2027-07-04",
+       "price": 331268
       },
       {
-       "date": "2027-07-18"
+       "date": "2027-07-18",
+       "price": 331268
       },
       {
-       "date": "2027-08-07"
+       "date": "2027-08-07",
+       "price": 331268
       },
       {
-       "date": "2027-08-27"
+       "date": "2027-08-27",
+       "price": 331268
       },
       {
-       "date": "2027-09-16"
+       "date": "2027-09-16",
+       "price": 331268
       }
      ]
     }
@@ -7436,8 +7935,8 @@
    "title": "Classic Spain",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 7,
    "days": 8,
    "route": [
@@ -7500,7 +7999,7 @@
     "Montserrat Excursion (Optional)",
     "Spanish Tapas & Paella"
    ],
-   "fromPrice": null,
+   "fromPrice": 280601,
    "firstDate": "2027-03-12",
    "lastDate": "2027-09-28",
    "months": [
@@ -7513,11 +8012,16 @@
     "2027-09"
    ],
    "photo": "/photos/fd/classic-spain/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/classic-spain/g1.jpg",
+    "/photos/fd/classic-spain/g2.jpg",
+    "/photos/fd/classic-spain/g3.jpg",
+    "/photos/fd/classic-spain/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 280601,
      "hotels": [
       {
        "city": "Madrid",
@@ -7730,112 +8234,148 @@
      ],
      "departures": [
       {
-       "date": "2027-03-12"
+       "date": "2027-03-12",
+       "price": 280601
       },
       {
-       "date": "2027-03-20"
+       "date": "2027-03-20",
+       "price": 280601
       },
       {
-       "date": "2027-04-01"
+       "date": "2027-04-01",
+       "price": 280601
       },
       {
-       "date": "2027-04-21"
+       "date": "2027-04-21",
+       "price": 280601
       },
       {
-       "date": "2027-04-27"
+       "date": "2027-04-27",
+       "price": 280601
       },
       {
-       "date": "2027-05-04"
+       "date": "2027-05-04",
+       "price": 280601
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 280601
       },
       {
-       "date": "2027-05-15"
+       "date": "2027-05-15",
+       "price": 280601
       },
       {
-       "date": "2027-05-17"
+       "date": "2027-05-17",
+       "price": 280601
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 280601
       },
       {
-       "date": "2027-05-22"
+       "date": "2027-05-22",
+       "price": 280601
       },
       {
-       "date": "2027-05-24"
+       "date": "2027-05-24",
+       "price": 280601
       },
       {
-       "date": "2027-05-26"
+       "date": "2027-05-26",
+       "price": 280601
       },
       {
-       "date": "2027-05-29"
+       "date": "2027-05-29",
+       "price": 280601
       },
       {
-       "date": "2027-05-31"
+       "date": "2027-05-31",
+       "price": 280601
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 280601
       },
       {
-       "date": "2027-06-06"
+       "date": "2027-06-06",
+       "price": 280601
       },
       {
-       "date": "2027-06-08"
+       "date": "2027-06-08",
+       "price": 280601
       },
       {
-       "date": "2027-06-11"
+       "date": "2027-06-11",
+       "price": 280601
       },
       {
-       "date": "2027-06-13"
+       "date": "2027-06-13",
+       "price": 280601
       },
       {
-       "date": "2027-06-15"
+       "date": "2027-06-15",
+       "price": 280601
       },
       {
-       "date": "2027-06-18"
+       "date": "2027-06-18",
+       "price": 280601
       },
       {
-       "date": "2027-06-20"
+       "date": "2027-06-20",
+       "price": 280601
       },
       {
-       "date": "2027-06-24"
+       "date": "2027-06-24",
+       "price": 280601
       },
       {
-       "date": "2027-06-26"
+       "date": "2027-06-26",
+       "price": 280601
       },
       {
-       "date": "2027-06-28"
+       "date": "2027-06-28",
+       "price": 280601
       },
       {
-       "date": "2027-07-01"
+       "date": "2027-07-01",
+       "price": 280601
       },
       {
-       "date": "2027-07-03"
+       "date": "2027-07-03",
+       "price": 280601
       },
       {
-       "date": "2027-07-05"
+       "date": "2027-07-05",
+       "price": 280601
       },
       {
-       "date": "2027-07-08"
+       "date": "2027-07-08",
+       "price": 280601
       },
       {
-       "date": "2027-07-10"
+       "date": "2027-07-10",
+       "price": 280601
       },
       {
-       "date": "2027-07-16"
+       "date": "2027-07-16",
+       "price": 280601
       },
       {
-       "date": "2027-07-30"
+       "date": "2027-07-30",
+       "price": 280601
       },
       {
-       "date": "2027-08-19"
+       "date": "2027-08-19",
+       "price": 280601
       },
       {
-       "date": "2027-09-08"
+       "date": "2027-09-08",
+       "price": 280601
       },
       {
-       "date": "2027-09-28"
+       "date": "2027-09-28",
+       "price": 280601
       }
      ]
     }
@@ -7846,8 +8386,8 @@
    "title": "Alpine Austria Highlights",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 7,
    "days": 8,
    "route": [
@@ -7905,7 +8445,7 @@
     "Schönbrunn Palace Entry",
     "Hofburg & St. Stephen's Cathedral"
    ],
-   "fromPrice": null,
+   "fromPrice": 246267,
    "firstDate": "2027-03-02",
    "lastDate": "2027-09-23",
    "months": [
@@ -7918,11 +8458,16 @@
     "2027-09"
    ],
    "photo": "/photos/fd/alpine-austria-highlights/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/alpine-austria-highlights/g1.jpg",
+    "/photos/fd/alpine-austria-highlights/g2.jpg",
+    "/photos/fd/alpine-austria-highlights/g3.jpg",
+    "/photos/fd/alpine-austria-highlights/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 246267,
      "hotels": [
       {
        "city": "Munich",
@@ -8122,178 +8667,236 @@
      ],
      "departures": [
       {
-       "date": "2027-03-02"
+       "date": "2027-03-02",
+       "price": 246267
       },
       {
-       "date": "2027-03-15"
+       "date": "2027-03-15",
+       "price": 251267
       },
       {
-       "date": "2027-03-28"
+       "date": "2027-03-28",
+       "price": 246267
       },
       {
-       "date": "2027-04-10"
+       "date": "2027-04-10",
+       "price": 251267
       },
       {
-       "date": "2027-04-15"
+       "date": "2027-04-15",
+       "price": 246267
       },
       {
-       "date": "2027-04-17"
+       "date": "2027-04-17",
+       "price": 246267
       },
       {
-       "date": "2027-04-19"
+       "date": "2027-04-19",
+       "price": 251267
       },
       {
-       "date": "2027-04-21"
+       "date": "2027-04-21",
+       "price": 246267
       },
       {
-       "date": "2027-04-23"
+       "date": "2027-04-23",
+       "price": 251267
       },
       {
-       "date": "2027-04-24"
+       "date": "2027-04-24",
+       "price": 246267
       },
       {
-       "date": "2027-04-26"
+       "date": "2027-04-26",
+       "price": 246267
       },
       {
-       "date": "2027-04-28"
+       "date": "2027-04-28",
+       "price": 251267
       },
       {
-       "date": "2027-04-30"
+       "date": "2027-04-30",
+       "price": 246267
       },
       {
-       "date": "2027-05-02"
+       "date": "2027-05-02",
+       "price": 251267
       },
       {
-       "date": "2027-05-04"
+       "date": "2027-05-04",
+       "price": 246267
       },
       {
-       "date": "2027-05-06"
+       "date": "2027-05-06",
+       "price": 246267
       },
       {
-       "date": "2027-05-07"
+       "date": "2027-05-07",
+       "price": 251267
       },
       {
-       "date": "2027-05-09"
+       "date": "2027-05-09",
+       "price": 246267
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 251267
       },
       {
-       "date": "2027-05-13"
+       "date": "2027-05-13",
+       "price": 246267
       },
       {
-       "date": "2027-05-15"
+       "date": "2027-05-15",
+       "price": 246267
       },
       {
-       "date": "2027-05-17"
+       "date": "2027-05-17",
+       "price": 251267
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 246267
       },
       {
-       "date": "2027-05-20"
+       "date": "2027-05-20",
+       "price": 251267
       },
       {
-       "date": "2027-05-22"
+       "date": "2027-05-22",
+       "price": 246267
       },
       {
-       "date": "2027-05-24"
+       "date": "2027-05-24",
+       "price": 246267
       },
       {
-       "date": "2027-05-26"
+       "date": "2027-05-26",
+       "price": 251267
       },
       {
-       "date": "2027-05-28"
+       "date": "2027-05-28",
+       "price": 246267
       },
       {
-       "date": "2027-05-30"
+       "date": "2027-05-30",
+       "price": 251267
       },
       {
-       "date": "2027-06-01"
+       "date": "2027-06-01",
+       "price": 246267
       },
       {
-       "date": "2027-06-02"
+       "date": "2027-06-02",
+       "price": 246267
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 251267
       },
       {
-       "date": "2027-06-06"
+       "date": "2027-06-06",
+       "price": 246267
       },
       {
-       "date": "2027-06-08"
+       "date": "2027-06-08",
+       "price": 251267
       },
       {
-       "date": "2027-06-10"
+       "date": "2027-06-10",
+       "price": 246267
       },
       {
-       "date": "2027-06-12"
+       "date": "2027-06-12",
+       "price": 246267
       },
       {
-       "date": "2027-06-14"
+       "date": "2027-06-14",
+       "price": 251267
       },
       {
-       "date": "2027-06-15"
+       "date": "2027-06-15",
+       "price": 246267
       },
       {
-       "date": "2027-06-17"
+       "date": "2027-06-17",
+       "price": 251267
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 246267
       },
       {
-       "date": "2027-06-21"
+       "date": "2027-06-21",
+       "price": 246267
       },
       {
-       "date": "2027-06-23"
+       "date": "2027-06-23",
+       "price": 251267
       },
       {
-       "date": "2027-06-25"
+       "date": "2027-06-25",
+       "price": 246267
       },
       {
-       "date": "2027-06-27"
+       "date": "2027-06-27",
+       "price": 251267
       },
       {
-       "date": "2027-06-28"
+       "date": "2027-06-28",
+       "price": 246267
       },
       {
-       "date": "2027-06-30"
+       "date": "2027-06-30",
+       "price": 246267
       },
       {
-       "date": "2027-07-08"
+       "date": "2027-07-08",
+       "price": 251267
       },
       {
-       "date": "2027-07-15"
+       "date": "2027-07-15",
+       "price": 246267
       },
       {
-       "date": "2027-07-22"
+       "date": "2027-07-22",
+       "price": 251267
       },
       {
-       "date": "2027-07-29"
+       "date": "2027-07-29",
+       "price": 246267
       },
       {
-       "date": "2027-08-05"
+       "date": "2027-08-05",
+       "price": 246267
       },
       {
-       "date": "2027-08-12"
+       "date": "2027-08-12",
+       "price": 251267
       },
       {
-       "date": "2027-08-19"
+       "date": "2027-08-19",
+       "price": 246267
       },
       {
-       "date": "2027-08-26"
+       "date": "2027-08-26",
+       "price": 251267
       },
       {
-       "date": "2027-09-02"
+       "date": "2027-09-02",
+       "price": 246267
       },
       {
-       "date": "2027-09-09"
+       "date": "2027-09-09",
+       "price": 246267
       },
       {
-       "date": "2027-09-16"
+       "date": "2027-09-16",
+       "price": 251267
       },
       {
-       "date": "2027-09-23"
+       "date": "2027-09-23",
+       "price": 246267
       }
      ]
     }
@@ -8304,8 +8907,8 @@
    "title": "Imperial Europe Classic",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 7,
    "days": 8,
    "route": [
@@ -8363,7 +8966,7 @@
     "Munich Orientation",
     "BMW Welt & Museum (Optional)"
    ],
-   "fromPrice": null,
+   "fromPrice": 231534,
    "firstDate": "2027-03-07",
    "lastDate": "2027-09-28",
    "months": [
@@ -8376,11 +8979,16 @@
     "2027-09"
    ],
    "photo": "/photos/fd/imperial-europe-classic/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/imperial-europe-classic/g1.jpg",
+    "/photos/fd/imperial-europe-classic/g2.jpg",
+    "/photos/fd/imperial-europe-classic/g3.jpg",
+    "/photos/fd/imperial-europe-classic/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 231534,
      "hotels": [
       {
        "city": "Vienna",
@@ -8579,178 +9187,236 @@
      ],
      "departures": [
       {
-       "date": "2027-03-07"
+       "date": "2027-03-07",
+       "price": 231534
       },
       {
-       "date": "2027-03-20"
+       "date": "2027-03-20",
+       "price": 231534
       },
       {
-       "date": "2027-04-02"
+       "date": "2027-04-02",
+       "price": 231534
       },
       {
-       "date": "2027-04-15"
+       "date": "2027-04-15",
+       "price": 231534
       },
       {
-       "date": "2027-04-20"
+       "date": "2027-04-20",
+       "price": 231534
       },
       {
-       "date": "2027-04-22"
+       "date": "2027-04-22",
+       "price": 231534
       },
       {
-       "date": "2027-04-24"
+       "date": "2027-04-24",
+       "price": 231534
       },
       {
-       "date": "2027-04-26"
+       "date": "2027-04-26",
+       "price": 231534
       },
       {
-       "date": "2027-04-28"
+       "date": "2027-04-28",
+       "price": 231534
       },
       {
-       "date": "2027-04-29"
+       "date": "2027-04-29",
+       "price": 231534
       },
       {
-       "date": "2027-05-01"
+       "date": "2027-05-01",
+       "price": 231534
       },
       {
-       "date": "2027-05-03"
+       "date": "2027-05-03",
+       "price": 231534
       },
       {
-       "date": "2027-05-05"
+       "date": "2027-05-05",
+       "price": 231534
       },
       {
-       "date": "2027-05-07"
+       "date": "2027-05-07",
+       "price": 231534
       },
       {
-       "date": "2027-05-09"
+       "date": "2027-05-09",
+       "price": 231534
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 231534
       },
       {
-       "date": "2027-05-12"
+       "date": "2027-05-12",
+       "price": 231534
       },
       {
-       "date": "2027-05-14"
+       "date": "2027-05-14",
+       "price": 231534
       },
       {
-       "date": "2027-05-16"
+       "date": "2027-05-16",
+       "price": 231534
       },
       {
-       "date": "2027-05-18"
+       "date": "2027-05-18",
+       "price": 231534
       },
       {
-       "date": "2027-05-20"
+       "date": "2027-05-20",
+       "price": 231534
       },
       {
-       "date": "2027-05-22"
+       "date": "2027-05-22",
+       "price": 231534
       },
       {
-       "date": "2027-05-24"
+       "date": "2027-05-24",
+       "price": 231534
       },
       {
-       "date": "2027-05-25"
+       "date": "2027-05-25",
+       "price": 231534
       },
       {
-       "date": "2027-05-27"
+       "date": "2027-05-27",
+       "price": 231534
       },
       {
-       "date": "2027-05-29"
+       "date": "2027-05-29",
+       "price": 231534
       },
       {
-       "date": "2027-05-31"
+       "date": "2027-05-31",
+       "price": 231534
       },
       {
-       "date": "2027-06-02"
+       "date": "2027-06-02",
+       "price": 231534
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 231534
       },
       {
-       "date": "2027-06-06"
+       "date": "2027-06-06",
+       "price": 231534
       },
       {
-       "date": "2027-06-07"
+       "date": "2027-06-07",
+       "price": 231534
       },
       {
-       "date": "2027-06-09"
+       "date": "2027-06-09",
+       "price": 231534
       },
       {
-       "date": "2027-06-11"
+       "date": "2027-06-11",
+       "price": 231534
       },
       {
-       "date": "2027-06-13"
+       "date": "2027-06-13",
+       "price": 231534
       },
       {
-       "date": "2027-06-15"
+       "date": "2027-06-15",
+       "price": 231534
       },
       {
-       "date": "2027-06-17"
+       "date": "2027-06-17",
+       "price": 231534
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 231534
       },
       {
-       "date": "2027-06-20"
+       "date": "2027-06-20",
+       "price": 231534
       },
       {
-       "date": "2027-06-22"
+       "date": "2027-06-22",
+       "price": 231534
       },
       {
-       "date": "2027-06-24"
+       "date": "2027-06-24",
+       "price": 231534
       },
       {
-       "date": "2027-06-26"
+       "date": "2027-06-26",
+       "price": 231534
       },
       {
-       "date": "2027-06-28"
+       "date": "2027-06-28",
+       "price": 231534
       },
       {
-       "date": "2027-06-30"
+       "date": "2027-06-30",
+       "price": 231534
       },
       {
-       "date": "2027-07-02"
+       "date": "2027-07-02",
+       "price": 231534
       },
       {
-       "date": "2027-07-03"
+       "date": "2027-07-03",
+       "price": 231534
       },
       {
-       "date": "2027-07-05"
+       "date": "2027-07-05",
+       "price": 231534
       },
       {
-       "date": "2027-07-13"
+       "date": "2027-07-13",
+       "price": 231534
       },
       {
-       "date": "2027-07-20"
+       "date": "2027-07-20",
+       "price": 231534
       },
       {
-       "date": "2027-07-27"
+       "date": "2027-07-27",
+       "price": 231534
       },
       {
-       "date": "2027-08-03"
+       "date": "2027-08-03",
+       "price": 231534
       },
       {
-       "date": "2027-08-10"
+       "date": "2027-08-10",
+       "price": 231534
       },
       {
-       "date": "2027-08-17"
+       "date": "2027-08-17",
+       "price": 231534
       },
       {
-       "date": "2027-08-24"
+       "date": "2027-08-24",
+       "price": 231534
       },
       {
-       "date": "2027-08-31"
+       "date": "2027-08-31",
+       "price": 231534
       },
       {
-       "date": "2027-09-07"
+       "date": "2027-09-07",
+       "price": 231534
       },
       {
-       "date": "2027-09-14"
+       "date": "2027-09-14",
+       "price": 231534
       },
       {
-       "date": "2027-09-21"
+       "date": "2027-09-21",
+       "price": 231534
       },
       {
-       "date": "2027-09-28"
+       "date": "2027-09-28",
+       "price": 231534
       }
      ]
     }
@@ -8761,8 +9427,8 @@
    "title": "Classical UK and Scotland",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 7,
    "days": 8,
    "route": [
@@ -8825,7 +9491,7 @@
     "Edinburgh Royal Mile & Castle Entry",
     "Shri Venkateshwara Balaji Temple, Birmingham"
    ],
-   "fromPrice": null,
+   "fromPrice": 309535,
    "firstDate": "2027-01-22",
    "lastDate": "2027-09-28",
    "months": [
@@ -8840,11 +9506,16 @@
     "2027-09"
    ],
    "photo": "/photos/fd/classical-uk-and-scotland/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/classical-uk-and-scotland/g1.jpg",
+    "/photos/fd/classical-uk-and-scotland/g2.jpg",
+    "/photos/fd/classical-uk-and-scotland/g3.jpg",
+    "/photos/fd/classical-uk-and-scotland/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 309535,
      "hotels": [
       {
        "city": "London",
@@ -9061,76 +9732,100 @@
      ],
      "departures": [
       {
-       "date": "2027-01-22"
+       "date": "2027-01-22",
+       "price": 309535
       },
       {
-       "date": "2027-02-24"
+       "date": "2027-02-24",
+       "price": 309535
       },
       {
-       "date": "2027-03-19"
+       "date": "2027-03-19",
+       "price": 309535
       },
       {
-       "date": "2027-04-05"
+       "date": "2027-04-05",
+       "price": 309535
       },
       {
-       "date": "2027-04-15"
+       "date": "2027-04-15",
+       "price": 309535
       },
       {
-       "date": "2027-04-23"
+       "date": "2027-04-23",
+       "price": 309535
       },
       {
-       "date": "2027-05-03"
+       "date": "2027-05-03",
+       "price": 309535
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 309535
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 309535
       },
       {
-       "date": "2027-05-27"
+       "date": "2027-05-27",
+       "price": 309535
       },
       {
-       "date": "2027-06-02"
+       "date": "2027-06-02",
+       "price": 309535
       },
       {
-       "date": "2027-06-10"
+       "date": "2027-06-10",
+       "price": 309535
       },
       {
-       "date": "2027-06-16"
+       "date": "2027-06-16",
+       "price": 309535
       },
       {
-       "date": "2027-06-24"
+       "date": "2027-06-24",
+       "price": 309535
       },
       {
-       "date": "2027-07-02"
+       "date": "2027-07-02",
+       "price": 309535
       },
       {
-       "date": "2027-07-14"
+       "date": "2027-07-14",
+       "price": 309535
       },
       {
-       "date": "2027-07-26"
+       "date": "2027-07-26",
+       "price": 309535
       },
       {
-       "date": "2027-08-06"
+       "date": "2027-08-06",
+       "price": 309535
       },
       {
-       "date": "2027-08-16"
+       "date": "2027-08-16",
+       "price": 309535
       },
       {
-       "date": "2027-08-31"
+       "date": "2027-08-31",
+       "price": 309535
       },
       {
-       "date": "2027-09-07"
+       "date": "2027-09-07",
+       "price": 309535
       },
       {
-       "date": "2027-09-15"
+       "date": "2027-09-15",
+       "price": 309535
       },
       {
-       "date": "2027-09-23"
+       "date": "2027-09-23",
+       "price": 309535
       },
       {
-       "date": "2027-09-28"
+       "date": "2027-09-28",
+       "price": 309535
       }
      ]
     }
@@ -9141,8 +9836,8 @@
    "title": "Swiss Paris Magic",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 6,
    "days": 7,
    "route": [
@@ -9192,7 +9887,7 @@
     "Montmartre Funicular & Sacré-Cœur",
     "Paris Panoramic City Tour"
    ],
-   "fromPrice": null,
+   "fromPrice": 241267,
    "firstDate": "2027-01-11",
    "lastDate": "2027-11-21",
    "months": [
@@ -9209,11 +9904,16 @@
     "2027-11"
    ],
    "photo": "/photos/fd/swiss-paris-magic/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/swiss-paris-magic/g1.jpg",
+    "/photos/fd/swiss-paris-magic/g2.jpg",
+    "/photos/fd/swiss-paris-magic/g3.jpg",
+    "/photos/fd/swiss-paris-magic/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 241267,
      "hotels": [
       {
        "city": "Zurich",
@@ -9389,412 +10089,548 @@
      ],
      "departures": [
       {
-       "date": "2027-01-11"
+       "date": "2027-01-11",
+       "price": 241267
       },
       {
-       "date": "2027-01-16"
+       "date": "2027-01-16",
+       "price": 241267
       },
       {
-       "date": "2027-01-26"
+       "date": "2027-01-26",
+       "price": 241267
       },
       {
-       "date": "2027-01-28"
+       "date": "2027-01-28",
+       "price": 241267
       },
       {
-       "date": "2027-02-02"
+       "date": "2027-02-02",
+       "price": 241267
       },
       {
-       "date": "2027-02-09"
+       "date": "2027-02-09",
+       "price": 241267
       },
       {
-       "date": "2027-02-11"
+       "date": "2027-02-11",
+       "price": 241267
       },
       {
-       "date": "2027-02-19"
+       "date": "2027-02-19",
+       "price": 241267
       },
       {
-       "date": "2027-02-28"
+       "date": "2027-02-28",
+       "price": 241267
       },
       {
-       "date": "2027-03-05"
+       "date": "2027-03-05",
+       "price": 241267
       },
       {
-       "date": "2027-03-10"
+       "date": "2027-03-10",
+       "price": 241267
       },
       {
-       "date": "2027-03-19"
+       "date": "2027-03-19",
+       "price": 241267
       },
       {
-       "date": "2027-03-24"
+       "date": "2027-03-24",
+       "price": 241267
       },
       {
-       "date": "2027-03-29"
+       "date": "2027-03-29",
+       "price": 241267
       },
       {
-       "date": "2027-04-03"
+       "date": "2027-04-03",
+       "price": 241267
       },
       {
-       "date": "2027-04-05"
+       "date": "2027-04-05",
+       "price": 241267
       },
       {
-       "date": "2027-04-07"
+       "date": "2027-04-07",
+       "price": 241267
       },
       {
-       "date": "2027-04-12"
+       "date": "2027-04-12",
+       "price": 241267
       },
       {
-       "date": "2027-04-14"
+       "date": "2027-04-14",
+       "price": 241267
       },
       {
-       "date": "2027-04-19"
+       "date": "2027-04-19",
+       "price": 241267
       },
       {
-       "date": "2027-04-20"
+       "date": "2027-04-20",
+       "price": 241267
       },
       {
-       "date": "2027-04-21"
+       "date": "2027-04-21",
+       "price": 241267
       },
       {
-       "date": "2027-04-24"
+       "date": "2027-04-24",
+       "price": 241267
       },
       {
-       "date": "2027-04-25"
+       "date": "2027-04-25",
+       "price": 241267
       },
       {
-       "date": "2027-04-26"
+       "date": "2027-04-26",
+       "price": 241267
       },
       {
-       "date": "2027-04-27"
+       "date": "2027-04-27",
+       "price": 241267
       },
       {
-       "date": "2027-04-28"
+       "date": "2027-04-28",
+       "price": 241267
       },
       {
-       "date": "2027-04-29"
+       "date": "2027-04-29",
+       "price": 241267
       },
       {
-       "date": "2027-05-01"
+       "date": "2027-05-01",
+       "price": 241267
       },
       {
-       "date": "2027-05-02"
+       "date": "2027-05-02",
+       "price": 241267
       },
       {
-       "date": "2027-05-03"
+       "date": "2027-05-03",
+       "price": 241267
       },
       {
-       "date": "2027-05-04"
+       "date": "2027-05-04",
+       "price": 241267
       },
       {
-       "date": "2027-05-05"
+       "date": "2027-05-05",
+       "price": 241267
       },
       {
-       "date": "2027-05-06"
+       "date": "2027-05-06",
+       "price": 241267
       },
       {
-       "date": "2027-05-07"
+       "date": "2027-05-07",
+       "price": 241267
       },
       {
-       "date": "2027-05-08"
+       "date": "2027-05-08",
+       "price": 241267
       },
       {
-       "date": "2027-05-09"
+       "date": "2027-05-09",
+       "price": 241267
       },
       {
-       "date": "2027-05-10"
+       "date": "2027-05-10",
+       "price": 241267
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 241267
       },
       {
-       "date": "2027-05-12"
+       "date": "2027-05-12",
+       "price": 241267
       },
       {
-       "date": "2027-05-13"
+       "date": "2027-05-13",
+       "price": 241267
       },
       {
-       "date": "2027-05-14"
+       "date": "2027-05-14",
+       "price": 241267
       },
       {
-       "date": "2027-05-15"
+       "date": "2027-05-15",
+       "price": 241267
       },
       {
-       "date": "2027-05-16"
+       "date": "2027-05-16",
+       "price": 241267
       },
       {
-       "date": "2027-05-17"
+       "date": "2027-05-17",
+       "price": 241267
       },
       {
-       "date": "2027-05-18"
+       "date": "2027-05-18",
+       "price": 241267
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 241267
       },
       {
-       "date": "2027-05-20"
+       "date": "2027-05-20",
+       "price": 241267
       },
       {
-       "date": "2027-05-21"
+       "date": "2027-05-21",
+       "price": 241267
       },
       {
-       "date": "2027-05-22"
+       "date": "2027-05-22",
+       "price": 241267
       },
       {
-       "date": "2027-05-23"
+       "date": "2027-05-23",
+       "price": 241267
       },
       {
-       "date": "2027-05-24"
+       "date": "2027-05-24",
+       "price": 241267
       },
       {
-       "date": "2027-05-25"
+       "date": "2027-05-25",
+       "price": 241267
       },
       {
-       "date": "2027-05-26"
+       "date": "2027-05-26",
+       "price": 241267
       },
       {
-       "date": "2027-05-27"
+       "date": "2027-05-27",
+       "price": 241267
       },
       {
-       "date": "2027-05-28"
+       "date": "2027-05-28",
+       "price": 241267
       },
       {
-       "date": "2027-05-29"
+       "date": "2027-05-29",
+       "price": 241267
       },
       {
-       "date": "2027-05-30"
+       "date": "2027-05-30",
+       "price": 241267
       },
       {
-       "date": "2027-05-31"
+       "date": "2027-05-31",
+       "price": 241267
       },
       {
-       "date": "2027-06-01"
+       "date": "2027-06-01",
+       "price": 241267
       },
       {
-       "date": "2027-06-02"
+       "date": "2027-06-02",
+       "price": 241267
       },
       {
-       "date": "2027-06-03"
+       "date": "2027-06-03",
+       "price": 241267
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 241267
       },
       {
-       "date": "2027-06-05"
+       "date": "2027-06-05",
+       "price": 241267
       },
       {
-       "date": "2027-06-06"
+       "date": "2027-06-06",
+       "price": 241267
       },
       {
-       "date": "2027-06-07"
+       "date": "2027-06-07",
+       "price": 241267
       },
       {
-       "date": "2027-06-08"
+       "date": "2027-06-08",
+       "price": 241267
       },
       {
-       "date": "2027-06-09"
+       "date": "2027-06-09",
+       "price": 241267
       },
       {
-       "date": "2027-06-10"
+       "date": "2027-06-10",
+       "price": 241267
       },
       {
-       "date": "2027-06-11"
+       "date": "2027-06-11",
+       "price": 241267
       },
       {
-       "date": "2027-06-12"
+       "date": "2027-06-12",
+       "price": 241267
       },
       {
-       "date": "2027-06-13"
+       "date": "2027-06-13",
+       "price": 241267
       },
       {
-       "date": "2027-06-14"
+       "date": "2027-06-14",
+       "price": 241267
       },
       {
-       "date": "2027-06-15"
+       "date": "2027-06-15",
+       "price": 241267
       },
       {
-       "date": "2027-06-16"
+       "date": "2027-06-16",
+       "price": 241267
       },
       {
-       "date": "2027-06-17"
+       "date": "2027-06-17",
+       "price": 241267
       },
       {
-       "date": "2027-06-18"
+       "date": "2027-06-18",
+       "price": 241267
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 241267
       },
       {
-       "date": "2027-06-20"
+       "date": "2027-06-20",
+       "price": 241267
       },
       {
-       "date": "2027-06-21"
+       "date": "2027-06-21",
+       "price": 241267
       },
       {
-       "date": "2027-06-22"
+       "date": "2027-06-22",
+       "price": 241267
       },
       {
-       "date": "2027-06-23"
+       "date": "2027-06-23",
+       "price": 241267
       },
       {
-       "date": "2027-06-25"
+       "date": "2027-06-25",
+       "price": 241267
       },
       {
-       "date": "2027-06-27"
+       "date": "2027-06-27",
+       "price": 241267
       },
       {
-       "date": "2027-06-28"
+       "date": "2027-06-28",
+       "price": 241267
       },
       {
-       "date": "2027-06-29"
+       "date": "2027-06-29",
+       "price": 241267
       },
       {
-       "date": "2027-06-30"
+       "date": "2027-06-30",
+       "price": 241267
       },
       {
-       "date": "2027-07-02"
+       "date": "2027-07-02",
+       "price": 241267
       },
       {
-       "date": "2027-07-04"
+       "date": "2027-07-04",
+       "price": 241267
       },
       {
-       "date": "2027-07-05"
+       "date": "2027-07-05",
+       "price": 241267
       },
       {
-       "date": "2027-07-06"
+       "date": "2027-07-06",
+       "price": 241267
       },
       {
-       "date": "2027-07-07"
+       "date": "2027-07-07",
+       "price": 241267
       },
       {
-       "date": "2027-07-08"
+       "date": "2027-07-08",
+       "price": 241267
       },
       {
-       "date": "2027-07-09"
+       "date": "2027-07-09",
+       "price": 241267
       },
       {
-       "date": "2027-07-10"
+       "date": "2027-07-10",
+       "price": 241267
       },
       {
-       "date": "2027-07-11"
+       "date": "2027-07-11",
+       "price": 241267
       },
       {
-       "date": "2027-07-12"
+       "date": "2027-07-12",
+       "price": 241267
       },
       {
-       "date": "2027-07-13"
+       "date": "2027-07-13",
+       "price": 241267
       },
       {
-       "date": "2027-07-14"
+       "date": "2027-07-14",
+       "price": 241267
       },
       {
-       "date": "2027-07-15"
+       "date": "2027-07-15",
+       "price": 241267
       },
       {
-       "date": "2027-07-16"
+       "date": "2027-07-16",
+       "price": 241267
       },
       {
-       "date": "2027-07-22"
+       "date": "2027-07-22",
+       "price": 241267
       },
       {
-       "date": "2027-07-25"
+       "date": "2027-07-25",
+       "price": 241267
       },
       {
-       "date": "2027-07-29"
+       "date": "2027-07-29",
+       "price": 241267
       },
       {
-       "date": "2027-08-01"
+       "date": "2027-08-01",
+       "price": 241267
       },
       {
-       "date": "2027-08-05"
+       "date": "2027-08-05",
+       "price": 241267
       },
       {
-       "date": "2027-08-08"
+       "date": "2027-08-08",
+       "price": 241267
       },
       {
-       "date": "2027-08-12"
+       "date": "2027-08-12",
+       "price": 241267
       },
       {
-       "date": "2027-08-15"
+       "date": "2027-08-15",
+       "price": 241267
       },
       {
-       "date": "2027-08-19"
+       "date": "2027-08-19",
+       "price": 241267
       },
       {
-       "date": "2027-08-22"
+       "date": "2027-08-22",
+       "price": 241267
       },
       {
-       "date": "2027-08-26"
+       "date": "2027-08-26",
+       "price": 241267
       },
       {
-       "date": "2027-08-29"
+       "date": "2027-08-29",
+       "price": 241267
       },
       {
-       "date": "2027-09-02"
+       "date": "2027-09-02",
+       "price": 241267
       },
       {
-       "date": "2027-09-05"
+       "date": "2027-09-05",
+       "price": 241267
       },
       {
-       "date": "2027-09-12"
+       "date": "2027-09-12",
+       "price": 241267
       },
       {
-       "date": "2027-09-15"
+       "date": "2027-09-15",
+       "price": 241267
       },
       {
-       "date": "2027-09-19"
+       "date": "2027-09-19",
+       "price": 241267
       },
       {
-       "date": "2027-09-22"
+       "date": "2027-09-22",
+       "price": 241267
       },
       {
-       "date": "2027-09-26"
+       "date": "2027-09-26",
+       "price": 241267
       },
       {
-       "date": "2027-09-29"
+       "date": "2027-09-29",
+       "price": 241267
       },
       {
-       "date": "2027-10-03"
+       "date": "2027-10-03",
+       "price": 241267
       },
       {
-       "date": "2027-10-06"
+       "date": "2027-10-06",
+       "price": 241267
       },
       {
-       "date": "2027-10-10"
+       "date": "2027-10-10",
+       "price": 241267
       },
       {
-       "date": "2027-10-13"
+       "date": "2027-10-13",
+       "price": 241267
       },
       {
-       "date": "2027-10-17"
+       "date": "2027-10-17",
+       "price": 241267
       },
       {
-       "date": "2027-10-20"
+       "date": "2027-10-20",
+       "price": 241267
       },
       {
-       "date": "2027-10-24"
+       "date": "2027-10-24",
+       "price": 241267
       },
       {
-       "date": "2027-10-27"
+       "date": "2027-10-27",
+       "price": 241267
       },
       {
-       "date": "2027-10-31"
+       "date": "2027-10-31",
+       "price": 241267
       },
       {
-       "date": "2027-11-03"
+       "date": "2027-11-03",
+       "price": 241267
       },
       {
-       "date": "2027-11-07"
+       "date": "2027-11-07",
+       "price": 241267
       },
       {
-       "date": "2027-11-10"
+       "date": "2027-11-10",
+       "price": 241267
       },
       {
-       "date": "2027-11-14"
+       "date": "2027-11-14",
+       "price": 241267
       },
       {
-       "date": "2027-11-17"
+       "date": "2027-11-17",
+       "price": 241267
       },
       {
-       "date": "2027-11-21"
+       "date": "2027-11-21",
+       "price": 241267
       }
      ]
     }
@@ -9805,8 +10641,8 @@
    "title": "Glimpses of Europe",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 8,
    "days": 9,
    "route": [
@@ -9865,7 +10701,7 @@
     "Mt. Titlis Rotair Cable Car",
     "Lucerne Old Town & Chapel Bridge"
    ],
-   "fromPrice": null,
+   "fromPrice": 265734,
    "firstDate": "2027-01-21",
    "lastDate": "2027-11-19",
    "months": [
@@ -9882,11 +10718,16 @@
     "2027-11"
    ],
    "photo": "/photos/fd/glimpses-of-europe/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/glimpses-of-europe/g1.jpg",
+    "/photos/fd/glimpses-of-europe/g2.jpg",
+    "/photos/fd/glimpses-of-europe/g3.jpg",
+    "/photos/fd/glimpses-of-europe/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 265734,
      "hotels": [
       {
        "city": "Paris",
@@ -10101,409 +10942,544 @@
      ],
      "departures": [
       {
-       "date": "2027-01-21"
+       "date": "2027-01-21",
+       "price": 265734
       },
       {
-       "date": "2027-01-31"
+       "date": "2027-01-31",
+       "price": 265734
       },
       {
-       "date": "2027-02-07"
+       "date": "2027-02-07",
+       "price": 265734
       },
       {
-       "date": "2027-02-14"
+       "date": "2027-02-14",
+       "price": 265734
       },
       {
-       "date": "2027-02-19"
+       "date": "2027-02-19",
+       "price": 265734
       },
       {
-       "date": "2027-02-28"
+       "date": "2027-02-28",
+       "price": 265734
       },
       {
-       "date": "2027-03-05"
+       "date": "2027-03-05",
+       "price": 265734
       },
       {
-       "date": "2027-03-10"
+       "date": "2027-03-10",
+       "price": 265734
       },
       {
-       "date": "2027-03-15"
+       "date": "2027-03-15",
+       "price": 265734
       },
       {
-       "date": "2027-03-20"
+       "date": "2027-03-20",
+       "price": 265734
       },
       {
-       "date": "2027-03-22"
+       "date": "2027-03-22",
+       "price": 265734
       },
       {
-       "date": "2027-03-27"
+       "date": "2027-03-27",
+       "price": 265734
       },
       {
-       "date": "2027-03-29"
+       "date": "2027-03-29",
+       "price": 265734
       },
       {
-       "date": "2027-04-03"
+       "date": "2027-04-03",
+       "price": 265734
       },
       {
-       "date": "2027-04-04"
+       "date": "2027-04-04",
+       "price": 265734
       },
       {
-       "date": "2027-04-05"
+       "date": "2027-04-05",
+       "price": 265734
       },
       {
-       "date": "2027-04-08"
+       "date": "2027-04-08",
+       "price": 265734
       },
       {
-       "date": "2027-04-09"
+       "date": "2027-04-09",
+       "price": 265734
       },
       {
-       "date": "2027-04-10"
+       "date": "2027-04-10",
+       "price": 265734
       },
       {
-       "date": "2027-04-11"
+       "date": "2027-04-11",
+       "price": 265734
       },
       {
-       "date": "2027-04-12"
+       "date": "2027-04-12",
+       "price": 265734
       },
       {
-       "date": "2027-04-13"
+       "date": "2027-04-13",
+       "price": 265734
       },
       {
-       "date": "2027-04-15"
+       "date": "2027-04-15",
+       "price": 265734
       },
       {
-       "date": "2027-04-16"
+       "date": "2027-04-16",
+       "price": 265734
       },
       {
-       "date": "2027-04-17"
+       "date": "2027-04-17",
+       "price": 265734
       },
       {
-       "date": "2027-04-18"
+       "date": "2027-04-18",
+       "price": 265734
       },
       {
-       "date": "2027-04-19"
+       "date": "2027-04-19",
+       "price": 265734
       },
       {
-       "date": "2027-04-20"
+       "date": "2027-04-20",
+       "price": 265734
       },
       {
-       "date": "2027-04-21"
+       "date": "2027-04-21",
+       "price": 265734
       },
       {
-       "date": "2027-04-22"
+       "date": "2027-04-22",
+       "price": 265734
       },
       {
-       "date": "2027-04-23"
+       "date": "2027-04-23",
+       "price": 265734
       },
       {
-       "date": "2027-04-24"
+       "date": "2027-04-24",
+       "price": 265734
       },
       {
-       "date": "2027-04-25"
+       "date": "2027-04-25",
+       "price": 265734
       },
       {
-       "date": "2027-04-26"
+       "date": "2027-04-26",
+       "price": 265734
       },
       {
-       "date": "2027-04-27"
+       "date": "2027-04-27",
+       "price": 265734
       },
       {
-       "date": "2027-04-28"
+       "date": "2027-04-28",
+       "price": 265734
       },
       {
-       "date": "2027-04-29"
+       "date": "2027-04-29",
+       "price": 265734
       },
       {
-       "date": "2027-04-30"
+       "date": "2027-04-30",
+       "price": 265734
       },
       {
-       "date": "2027-05-01"
+       "date": "2027-05-01",
+       "price": 265734
       },
       {
-       "date": "2027-05-02"
+       "date": "2027-05-02",
+       "price": 265734
       },
       {
-       "date": "2027-05-03"
+       "date": "2027-05-03",
+       "price": 265734
       },
       {
-       "date": "2027-05-04"
+       "date": "2027-05-04",
+       "price": 265734
       },
       {
-       "date": "2027-05-05"
+       "date": "2027-05-05",
+       "price": 265734
       },
       {
-       "date": "2027-05-06"
+       "date": "2027-05-06",
+       "price": 265734
       },
       {
-       "date": "2027-05-07"
+       "date": "2027-05-07",
+       "price": 265734
       },
       {
-       "date": "2027-05-08"
+       "date": "2027-05-08",
+       "price": 265734
       },
       {
-       "date": "2027-05-09"
+       "date": "2027-05-09",
+       "price": 265734
       },
       {
-       "date": "2027-05-10"
+       "date": "2027-05-10",
+       "price": 265734
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 265734
       },
       {
-       "date": "2027-05-12"
+       "date": "2027-05-12",
+       "price": 265734
       },
       {
-       "date": "2027-05-13"
+       "date": "2027-05-13",
+       "price": 265734
       },
       {
-       "date": "2027-05-14"
+       "date": "2027-05-14",
+       "price": 265734
       },
       {
-       "date": "2027-05-15"
+       "date": "2027-05-15",
+       "price": 265734
       },
       {
-       "date": "2027-05-16"
+       "date": "2027-05-16",
+       "price": 265734
       },
       {
-       "date": "2027-05-17"
+       "date": "2027-05-17",
+       "price": 265734
       },
       {
-       "date": "2027-05-18"
+       "date": "2027-05-18",
+       "price": 265734
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 265734
       },
       {
-       "date": "2027-05-20"
+       "date": "2027-05-20",
+       "price": 265734
       },
       {
-       "date": "2027-05-21"
+       "date": "2027-05-21",
+       "price": 265734
       },
       {
-       "date": "2027-05-22"
+       "date": "2027-05-22",
+       "price": 265734
       },
       {
-       "date": "2027-05-23"
+       "date": "2027-05-23",
+       "price": 265734
       },
       {
-       "date": "2027-05-24"
+       "date": "2027-05-24",
+       "price": 265734
       },
       {
-       "date": "2027-05-25"
+       "date": "2027-05-25",
+       "price": 265734
       },
       {
-       "date": "2027-05-26"
+       "date": "2027-05-26",
+       "price": 265734
       },
       {
-       "date": "2027-05-27"
+       "date": "2027-05-27",
+       "price": 265734
       },
       {
-       "date": "2027-05-28"
+       "date": "2027-05-28",
+       "price": 265734
       },
       {
-       "date": "2027-05-29"
+       "date": "2027-05-29",
+       "price": 265734
       },
       {
-       "date": "2027-05-30"
+       "date": "2027-05-30",
+       "price": 265734
       },
       {
-       "date": "2027-05-31"
+       "date": "2027-05-31",
+       "price": 265734
       },
       {
-       "date": "2027-06-01"
+       "date": "2027-06-01",
+       "price": 265734
       },
       {
-       "date": "2027-06-02"
+       "date": "2027-06-02",
+       "price": 265734
       },
       {
-       "date": "2027-06-03"
+       "date": "2027-06-03",
+       "price": 265734
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 265734
       },
       {
-       "date": "2027-06-05"
+       "date": "2027-06-05",
+       "price": 265734
       },
       {
-       "date": "2027-06-06"
+       "date": "2027-06-06",
+       "price": 265734
       },
       {
-       "date": "2027-06-07"
+       "date": "2027-06-07",
+       "price": 265734
       },
       {
-       "date": "2027-06-09"
+       "date": "2027-06-09",
+       "price": 265734
       },
       {
-       "date": "2027-06-11"
+       "date": "2027-06-11",
+       "price": 265734
       },
       {
-       "date": "2027-06-12"
+       "date": "2027-06-12",
+       "price": 265734
       },
       {
-       "date": "2027-06-13"
+       "date": "2027-06-13",
+       "price": 265734
       },
       {
-       "date": "2027-06-14"
+       "date": "2027-06-14",
+       "price": 265734
       },
       {
-       "date": "2027-06-16"
+       "date": "2027-06-16",
+       "price": 265734
       },
       {
-       "date": "2027-06-18"
+       "date": "2027-06-18",
+       "price": 265734
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 265734
       },
       {
-       "date": "2027-06-20"
+       "date": "2027-06-20",
+       "price": 265734
       },
       {
-       "date": "2027-06-21"
+       "date": "2027-06-21",
+       "price": 265734
       },
       {
-       "date": "2027-06-22"
+       "date": "2027-06-22",
+       "price": 265734
       },
       {
-       "date": "2027-06-23"
+       "date": "2027-06-23",
+       "price": 265734
       },
       {
-       "date": "2027-06-24"
+       "date": "2027-06-24",
+       "price": 265734
       },
       {
-       "date": "2027-06-25"
+       "date": "2027-06-25",
+       "price": 265734
       },
       {
-       "date": "2027-06-26"
+       "date": "2027-06-26",
+       "price": 265734
       },
       {
-       "date": "2027-06-27"
+       "date": "2027-06-27",
+       "price": 265734
       },
       {
-       "date": "2027-06-28"
+       "date": "2027-06-28",
+       "price": 265734
       },
       {
-       "date": "2027-06-29"
+       "date": "2027-06-29",
+       "price": 265734
       },
       {
-       "date": "2027-06-30"
+       "date": "2027-06-30",
+       "price": 265734
       },
       {
-       "date": "2027-07-06"
+       "date": "2027-07-06",
+       "price": 265734
       },
       {
-       "date": "2027-07-09"
+       "date": "2027-07-09",
+       "price": 265734
       },
       {
-       "date": "2027-07-13"
+       "date": "2027-07-13",
+       "price": 265734
       },
       {
-       "date": "2027-07-16"
+       "date": "2027-07-16",
+       "price": 265734
       },
       {
-       "date": "2027-07-20"
+       "date": "2027-07-20",
+       "price": 265734
       },
       {
-       "date": "2027-07-23"
+       "date": "2027-07-23",
+       "price": 265734
       },
       {
-       "date": "2027-07-27"
+       "date": "2027-07-27",
+       "price": 265734
       },
       {
-       "date": "2027-07-30"
+       "date": "2027-07-30",
+       "price": 265734
       },
       {
-       "date": "2027-08-03"
+       "date": "2027-08-03",
+       "price": 265734
       },
       {
-       "date": "2027-08-06"
+       "date": "2027-08-06",
+       "price": 265734
       },
       {
-       "date": "2027-08-10"
+       "date": "2027-08-10",
+       "price": 265734
       },
       {
-       "date": "2027-08-13"
+       "date": "2027-08-13",
+       "price": 265734
       },
       {
-       "date": "2027-08-17"
+       "date": "2027-08-17",
+       "price": 265734
       },
       {
-       "date": "2027-08-20"
+       "date": "2027-08-20",
+       "price": 265734
       },
       {
-       "date": "2027-08-24"
+       "date": "2027-08-24",
+       "price": 265734
       },
       {
-       "date": "2027-08-27"
+       "date": "2027-08-27",
+       "price": 265734
       },
       {
-       "date": "2027-08-31"
+       "date": "2027-08-31",
+       "price": 265734
       },
       {
-       "date": "2027-09-03"
+       "date": "2027-09-03",
+       "price": 265734
       },
       {
-       "date": "2027-09-07"
+       "date": "2027-09-07",
+       "price": 265734
       },
       {
-       "date": "2027-09-10"
+       "date": "2027-09-10",
+       "price": 265734
       },
       {
-       "date": "2027-09-14"
+       "date": "2027-09-14",
+       "price": 265734
       },
       {
-       "date": "2027-09-17"
+       "date": "2027-09-17",
+       "price": 265734
       },
       {
-       "date": "2027-09-21"
+       "date": "2027-09-21",
+       "price": 265734
       },
       {
-       "date": "2027-09-24"
+       "date": "2027-09-24",
+       "price": 265734
       },
       {
-       "date": "2027-09-28"
+       "date": "2027-09-28",
+       "price": 265734
       },
       {
-       "date": "2027-10-01"
+       "date": "2027-10-01",
+       "price": 265734
       },
       {
-       "date": "2027-10-05"
+       "date": "2027-10-05",
+       "price": 265734
       },
       {
-       "date": "2027-10-08"
+       "date": "2027-10-08",
+       "price": 265734
       },
       {
-       "date": "2027-10-12"
+       "date": "2027-10-12",
+       "price": 265734
       },
       {
-       "date": "2027-10-15"
+       "date": "2027-10-15",
+       "price": 265734
       },
       {
-       "date": "2027-10-19"
+       "date": "2027-10-19",
+       "price": 265734
       },
       {
-       "date": "2027-10-22"
+       "date": "2027-10-22",
+       "price": 265734
       },
       {
-       "date": "2027-10-26"
+       "date": "2027-10-26",
+       "price": 265734
       },
       {
-       "date": "2027-10-29"
+       "date": "2027-10-29",
+       "price": 265734
       },
       {
-       "date": "2027-11-02"
+       "date": "2027-11-02",
+       "price": 265734
       },
       {
-       "date": "2027-11-05"
+       "date": "2027-11-05",
+       "price": 265734
       },
       {
-       "date": "2027-11-09"
+       "date": "2027-11-09",
+       "price": 265734
       },
       {
-       "date": "2027-11-12"
+       "date": "2027-11-12",
+       "price": 265734
       },
       {
-       "date": "2027-11-16"
+       "date": "2027-11-16",
+       "price": 265734
       },
       {
-       "date": "2027-11-19"
+       "date": "2027-11-19",
+       "price": 265734
       }
      ]
     }
@@ -10514,8 +11490,8 @@
    "title": "European Splendors",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 11,
    "days": 12,
    "route": [
@@ -10578,7 +11554,7 @@
     "Montmartre & Sacré-Cœur",
     "Brussels Grand Place & Atomium"
    ],
-   "fromPrice": null,
+   "fromPrice": 359001,
    "firstDate": "2027-01-28",
    "lastDate": "2027-11-16",
    "months": [
@@ -10595,11 +11571,16 @@
     "2027-11"
    ],
    "photo": "/photos/fd/european-splendors/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/european-splendors/g1.jpg",
+    "/photos/fd/european-splendors/g2.jpg",
+    "/photos/fd/european-splendors/g3.jpg",
+    "/photos/fd/european-splendors/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 359001,
      "hotels": [
       {
        "city": "London",
@@ -10871,205 +11852,272 @@
      ],
      "departures": [
       {
-       "date": "2027-01-28"
+       "date": "2027-01-28",
+       "price": 359001
       },
       {
-       "date": "2027-02-04"
+       "date": "2027-02-04",
+       "price": 359001
       },
       {
-       "date": "2027-02-11"
+       "date": "2027-02-11",
+       "price": 359001
       },
       {
-       "date": "2027-02-25"
+       "date": "2027-02-25",
+       "price": 359001
       },
       {
-       "date": "2027-03-07"
+       "date": "2027-03-07",
+       "price": 359001
       },
       {
-       "date": "2027-03-17"
+       "date": "2027-03-17",
+       "price": 359001
       },
       {
-       "date": "2027-03-24"
+       "date": "2027-03-24",
+       "price": 359001
       },
       {
-       "date": "2027-03-31"
+       "date": "2027-03-31",
+       "price": 359001
       },
       {
-       "date": "2027-04-05"
+       "date": "2027-04-05",
+       "price": 359001
       },
       {
-       "date": "2027-04-10"
+       "date": "2027-04-10",
+       "price": 359001
       },
       {
-       "date": "2027-04-14"
+       "date": "2027-04-14",
+       "price": 359001
       },
       {
-       "date": "2027-04-16"
+       "date": "2027-04-16",
+       "price": 359001
       },
       {
-       "date": "2027-04-19"
+       "date": "2027-04-19",
+       "price": 359001
       },
       {
-       "date": "2027-04-20"
+       "date": "2027-04-20",
+       "price": 359001
       },
       {
-       "date": "2027-04-21"
+       "date": "2027-04-21",
+       "price": 359001
       },
       {
-       "date": "2027-04-23"
+       "date": "2027-04-23",
+       "price": 359001
       },
       {
-       "date": "2027-04-24"
+       "date": "2027-04-24",
+       "price": 359001
       },
       {
-       "date": "2027-04-27"
+       "date": "2027-04-27",
+       "price": 359001
       },
       {
-       "date": "2027-04-28"
+       "date": "2027-04-28",
+       "price": 359001
       },
       {
-       "date": "2027-04-30"
+       "date": "2027-04-30",
+       "price": 359001
       },
       {
-       "date": "2027-05-02"
+       "date": "2027-05-02",
+       "price": 359001
       },
       {
-       "date": "2027-05-03"
+       "date": "2027-05-03",
+       "price": 359001
       },
       {
-       "date": "2027-05-04"
+       "date": "2027-05-04",
+       "price": 359001
       },
       {
-       "date": "2027-05-05"
+       "date": "2027-05-05",
+       "price": 359001
       },
       {
-       "date": "2027-05-06"
+       "date": "2027-05-06",
+       "price": 359001
       },
       {
-       "date": "2027-05-07"
+       "date": "2027-05-07",
+       "price": 359001
       },
       {
-       "date": "2027-05-09"
+       "date": "2027-05-09",
+       "price": 359001
       },
       {
-       "date": "2027-05-10"
+       "date": "2027-05-10",
+       "price": 359001
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 359001
       },
       {
-       "date": "2027-05-12"
+       "date": "2027-05-12",
+       "price": 359001
       },
       {
-       "date": "2027-05-14"
+       "date": "2027-05-14",
+       "price": 359001
       },
       {
-       "date": "2027-05-17"
+       "date": "2027-05-17",
+       "price": 359001
       },
       {
-       "date": "2027-05-18"
+       "date": "2027-05-18",
+       "price": 359001
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 359001
       },
       {
-       "date": "2027-05-21"
+       "date": "2027-05-21",
+       "price": 359001
       },
       {
-       "date": "2027-05-23"
+       "date": "2027-05-23",
+       "price": 359001
       },
       {
-       "date": "2027-05-24"
+       "date": "2027-05-24",
+       "price": 359001
       },
       {
-       "date": "2027-05-25"
+       "date": "2027-05-25",
+       "price": 359001
       },
       {
-       "date": "2027-05-26"
+       "date": "2027-05-26",
+       "price": 359001
       },
       {
-       "date": "2027-05-28"
+       "date": "2027-05-28",
+       "price": 359001
       },
       {
-       "date": "2027-05-31"
+       "date": "2027-05-31",
+       "price": 359001
       },
       {
-       "date": "2027-06-01"
+       "date": "2027-06-01",
+       "price": 359001
       },
       {
-       "date": "2027-06-02"
+       "date": "2027-06-02",
+       "price": 359001
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 359001
       },
       {
-       "date": "2027-06-08"
+       "date": "2027-06-08",
+       "price": 359001
       },
       {
-       "date": "2027-06-10"
+       "date": "2027-06-10",
+       "price": 359001
       },
       {
-       "date": "2027-06-13"
+       "date": "2027-06-13",
+       "price": 359001
       },
       {
-       "date": "2027-06-16"
+       "date": "2027-06-16",
+       "price": 359001
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 359001
       },
       {
-       "date": "2027-06-21"
+       "date": "2027-06-21",
+       "price": 359001
       },
       {
-       "date": "2027-06-23"
+       "date": "2027-06-23",
+       "price": 359001
       },
       {
-       "date": "2027-06-26"
+       "date": "2027-06-26",
+       "price": 359001
       },
       {
-       "date": "2027-07-06"
+       "date": "2027-07-06",
+       "price": 359001
       },
       {
-       "date": "2027-07-13"
+       "date": "2027-07-13",
+       "price": 359001
       },
       {
-       "date": "2027-07-20"
+       "date": "2027-07-20",
+       "price": 359001
       },
       {
-       "date": "2027-07-27"
+       "date": "2027-07-27",
+       "price": 359001
       },
       {
-       "date": "2027-08-03"
+       "date": "2027-08-03",
+       "price": 359001
       },
       {
-       "date": "2027-08-10"
+       "date": "2027-08-10",
+       "price": 359001
       },
       {
-       "date": "2027-08-17"
+       "date": "2027-08-17",
+       "price": 359001
       },
       {
-       "date": "2027-09-07"
+       "date": "2027-09-07",
+       "price": 359001
       },
       {
-       "date": "2027-09-14"
+       "date": "2027-09-14",
+       "price": 359001
       },
       {
-       "date": "2027-09-21"
+       "date": "2027-09-21",
+       "price": 359001
       },
       {
-       "date": "2027-09-28"
+       "date": "2027-09-28",
+       "price": 359001
       },
       {
-       "date": "2027-10-26"
+       "date": "2027-10-26",
+       "price": 359001
       },
       {
-       "date": "2027-11-02"
+       "date": "2027-11-02",
+       "price": 359001
       },
       {
-       "date": "2027-11-09"
+       "date": "2027-11-09",
+       "price": 359001
       },
       {
-       "date": "2027-11-16"
+       "date": "2027-11-16",
+       "price": 359001
       }
      ]
     }
@@ -11080,8 +12128,8 @@
    "title": "Wonders of Europe",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 12,
    "days": 13,
    "route": [
@@ -11156,7 +12204,7 @@
     "Interlaken & Jungfraujoch (Optional)",
     "Vaduz Toy Train Ride"
    ],
-   "fromPrice": null,
+   "fromPrice": 338868,
    "firstDate": "2027-01-21",
    "lastDate": "2027-11-19",
    "months": [
@@ -11173,11 +12221,16 @@
     "2027-11"
    ],
    "photo": "/photos/fd/wonders-of-europe/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/wonders-of-europe/g1.jpg",
+    "/photos/fd/wonders-of-europe/g2.jpg",
+    "/photos/fd/wonders-of-europe/g3.jpg",
+    "/photos/fd/wonders-of-europe/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 338868,
      "hotels": [
       {
        "city": "Paris",
@@ -11515,406 +12568,540 @@
      ],
      "departures": [
       {
-       "date": "2027-01-21"
+       "date": "2027-01-21",
+       "price": 338868
       },
       {
-       "date": "2027-01-31"
+       "date": "2027-01-31",
+       "price": 338868
       },
       {
-       "date": "2027-02-07"
+       "date": "2027-02-07",
+       "price": 338868
       },
       {
-       "date": "2027-02-14"
+       "date": "2027-02-14",
+       "price": 338868
       },
       {
-       "date": "2027-02-19"
+       "date": "2027-02-19",
+       "price": 338868
       },
       {
-       "date": "2027-02-28"
+       "date": "2027-02-28",
+       "price": 338868
       },
       {
-       "date": "2027-03-05"
+       "date": "2027-03-05",
+       "price": 338868
       },
       {
-       "date": "2027-03-10"
+       "date": "2027-03-10",
+       "price": 338868
       },
       {
-       "date": "2027-03-15"
+       "date": "2027-03-15",
+       "price": 338868
       },
       {
-       "date": "2027-03-20"
+       "date": "2027-03-20",
+       "price": 338868
       },
       {
-       "date": "2027-03-22"
+       "date": "2027-03-22",
+       "price": 338868
       },
       {
-       "date": "2027-03-27"
+       "date": "2027-03-27",
+       "price": 338868
       },
       {
-       "date": "2027-03-29"
+       "date": "2027-03-29",
+       "price": 338868
       },
       {
-       "date": "2027-04-03"
+       "date": "2027-04-03",
+       "price": 338868
       },
       {
-       "date": "2027-04-04"
+       "date": "2027-04-04",
+       "price": 338868
       },
       {
-       "date": "2027-04-05"
+       "date": "2027-04-05",
+       "price": 338868
       },
       {
-       "date": "2027-04-08"
+       "date": "2027-04-08",
+       "price": 338868
       },
       {
-       "date": "2027-04-09"
+       "date": "2027-04-09",
+       "price": 338868
       },
       {
-       "date": "2027-04-10"
+       "date": "2027-04-10",
+       "price": 338868
       },
       {
-       "date": "2027-04-11"
+       "date": "2027-04-11",
+       "price": 338868
       },
       {
-       "date": "2027-04-12"
+       "date": "2027-04-12",
+       "price": 338868
       },
       {
-       "date": "2027-04-13"
+       "date": "2027-04-13",
+       "price": 338868
       },
       {
-       "date": "2027-04-15"
+       "date": "2027-04-15",
+       "price": 338868
       },
       {
-       "date": "2027-04-16"
+       "date": "2027-04-16",
+       "price": 338868
       },
       {
-       "date": "2027-04-17"
+       "date": "2027-04-17",
+       "price": 338868
       },
       {
-       "date": "2027-04-18"
+       "date": "2027-04-18",
+       "price": 338868
       },
       {
-       "date": "2027-04-19"
+       "date": "2027-04-19",
+       "price": 338868
       },
       {
-       "date": "2027-04-20"
+       "date": "2027-04-20",
+       "price": 338868
       },
       {
-       "date": "2027-04-21"
+       "date": "2027-04-21",
+       "price": 338868
       },
       {
-       "date": "2027-04-22"
+       "date": "2027-04-22",
+       "price": 338868
       },
       {
-       "date": "2027-04-23"
+       "date": "2027-04-23",
+       "price": 338868
       },
       {
-       "date": "2027-04-24"
+       "date": "2027-04-24",
+       "price": 338868
       },
       {
-       "date": "2027-04-25"
+       "date": "2027-04-25",
+       "price": 338868
       },
       {
-       "date": "2027-04-26"
+       "date": "2027-04-26",
+       "price": 338868
       },
       {
-       "date": "2027-04-27"
+       "date": "2027-04-27",
+       "price": 338868
       },
       {
-       "date": "2027-04-28"
+       "date": "2027-04-28",
+       "price": 338868
       },
       {
-       "date": "2027-04-29"
+       "date": "2027-04-29",
+       "price": 338868
       },
       {
-       "date": "2027-04-30"
+       "date": "2027-04-30",
+       "price": 338868
       },
       {
-       "date": "2027-05-01"
+       "date": "2027-05-01",
+       "price": 338868
       },
       {
-       "date": "2027-05-02"
+       "date": "2027-05-02",
+       "price": 338868
       },
       {
-       "date": "2027-05-03"
+       "date": "2027-05-03",
+       "price": 338868
       },
       {
-       "date": "2027-05-04"
+       "date": "2027-05-04",
+       "price": 338868
       },
       {
-       "date": "2027-05-05"
+       "date": "2027-05-05",
+       "price": 338868
       },
       {
-       "date": "2027-05-06"
+       "date": "2027-05-06",
+       "price": 338868
       },
       {
-       "date": "2027-05-07"
+       "date": "2027-05-07",
+       "price": 338868
       },
       {
-       "date": "2027-05-08"
+       "date": "2027-05-08",
+       "price": 338868
       },
       {
-       "date": "2027-05-09"
+       "date": "2027-05-09",
+       "price": 338868
       },
       {
-       "date": "2027-05-10"
+       "date": "2027-05-10",
+       "price": 338868
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 338868
       },
       {
-       "date": "2027-05-12"
+       "date": "2027-05-12",
+       "price": 338868
       },
       {
-       "date": "2027-05-13"
+       "date": "2027-05-13",
+       "price": 338868
       },
       {
-       "date": "2027-05-14"
+       "date": "2027-05-14",
+       "price": 338868
       },
       {
-       "date": "2027-05-15"
+       "date": "2027-05-15",
+       "price": 338868
       },
       {
-       "date": "2027-05-16"
+       "date": "2027-05-16",
+       "price": 338868
       },
       {
-       "date": "2027-05-17"
+       "date": "2027-05-17",
+       "price": 338868
       },
       {
-       "date": "2027-05-18"
+       "date": "2027-05-18",
+       "price": 338868
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 338868
       },
       {
-       "date": "2027-05-20"
+       "date": "2027-05-20",
+       "price": 338868
       },
       {
-       "date": "2027-05-21"
+       "date": "2027-05-21",
+       "price": 338868
       },
       {
-       "date": "2027-05-22"
+       "date": "2027-05-22",
+       "price": 338868
       },
       {
-       "date": "2027-05-23"
+       "date": "2027-05-23",
+       "price": 338868
       },
       {
-       "date": "2027-05-24"
+       "date": "2027-05-24",
+       "price": 338868
       },
       {
-       "date": "2027-05-25"
+       "date": "2027-05-25",
+       "price": 338868
       },
       {
-       "date": "2027-05-26"
+       "date": "2027-05-26",
+       "price": 338868
       },
       {
-       "date": "2027-05-27"
+       "date": "2027-05-27",
+       "price": 338868
       },
       {
-       "date": "2027-05-28"
+       "date": "2027-05-28",
+       "price": 338868
       },
       {
-       "date": "2027-05-29"
+       "date": "2027-05-29",
+       "price": 338868
       },
       {
-       "date": "2027-05-30"
+       "date": "2027-05-30",
+       "price": 338868
       },
       {
-       "date": "2027-05-31"
+       "date": "2027-05-31",
+       "price": 338868
       },
       {
-       "date": "2027-06-01"
+       "date": "2027-06-01",
+       "price": 338868
       },
       {
-       "date": "2027-06-02"
+       "date": "2027-06-02",
+       "price": 338868
       },
       {
-       "date": "2027-06-03"
+       "date": "2027-06-03",
+       "price": 338868
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 338868
       },
       {
-       "date": "2027-06-05"
+       "date": "2027-06-05",
+       "price": 338868
       },
       {
-       "date": "2027-06-06"
+       "date": "2027-06-06",
+       "price": 338868
       },
       {
-       "date": "2027-06-07"
+       "date": "2027-06-07",
+       "price": 338868
       },
       {
-       "date": "2027-06-09"
+       "date": "2027-06-09",
+       "price": 338868
       },
       {
-       "date": "2027-06-11"
+       "date": "2027-06-11",
+       "price": 338868
       },
       {
-       "date": "2027-06-12"
+       "date": "2027-06-12",
+       "price": 338868
       },
       {
-       "date": "2027-06-13"
+       "date": "2027-06-13",
+       "price": 338868
       },
       {
-       "date": "2027-06-14"
+       "date": "2027-06-14",
+       "price": 338868
       },
       {
-       "date": "2027-06-16"
+       "date": "2027-06-16",
+       "price": 338868
       },
       {
-       "date": "2027-06-18"
+       "date": "2027-06-18",
+       "price": 338868
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 338868
       },
       {
-       "date": "2027-06-20"
+       "date": "2027-06-20",
+       "price": 338868
       },
       {
-       "date": "2027-06-21"
+       "date": "2027-06-21",
+       "price": 338868
       },
       {
-       "date": "2027-06-22"
+       "date": "2027-06-22",
+       "price": 338868
       },
       {
-       "date": "2027-06-23"
+       "date": "2027-06-23",
+       "price": 338868
       },
       {
-       "date": "2027-06-24"
+       "date": "2027-06-24",
+       "price": 338868
       },
       {
-       "date": "2027-06-25"
+       "date": "2027-06-25",
+       "price": 338868
       },
       {
-       "date": "2027-06-26"
+       "date": "2027-06-26",
+       "price": 338868
       },
       {
-       "date": "2027-06-27"
+       "date": "2027-06-27",
+       "price": 338868
       },
       {
-       "date": "2027-06-29"
+       "date": "2027-06-29",
+       "price": 338868
       },
       {
-       "date": "2027-06-30"
+       "date": "2027-06-30",
+       "price": 338868
       },
       {
-       "date": "2027-07-06"
+       "date": "2027-07-06",
+       "price": 338868
       },
       {
-       "date": "2027-07-09"
+       "date": "2027-07-09",
+       "price": 338868
       },
       {
-       "date": "2027-07-13"
+       "date": "2027-07-13",
+       "price": 338868
       },
       {
-       "date": "2027-07-16"
+       "date": "2027-07-16",
+       "price": 338868
       },
       {
-       "date": "2027-07-20"
+       "date": "2027-07-20",
+       "price": 338868
       },
       {
-       "date": "2027-07-23"
+       "date": "2027-07-23",
+       "price": 338868
       },
       {
-       "date": "2027-07-27"
+       "date": "2027-07-27",
+       "price": 338868
       },
       {
-       "date": "2027-07-30"
+       "date": "2027-07-30",
+       "price": 338868
       },
       {
-       "date": "2027-08-03"
+       "date": "2027-08-03",
+       "price": 338868
       },
       {
-       "date": "2027-08-06"
+       "date": "2027-08-06",
+       "price": 338868
       },
       {
-       "date": "2027-08-10"
+       "date": "2027-08-10",
+       "price": 338868
       },
       {
-       "date": "2027-08-13"
+       "date": "2027-08-13",
+       "price": 338868
       },
       {
-       "date": "2027-08-17"
+       "date": "2027-08-17",
+       "price": 338868
       },
       {
-       "date": "2027-08-20"
+       "date": "2027-08-20",
+       "price": 338868
       },
       {
-       "date": "2027-08-24"
+       "date": "2027-08-24",
+       "price": 338868
       },
       {
-       "date": "2027-08-27"
+       "date": "2027-08-27",
+       "price": 338868
       },
       {
-       "date": "2027-08-31"
+       "date": "2027-08-31",
+       "price": 338868
       },
       {
-       "date": "2027-09-03"
+       "date": "2027-09-03",
+       "price": 338868
       },
       {
-       "date": "2027-09-07"
+       "date": "2027-09-07",
+       "price": 338868
       },
       {
-       "date": "2027-09-10"
+       "date": "2027-09-10",
+       "price": 338868
       },
       {
-       "date": "2027-09-14"
+       "date": "2027-09-14",
+       "price": 338868
       },
       {
-       "date": "2027-09-17"
+       "date": "2027-09-17",
+       "price": 338868
       },
       {
-       "date": "2027-09-21"
+       "date": "2027-09-21",
+       "price": 338868
       },
       {
-       "date": "2027-09-24"
+       "date": "2027-09-24",
+       "price": 338868
       },
       {
-       "date": "2027-09-28"
+       "date": "2027-09-28",
+       "price": 338868
       },
       {
-       "date": "2027-10-01"
+       "date": "2027-10-01",
+       "price": 338868
       },
       {
-       "date": "2027-10-05"
+       "date": "2027-10-05",
+       "price": 338868
       },
       {
-       "date": "2027-10-08"
+       "date": "2027-10-08",
+       "price": 338868
       },
       {
-       "date": "2027-10-12"
+       "date": "2027-10-12",
+       "price": 338868
       },
       {
-       "date": "2027-10-15"
+       "date": "2027-10-15",
+       "price": 338868
       },
       {
-       "date": "2027-10-19"
+       "date": "2027-10-19",
+       "price": 338868
       },
       {
-       "date": "2027-10-22"
+       "date": "2027-10-22",
+       "price": 338868
       },
       {
-       "date": "2027-10-26"
+       "date": "2027-10-26",
+       "price": 338868
       },
       {
-       "date": "2027-10-29"
+       "date": "2027-10-29",
+       "price": 338868
       },
       {
-       "date": "2027-11-02"
+       "date": "2027-11-02",
+       "price": 338868
       },
       {
-       "date": "2027-11-05"
+       "date": "2027-11-05",
+       "price": 338868
       },
       {
-       "date": "2027-11-09"
+       "date": "2027-11-09",
+       "price": 338868
       },
       {
-       "date": "2027-11-12"
+       "date": "2027-11-12",
+       "price": 338868
       },
       {
-       "date": "2027-11-16"
+       "date": "2027-11-16",
+       "price": 338868
       },
       {
-       "date": "2027-11-19"
+       "date": "2027-11-19",
+       "price": 338868
       }
      ]
     }
@@ -11925,8 +13112,8 @@
    "title": "Grand Tour of Europe",
    "region": "europe",
    "regionLabel": "Europe",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 15,
    "days": 16,
    "route": [
@@ -12005,7 +13192,7 @@
     "Keukenhof Gardens / Madurodam",
     "Black Forest Cuckoo Clock Workshop"
    ],
-   "fromPrice": null,
+   "fromPrice": 441868,
    "firstDate": "2027-01-28",
    "lastDate": "2027-11-16",
    "months": [
@@ -12022,11 +13209,16 @@
     "2027-11"
    ],
    "photo": "/photos/fd/grand-tour-of-europe/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/grand-tour-of-europe/g1.jpg",
+    "/photos/fd/grand-tour-of-europe/g2.jpg",
+    "/photos/fd/grand-tour-of-europe/g3.jpg",
+    "/photos/fd/grand-tour-of-europe/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 441868,
      "hotels": [
       {
        "city": "London",
@@ -12407,214 +13599,284 @@
      ],
      "departures": [
       {
-       "date": "2027-01-28"
+       "date": "2027-01-28",
+       "price": 441868
       },
       {
-       "date": "2027-02-04"
+       "date": "2027-02-04",
+       "price": 441868
       },
       {
-       "date": "2027-02-11"
+       "date": "2027-02-11",
+       "price": 441868
       },
       {
-       "date": "2027-02-25"
+       "date": "2027-02-25",
+       "price": 441868
       },
       {
-       "date": "2027-03-07"
+       "date": "2027-03-07",
+       "price": 441868
       },
       {
-       "date": "2027-03-17"
+       "date": "2027-03-17",
+       "price": 441868
       },
       {
-       "date": "2027-03-24"
+       "date": "2027-03-24",
+       "price": 441868
       },
       {
-       "date": "2027-03-31"
+       "date": "2027-03-31",
+       "price": 441868
       },
       {
-       "date": "2027-04-05"
+       "date": "2027-04-05",
+       "price": 441868
       },
       {
-       "date": "2027-04-10"
+       "date": "2027-04-10",
+       "price": 441868
       },
       {
-       "date": "2027-04-14"
+       "date": "2027-04-14",
+       "price": 441868
       },
       {
-       "date": "2027-04-16"
+       "date": "2027-04-16",
+       "price": 441868
       },
       {
-       "date": "2027-04-19"
+       "date": "2027-04-19",
+       "price": 441868
       },
       {
-       "date": "2027-04-20"
+       "date": "2027-04-20",
+       "price": 441868
       },
       {
-       "date": "2027-04-21"
+       "date": "2027-04-21",
+       "price": 441868
       },
       {
-       "date": "2027-04-23"
+       "date": "2027-04-23",
+       "price": 441868
       },
       {
-       "date": "2027-04-24"
+       "date": "2027-04-24",
+       "price": 441868
       },
       {
-       "date": "2027-04-27"
+       "date": "2027-04-27",
+       "price": 441868
       },
       {
-       "date": "2027-04-28"
+       "date": "2027-04-28",
+       "price": 441868
       },
       {
-       "date": "2027-04-30"
+       "date": "2027-04-30",
+       "price": 441868
       },
       {
-       "date": "2027-05-02"
+       "date": "2027-05-02",
+       "price": 441868
       },
       {
-       "date": "2027-05-03"
+       "date": "2027-05-03",
+       "price": 441868
       },
       {
-       "date": "2027-05-04"
+       "date": "2027-05-04",
+       "price": 441868
       },
       {
-       "date": "2027-05-05"
+       "date": "2027-05-05",
+       "price": 441868
       },
       {
-       "date": "2027-05-06"
+       "date": "2027-05-06",
+       "price": 441868
       },
       {
-       "date": "2027-05-07"
+       "date": "2027-05-07",
+       "price": 441868
       },
       {
-       "date": "2027-05-09"
+       "date": "2027-05-09",
+       "price": 441868
       },
       {
-       "date": "2027-05-10"
+       "date": "2027-05-10",
+       "price": 441868
       },
       {
-       "date": "2027-05-11"
+       "date": "2027-05-11",
+       "price": 441868
       },
       {
-       "date": "2027-05-12"
+       "date": "2027-05-12",
+       "price": 441868
       },
       {
-       "date": "2027-05-14"
+       "date": "2027-05-14",
+       "price": 441868
       },
       {
-       "date": "2027-05-17"
+       "date": "2027-05-17",
+       "price": 441868
       },
       {
-       "date": "2027-05-18"
+       "date": "2027-05-18",
+       "price": 441868
       },
       {
-       "date": "2027-05-19"
+       "date": "2027-05-19",
+       "price": 441868
       },
       {
-       "date": "2027-05-21"
+       "date": "2027-05-21",
+       "price": 441868
       },
       {
-       "date": "2027-05-23"
+       "date": "2027-05-23",
+       "price": 441868
       },
       {
-       "date": "2027-05-24"
+       "date": "2027-05-24",
+       "price": 441868
       },
       {
-       "date": "2027-05-25"
+       "date": "2027-05-25",
+       "price": 441868
       },
       {
-       "date": "2027-05-26"
+       "date": "2027-05-26",
+       "price": 441868
       },
       {
-       "date": "2027-05-28"
+       "date": "2027-05-28",
+       "price": 441868
       },
       {
-       "date": "2027-05-31"
+       "date": "2027-05-31",
+       "price": 441868
       },
       {
-       "date": "2027-06-01"
+       "date": "2027-06-01",
+       "price": 441868
       },
       {
-       "date": "2027-06-02"
+       "date": "2027-06-02",
+       "price": 441868
       },
       {
-       "date": "2027-06-04"
+       "date": "2027-06-04",
+       "price": 441868
       },
       {
-       "date": "2027-06-08"
+       "date": "2027-06-08",
+       "price": 441868
       },
       {
-       "date": "2027-06-10"
+       "date": "2027-06-10",
+       "price": 441868
       },
       {
-       "date": "2027-06-13"
+       "date": "2027-06-13",
+       "price": 441868
       },
       {
-       "date": "2027-06-16"
+       "date": "2027-06-16",
+       "price": 441868
       },
       {
-       "date": "2027-06-19"
+       "date": "2027-06-19",
+       "price": 441868
       },
       {
-       "date": "2027-06-21"
+       "date": "2027-06-21",
+       "price": 441868
       },
       {
-       "date": "2027-06-23"
+       "date": "2027-06-23",
+       "price": 441868
       },
       {
-       "date": "2027-06-26"
+       "date": "2027-06-26",
+       "price": 441868
       },
       {
-       "date": "2027-07-06"
+       "date": "2027-07-06",
+       "price": 441868
       },
       {
-       "date": "2027-07-13"
+       "date": "2027-07-13",
+       "price": 441868
       },
       {
-       "date": "2027-07-20"
+       "date": "2027-07-20",
+       "price": 441868
       },
       {
-       "date": "2027-07-27"
+       "date": "2027-07-27",
+       "price": 441868
       },
       {
-       "date": "2027-08-03"
+       "date": "2027-08-03",
+       "price": 441868
       },
       {
-       "date": "2027-08-10"
+       "date": "2027-08-10",
+       "price": 441868
       },
       {
-       "date": "2027-08-17"
+       "date": "2027-08-17",
+       "price": 441868
       },
       {
-       "date": "2027-09-07"
+       "date": "2027-09-07",
+       "price": 441868
       },
       {
-       "date": "2027-09-14"
+       "date": "2027-09-14",
+       "price": 441868
       },
       {
-       "date": "2027-09-21"
+       "date": "2027-09-21",
+       "price": 441868
       },
       {
-       "date": "2027-09-28"
+       "date": "2027-09-28",
+       "price": 441868
       },
       {
-       "date": "2027-10-05"
+       "date": "2027-10-05",
+       "price": 441868
       },
       {
-       "date": "2027-10-12"
+       "date": "2027-10-12",
+       "price": 441868
       },
       {
-       "date": "2027-10-19"
+       "date": "2027-10-19",
+       "price": 441868
       },
       {
-       "date": "2027-10-26"
+       "date": "2027-10-26",
+       "price": 441868
       },
       {
-       "date": "2027-11-02"
+       "date": "2027-11-02",
+       "price": 441868
       },
       {
-       "date": "2027-11-09"
+       "date": "2027-11-09",
+       "price": 441868
       },
       {
-       "date": "2027-11-16"
+       "date": "2027-11-16",
+       "price": 441868
       }
      ]
     }
@@ -12625,8 +13887,8 @@
    "title": "Best of Vietnam",
    "region": "vietnam",
    "regionLabel": "Vietnam",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 10,
    "days": 11,
    "route": [
@@ -12683,7 +13945,7 @@
     "Explore Cu Chi Tunnels, Vinh Trang, Mekong Delta",
     "Take home lasting memories of your wonderful Vietnam holiday"
    ],
-   "fromPrice": null,
+   "fromPrice": 179382,
    "firstDate": "2026-12-31",
    "lastDate": "2027-03-20",
    "months": [
@@ -12693,11 +13955,16 @@
     "2027-03"
    ],
    "photo": "/photos/fd/best-of-vietnam/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/best-of-vietnam/g1.jpg",
+    "/photos/fd/best-of-vietnam/g2.jpg",
+    "/photos/fd/best-of-vietnam/g3.jpg",
+    "/photos/fd/best-of-vietnam/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 179382,
      "hotels": [
       {
        "city": "Hanoi",
@@ -12968,58 +14235,76 @@
      ],
      "departures": [
       {
-       "date": "2026-12-31"
+       "date": "2026-12-31",
+       "price": 186882
       },
       {
-       "date": "2027-01-07"
+       "date": "2027-01-07",
+       "price": 182882
       },
       {
-       "date": "2027-01-09"
+       "date": "2027-01-09",
+       "price": 184882
       },
       {
-       "date": "2027-01-14"
+       "date": "2027-01-14",
+       "price": 183382
       },
       {
-       "date": "2027-01-21"
+       "date": "2027-01-21",
+       "price": 183382
       },
       {
-       "date": "2027-01-28"
+       "date": "2027-01-28",
+       "price": 183382
       },
       {
-       "date": "2027-02-04"
+       "date": "2027-02-04",
+       "price": 179382
       },
       {
-       "date": "2027-02-06"
+       "date": "2027-02-06",
+       "price": 179382
       },
       {
-       "date": "2027-02-11"
+       "date": "2027-02-11",
+       "price": 181882
       },
       {
-       "date": "2027-02-13"
+       "date": "2027-02-13",
+       "price": 181882
       },
       {
-       "date": "2027-02-18"
+       "date": "2027-02-18",
+       "price": 181882
       },
       {
-       "date": "2027-02-20"
+       "date": "2027-02-20",
+       "price": 181882
       },
       {
-       "date": "2027-02-25"
+       "date": "2027-02-25",
+       "price": 181882
       },
       {
-       "date": "2027-02-27"
+       "date": "2027-02-27",
+       "price": 181882
       },
       {
-       "date": "2027-03-04"
+       "date": "2027-03-04",
+       "price": 182382
       },
       {
-       "date": "2027-03-11"
+       "date": "2027-03-11",
+       "price": 182382
       },
       {
-       "date": "2027-03-18"
+       "date": "2027-03-18",
+       "price": 182382
       },
       {
-       "date": "2027-03-20"
+       "date": "2027-03-20",
+       "price": 182382
       }
      ]
     }
@@ -13030,8 +14315,8 @@
    "title": "Vietnam Grand Explorer: Saigon to Ha Long",
    "region": "vietnam",
    "regionLabel": "Vietnam",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 10,
    "days": 11,
    "route": [
@@ -13090,7 +14375,7 @@
     "Wake up on the emerald waters of Ha Long Bay on a cruise",
     "Saigon to Ha Long Bay, with the planning off your plate."
    ],
-   "fromPrice": null,
+   "fromPrice": 174874,
    "firstDate": "2027-01-01",
    "lastDate": "2027-03-26",
    "months": [
@@ -13099,11 +14384,16 @@
     "2027-03"
    ],
    "photo": "/photos/fd/vietnam-grand-explorer-saigon-to-ha-long/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/vietnam-grand-explorer-saigon-to-ha-long/g1.jpg",
+    "/photos/fd/vietnam-grand-explorer-saigon-to-ha-long/g2.jpg",
+    "/photos/fd/vietnam-grand-explorer-saigon-to-ha-long/g3.jpg",
+    "/photos/fd/vietnam-grand-explorer-saigon-to-ha-long/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 174874,
      "hotels": [
       {
        "city": "Ho Chi Minh City",
@@ -13362,64 +14652,84 @@
      ],
      "departures": [
       {
-       "date": "2027-01-01"
+       "date": "2027-01-01",
+       "price": 177574
       },
       {
-       "date": "2027-01-03"
+       "date": "2027-01-03",
+       "price": 177874
       },
       {
-       "date": "2027-01-08"
+       "date": "2027-01-08",
+       "price": 177874
       },
       {
-       "date": "2027-01-10"
+       "date": "2027-01-10",
+       "price": 177874
       },
       {
-       "date": "2027-01-15"
+       "date": "2027-01-15",
+       "price": 180874
       },
       {
-       "date": "2027-01-17"
+       "date": "2027-01-17",
+       "price": 177874
       },
       {
-       "date": "2027-01-22"
+       "date": "2027-01-22",
+       "price": 177874
       },
       {
-       "date": "2027-01-29"
+       "date": "2027-01-29",
+       "price": 180774
       },
       {
-       "date": "2027-01-31"
+       "date": "2027-01-31",
+       "price": 177874
       },
       {
-       "date": "2027-02-05"
+       "date": "2027-02-05",
+       "price": 174874
       },
       {
-       "date": "2027-02-12"
+       "date": "2027-02-12",
+       "price": 176374
       },
       {
-       "date": "2027-02-14"
+       "date": "2027-02-14",
+       "price": 176374
       },
       {
-       "date": "2027-02-19"
+       "date": "2027-02-19",
+       "price": 177874
       },
       {
-       "date": "2027-02-21"
+       "date": "2027-02-21",
+       "price": 175874
       },
       {
-       "date": "2027-02-28"
+       "date": "2027-02-28",
+       "price": 177374
       },
       {
-       "date": "2027-03-05"
+       "date": "2027-03-05",
+       "price": 176874
       },
       {
-       "date": "2027-03-12"
+       "date": "2027-03-12",
+       "price": 175874
       },
       {
-       "date": "2027-03-19"
+       "date": "2027-03-19",
+       "price": 175874
       },
       {
-       "date": "2027-03-21"
+       "date": "2027-03-21",
+       "price": 175874
       },
       {
-       "date": "2027-03-26"
+       "date": "2027-03-26",
+       "price": 178874
       }
      ]
     }
@@ -13430,8 +14740,8 @@
    "title": "Grand Nordics with Tromsø & Northern Lights",
    "region": "scandinavia",
    "regionLabel": "Scandinavia and Northern Lights",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 10,
    "days": 11,
    "route": [
@@ -13498,7 +14808,7 @@
     "Services of an experienced English/Hindi-speaking Tour Manager",
     "All driver and tour manager tips included"
    ],
-   "fromPrice": null,
+   "fromPrice": 505292,
    "firstDate": "2027-01-12",
    "lastDate": "2027-03-28",
    "months": [
@@ -13507,11 +14817,16 @@
     "2027-03"
    ],
    "photo": "/photos/fd/grand-nordics-with-tromso-and-northern-lights/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/grand-nordics-with-tromso-and-northern-lights/g1.jpg",
+    "/photos/fd/grand-nordics-with-tromso-and-northern-lights/g2.jpg",
+    "/photos/fd/grand-nordics-with-tromso-and-northern-lights/g3.jpg",
+    "/photos/fd/grand-nordics-with-tromso-and-northern-lights/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 505292,
      "hotels": [
       {
        "city": "Copenhagen",
@@ -13784,25 +15099,32 @@
      ],
      "departures": [
       {
-       "date": "2027-01-12"
+       "date": "2027-01-12",
+       "price": 505292
       },
       {
-       "date": "2027-02-22"
+       "date": "2027-02-22",
+       "price": 505292
       },
       {
-       "date": "2027-03-01"
+       "date": "2027-03-01",
+       "price": 505292
       },
       {
-       "date": "2027-03-08"
+       "date": "2027-03-08",
+       "price": 505292
       },
       {
-       "date": "2027-03-12"
+       "date": "2027-03-12",
+       "price": 505292
       },
       {
-       "date": "2027-03-22"
+       "date": "2027-03-22",
+       "price": 505292
       },
       {
-       "date": "2027-03-28"
+       "date": "2027-03-28",
+       "price": 505292
       }
      ]
     }
@@ -13813,8 +15135,8 @@
    "title": "Grand Scandinavia with Northern Lights",
    "region": "scandinavia",
    "regionLabel": "Scandinavia and Northern Lights",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 10,
    "days": 11,
    "route": [
@@ -13878,7 +15200,7 @@
     "Services of an experienced English/Hindi-speaking Tour Manager",
     "All driver and tour manager tips included"
    ],
-   "fromPrice": null,
+   "fromPrice": 447393,
    "firstDate": "2027-01-12",
    "lastDate": "2027-03-28",
    "months": [
@@ -13887,11 +15209,16 @@
     "2027-03"
    ],
    "photo": "/photos/fd/grand-scandinavia-with-northern-lights/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/grand-scandinavia-with-northern-lights/g1.jpg",
+    "/photos/fd/grand-scandinavia-with-northern-lights/g2.jpg",
+    "/photos/fd/grand-scandinavia-with-northern-lights/g3.jpg",
+    "/photos/fd/grand-scandinavia-with-northern-lights/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 447393,
      "hotels": [
       {
        "city": "Copenhagen",
@@ -14174,25 +15501,32 @@
      ],
      "departures": [
       {
-       "date": "2027-01-12"
+       "date": "2027-01-12",
+       "price": 447393
       },
       {
-       "date": "2027-02-22"
+       "date": "2027-02-22",
+       "price": 447393
       },
       {
-       "date": "2027-03-01"
+       "date": "2027-03-01",
+       "price": 447393
       },
       {
-       "date": "2027-03-08"
+       "date": "2027-03-08",
+       "price": 447393
       },
       {
-       "date": "2027-03-12"
+       "date": "2027-03-12",
+       "price": 447393
       },
       {
-       "date": "2027-03-22"
+       "date": "2027-03-22",
+       "price": 447393
       },
       {
-       "date": "2027-03-28"
+       "date": "2027-03-28",
+       "price": 447393
       }
      ]
     }
@@ -14203,8 +15537,8 @@
    "title": "Classical Scandinavia with Northern Lights",
    "region": "scandinavia",
    "regionLabel": "Scandinavia and Northern Lights",
-   "status": "draft",
-   "draftReason": "no markup set in the ERP",
+   "status": "live",
+   "draftReason": null,
    "nights": 8,
    "days": 9,
    "route": [
@@ -14262,7 +15596,7 @@
     "Services of an experienced English/Hindi-speaking Tour Manager",
     "All driver and tour manager tips included"
    ],
-   "fromPrice": null,
+   "fromPrice": 404494,
    "firstDate": "2027-01-14",
    "lastDate": "2027-03-30",
    "months": [
@@ -14271,11 +15605,16 @@
     "2027-03"
    ],
    "photo": "/photos/fd/classical-scandinavia-with-northern-lights/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/classical-scandinavia-with-northern-lights/g1.jpg",
+    "/photos/fd/classical-scandinavia-with-northern-lights/g2.jpg",
+    "/photos/fd/classical-scandinavia-with-northern-lights/g3.jpg",
+    "/photos/fd/classical-scandinavia-with-northern-lights/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
-     "fromPrice": null,
+     "fromPrice": 404494,
      "hotels": [
       {
        "city": "Oslo",
@@ -14523,25 +15862,32 @@
      ],
      "departures": [
       {
-       "date": "2027-01-14"
+       "date": "2027-01-14",
+       "price": 404494
       },
       {
-       "date": "2027-02-24"
+       "date": "2027-02-24",
+       "price": 404494
       },
       {
-       "date": "2027-03-03"
+       "date": "2027-03-03",
+       "price": 404494
       },
       {
-       "date": "2027-03-10"
+       "date": "2027-03-10",
+       "price": 404494
       },
       {
-       "date": "2027-03-14"
+       "date": "2027-03-14",
+       "price": 404494
       },
       {
-       "date": "2027-03-24"
+       "date": "2027-03-24",
+       "price": 404494
       },
       {
-       "date": "2027-03-30"
+       "date": "2027-03-30",
+       "price": 404494
       }
      ]
     }
