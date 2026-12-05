@@ -2,8 +2,9 @@
 
 export const announcements = [
   // Undated on purpose: the last line here named Diwali and a price deadline,
-  // and stayed up five weeks after both had passed.
-  'New: group tours with fixed dates. Flights from Mumbai included.',
+  // and stayed up five weeks after both had passed. No departure city either:
+  // most group tours fly from Mumbai, but not all of them.
+  'New: group tours with fixed dates and flights included.',
   'Office in Kolhapur. Walk in any day, 10 am to 7 pm.',
 ];
 
@@ -198,7 +199,9 @@ export const faqs = [
   },
   {
     q: 'Do trips start from Kolhapur?',
-    a: 'Trips are priced from the arrival airport (example: Srinagar for Kashmir). We book your flights from any airport: Kolhapur, Pune, Mumbai, Belgaum or Goa, whichever works best for you.',
+    // Group tours carry their own departure city (lib/fixed-departures.ts), so
+    // this names none: most fly from Mumbai, but not every one.
+    a: 'Custom trips are priced from the arrival airport (example: Srinagar for Kashmir). We book your flights from any airport: Kolhapur, Pune, Mumbai, Belgaum or Goa, whichever works best for you. Group tours are different: flights are included, from the city named on each tour, which is Mumbai for most of them.',
   },
   {
     q: 'Is my money safe?',

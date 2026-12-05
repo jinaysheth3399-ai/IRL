@@ -10,7 +10,9 @@
   --paper: #f3efe6;
   --paper-dim: #e8e2d2;
   --ink: #14130e;
-  --ink-soft: #6f6a58;
+  /* Small text on paper. #6f6a58 met 4.5:1 on flat paper but dipped to about
+     4.3:1 where the grain and the warm gradient darken it; this clears 5:1 there. */
+  --ink-soft: #615c4b;
   --lime: #a6d420;
   --lime-bright: #b8e832;
   --leaf: #4a7000;
@@ -46,14 +48,56 @@
   box-sizing: border-box;
 }
 
+/* Scroll padding keeps whatever the browser scrolls to (a focused link, an
+   anchor) clear of the sticky header, about 66px tall on desktop and 73px on
+   phones, with room for the focus ring. */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+/* And clear of the phone action bar at the bottom of the screen. */
+@media (max-width: 760px) {
+  html:has(.cta-bar) {
+    scroll-padding-bottom: calc(4.1rem + env(safe-area-inset-bottom) + 0.75rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ---- Skip link: the first Tab stop, hidden until it has focus ---- */
+
+.skip-link {
+  position: fixed;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 110;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transform: translateY(calc(-100% - 3rem));
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--leaf);
+}
+
+/* The skip link lands here. The page itself needs no ring. */
+#main:focus {
+  outline: none;
 }
 
 body {
@@ -102,6 +146,15 @@ textarea {
   outline: 3px solid var(--lime);
   outline-offset: 2px;
   border-radius: 2px;
+}
+
+/* Inside paper the ring is leaf (The Leaf Translation Rule): lime on paper is
+   about 1.5:1, too faint to find. A paper object that is itself the link keeps
+   lime, since its ring is drawn outside it, on night. */
+.note :focus-visible,
+.stub :focus-visible,
+.print :focus-visible {
+  outline-color: var(--leaf);
 }
 
 img {
@@ -472,6 +525,30 @@ a.print-link:hover .caption {
   color: var(--paper);
 }
 
+/* The same two buttons laid on a paper note. The primary action turns leaf, as
+   .btn-leaf is, and the ghost takes an ink outline: a paper-coloured one
+   vanishes into the paper behind it. */
+.note .btn-primary {
+  background: var(--leaf);
+  color: var(--paper);
+  box-shadow: 0 6px 18px rgba(74, 112, 0, 0.28);
+}
+
+.note .btn-primary:hover {
+  background: #3d5c00;
+  box-shadow: 0 10px 26px rgba(74, 112, 0, 0.36);
+}
+
+.note .btn-ghost {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px rgba(20, 19, 14, 0.55);
+}
+
+.note .btn-ghost:hover {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
 /* ---- Route chips (good-for tags) ---- */
 
 .tag {
@@ -572,10 +649,15 @@ a.print-link:hover .caption {
   padding-block: 0.75rem;
 }
 
+/* 44px tall, the house tap target, though the logo itself is 34px. The small
+   negative margin keeps the desktop bar the height it was: the link's box,
+   and so its tap area, stays 44px. */
 .brand {
   display: flex;
   align-items: center;
   gap: 0.7rem;
+  min-height: 44px;
+  margin-block: -2px;
   text-decoration: none;
   flex-shrink: 0;
 }
@@ -1061,12 +1143,6 @@ a.print-link:hover .caption {
   font-size: 0.98rem;
 }
 
-.site-footer h3 {
-  font-size: 1.05rem;
-  margin-bottom: 0.6rem;
-  color: var(--lime);
-}
-
 .site-footer a {
   color: var(--paper);
 }
@@ -1273,8 +1349,11 @@ a.print-link:hover .caption {
 
 /* ---- Now boarding chip ---- */
 
+/* Above the tape (z-index 3): on a narrow card the two meet, and the sticker
+   is stuck on top, never washed out under the tape. */
 .stamp {
   position: absolute;
+  z-index: 4;
   top: -0.85rem;
   right: 1rem;
   background: var(--lime);
@@ -1696,9 +1775,12 @@ details.fold[open] summary .chev {
   border-color: rgba(20, 19, 14, 0.7);
 }
 
+/* The leaf tint is laid over the field's own light fill, not over the darker
+   paper card behind it: there the leaf label fell to about 4.3:1. */
 .choice.is-on {
   border-color: var(--leaf);
-  background-color: rgba(74, 112, 0, 0.1);
+  background-color: #fdfbf4;
+  background-image: linear-gradient(rgba(74, 112, 0, 0.08), rgba(74, 112, 0, 0.08));
   color: var(--leaf);
 }
 
@@ -2493,4 +2575,80 @@ a.fd-date:focus-visible {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cloud);
+}
+
+/* ---- Page not found (app/not-found.tsx) ----
+   Night ground, the ticket voice for the error line, and the trip lists as a
+   short departure board in the drawer's grammar. */
+
+.nf {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.nf-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+  color: var(--lime);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nf h1 {
+  max-width: 16ch;
+}
+
+.nf-lead {
+  margin-top: 1rem;
+  color: var(--cloud);
+  font-size: 1.15rem;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.nf-sub {
+  margin-top: 2.75rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  letter-spacing: -0.01em;
+}
+
+.nf-routes {
+  display: flex;
+  flex-direction: column;
+  max-width: 30rem;
+  margin-top: 0.75rem;
+}
+
+.nf-routes a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 56px;
+  padding: 0.2rem 0.25rem;
+  color: var(--paper);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(207, 202, 186, 0.25);
+  transition: color 0.2s ease-out;
+}
+
+.nf-routes a:hover {
+  color: var(--lime);
+}
+
+.nf-route-code {
+  margin-left: auto;
+  color: var(--cloud);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
 }

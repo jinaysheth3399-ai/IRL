@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { TripCard, PlanTripButton } from '@/components/ui';
+import { TripCard, PlanTripButton, PhotoCreditLine } from '@/components/ui';
 import { worldTrips } from '@/lib/destinations';
 import { fare, PRICES_VALID_UNTIL_LABEL } from '@/lib/price';
+import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'International Tour Packages from Kolhapur',
   description:
     'Dubai, Bali, Thailand, Vietnam and more. Eight trips across the world, with full visa and flight help from our Kolhapur office. Get your exact price on WhatsApp.',
+  // Title and description fill in from the two above.
+  openGraph: pageOpenGraph('/world-trips/'),
 };
 
 /** The first sentence of a best-time note, without its full stop: "October to March". */
@@ -48,7 +51,7 @@ export default function WorldTripsPage() {
                   suits={d.goodFor.slice(0, 3)}
                 />
                 <PlanTripButton destination={d.name} className="trip-ask">
-                  Request price<span className="sr-only"> for {d.name}</span>
+                  Request Pricing<span className="sr-only"> for {d.name}</span>
                 </PlanTripButton>
               </div>
             ))}
@@ -56,6 +59,7 @@ export default function WorldTripsPage() {
           {worldTrips.some((d) => d.priceFrom) ? (
             <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
           ) : null}
+          <PhotoCreditLine />
         </div>
       </section>
 
@@ -67,7 +71,7 @@ export default function WorldTripsPage() {
             <p style={{ margin: '0.75rem auto 1.5rem' }}>Message us. We suggest the right trip for your group.</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem', justifyContent: 'center' }}>
               <PlanTripButton />
-              <Link className="btn btn-ghost" href="/india-trips/" style={{ color: 'var(--ink)' }}>
+              <Link className="btn btn-ghost" href="/india-trips/">
                 See India Trips
               </Link>
             </div>

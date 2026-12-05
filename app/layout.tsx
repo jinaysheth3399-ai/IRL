@@ -56,10 +56,15 @@ export const metadata: Metadata = {
   // './' resolves per page, so every route canonicalises to its own apex URL
   // (www 308s here; Vercel previews would otherwise index as duplicates).
   alternates: { canonical: './' },
+  // The default for any page that sets no openGraph of its own; pages that do
+  // set one go through pageOpenGraph (lib/seo.ts) with the same fields. The
+  // url resolves like the canonical: the home URL on the home page, and each
+  // page's own URL elsewhere, never every page claiming to be the home page.
   openGraph: {
     type: 'website',
     siteName: site.fullName,
     locale: 'en_IN',
+    url: './',
     images: ['/photos/hero.jpg'],
   },
   twitter: { card: 'summary_large_image' },
@@ -122,6 +127,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body>
+        {/* The first stop for a keyboard: past the announcement and the menu
+            straight to the page. Hidden until it has focus. */}
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         {/* In the initial server-rendered HTML, as structured-data guidance
             requires; escaped so nothing in the data can close the script tag. */}
         <script
@@ -145,7 +155,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteLoader />
         <AnnouncementBar />
         <Header />
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
         <VisitLayer />
         {GA_ID || ADS_ID ? (

@@ -116,7 +116,8 @@ export function WaButton({ message, children, className = 'btn btn-wa' }: { mess
  * Starts a trip enquiry. Sends the visitor to the form rather than straight to
  * WhatsApp, so the lead reaches the CRM as a complete record; the form still
  * hands off to WhatsApp on submit. Lime, not WhatsApp green: this is a brand
- * action, and only real WhatsApp actions wear the green.
+ * action, and only real WhatsApp actions wear the green. Inside a paper .note
+ * globals.css turns it leaf, as lime never lands on paper.
  */
 export function PlanTripButton({
   destination,
@@ -144,6 +145,14 @@ export function SectionHead({ title, lead }: { title: string; lead?: string }) {
       <div className="rule" aria-hidden="true" />
     </div>
   );
+}
+
+/** "6N 7D" as a screen reader should say it: "6 nights 7 days". */
+function spokenLength(durationShort: string): string {
+  const m = /^(\d+)\s*N\s*(\d+)\s*D$/i.exec(durationShort.trim());
+  if (!m) return durationShort;
+  const [, n, d] = m;
+  return `${n} night${n === '1' ? '' : 's'} ${d} day${d === '1' ? '' : 's'}`;
 }
 
 export function TripCard({
@@ -177,7 +186,7 @@ export function TripCard({
           season, who it suits) has to be spoken here or it reaches sighted
           visitors only. Never the price number alone. */}
       <span className="sr-only">
-        {name} trip details.{season ? ` Best time: ${season}.` : ''}
+        {name} trip details. {spokenLength(durationShort)}.{season ? ` Best time: ${season}.` : ''}
         {suitsLine ? ` Good for: ${suitsLine}.` : ''}
         {fare ? ` ${fare.spoken}` : ''}
       </span>
@@ -235,6 +244,18 @@ export function TripCard({
         </span>
       </span>
     </Link>
+  );
+}
+
+/**
+ * Under a trip grid: some trip photos are Wikimedia Commons images, credited
+ * by author and licence on /credits/.
+ */
+export function PhotoCreditLine() {
+  return (
+    <p className="photo-credit">
+      Some photos via Wikimedia Commons. <Link href="/credits/">See photo credits</Link>.
+    </p>
   );
 }
 

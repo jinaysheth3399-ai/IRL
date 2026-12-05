@@ -1,5 +1,7 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PhotoPrint, SectionHead, TripCard, PlanTripButton, IconCheck } from '@/components/ui';
+import { pageOpenGraph } from '@/lib/seo';
+import { PhotoPrint, SectionHead, TripCard, PlanTripButton, IconCheck, PhotoCreditLine } from '@/components/ui';
 import { indiaTrips, worldTrips } from '@/lib/destinations';
 import { trustStrip, howItWorksShort, seasons, whyTrust, guestReviews } from '@/lib/content';
 import { site } from '@/lib/site';
@@ -8,6 +10,12 @@ import { SeasonNow } from '@/components/season-now';
 import { GroupTourCard } from '@/components/fd';
 import { RatingStamp } from '@/components/rating';
 import { groupTours } from '@/lib/fixed-departures';
+
+// The home page keeps the layout's title and description; og:title and
+// og:description fill in from them.
+export const metadata: Metadata = {
+  openGraph: pageOpenGraph('/'),
+};
 
 // Four of each list on the home page, in the data's own order (no ranking is
 // implied); the full lists are one tap away.
@@ -114,6 +122,7 @@ export default function HomePage() {
           {[...homeIndia, ...homeWorld].some((d) => d.priceFrom) ? (
             <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
           ) : null}
+          <PhotoCreditLine />
         </div>
       </section>
 
@@ -203,7 +212,9 @@ export default function HomePage() {
               ))}
             </ul>
             <p style={{ marginTop: '1rem' }}>
-              <Link href="/why-us/">Read all seven reasons</Link>
+              <Link className="home-more-link" href="/why-us/">
+                Read all seven reasons
+              </Link>
             </p>
           </div>
           <PhotoPrint

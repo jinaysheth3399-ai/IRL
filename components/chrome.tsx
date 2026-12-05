@@ -54,7 +54,7 @@ export function Footer() {
             </p>
           </div>
           <div>
-            <h3>Visit us</h3>
+            <h2 className="footer-head">Visit us</h2>
             <p>{site.address}</p>
             <p>
               <a className="footer-link" href={site.google.profile} target="_blank" rel="noopener noreferrer">
@@ -62,7 +62,7 @@ export function Footer() {
               </a>
             </p>
             <p>{site.timings}</p>
-            <h3 className="footer-follow">Follow us</h3>
+            <h2 className="footer-head footer-follow">Follow us</h2>
             <p>
               <a className="footer-link" href={site.instagram} target="_blank" rel="noopener noreferrer">
                 {site.instagramHandle} on Instagram
@@ -70,7 +70,7 @@ export function Footer() {
             </p>
           </div>
           <nav aria-label="Footer">
-            <h3>Quick links</h3>
+            <h2 className="footer-head">Quick links</h2>
             <ul className="footer-links">
               {footerLinks.map((l) => (
                 <li key={l.href}>
