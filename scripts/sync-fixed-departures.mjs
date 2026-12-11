@@ -18,6 +18,10 @@
  *   - The supplier's market-price comparison and terms sections are dropped.
  *   - The ERP's own guard (findSupplierName) is run over the final output and
  *     the script refuses to write if anything still names a supplier.
+ *   - A tour an Admin hid from the team in the ERP is not published.
+ *   - A departure priced far out of line (a typo at the source, like a Rs 23
+ *     lakh Europe week) is left off and listed, never shown.
+ *   - A tour that leaves the site sends its address to its region's list.
  *
  * The database is opened read-only. Nothing is ever written to the ERP.
  */
@@ -34,6 +38,12 @@ const WITH_PHOTOS = !process.argv.includes('--no-photos');
 const MIN_MARKUP = 1000;
 /** A tour whose last open date is this close cannot be sold any more (visas, payment deadlines). */
 const MIN_DAYS_AHEAD = 30;
+/** Between the stops of a route: "2N Pattaya | 2N Bangkok" or "3N Phuket │ 2N Krabi". */
+const ROUTE_SPLIT = /\s*[│|]\s*/;
+/** A departure over this many times the usual price per night (all tours) is a source typo. */
+const ODD_PER_NIGHT = 3;
+/** Or over this many times its own plan's usual price, when the plan has 3 or more dates. */
+const ODD_IN_PLAN = 2;
 const GALLERY_MAX = 4;
 
 const erpRequire = createRequire(join(ERP, 'package.json'));
@@ -62,11 +72,17 @@ async function readErp() {
     // The ERP keeps the first supplier's tours in one row and the second's as
     // one row per tour (fixedTours.tour.<id>, since 5 Dec 2026). The older
     // single row (fixedTours.snapshot.2) is still read in case it comes back.
-    const res = await db.query('SELECT key, value FROM "Setting" WHERE key = ANY($1) OR key LIKE $2', [
+    const res = await db.query('SELECT key, value FROM "Setting" WHERE key = ANY($1) OR key LIKE $2 OR key LIKE $3', [
       ['fixedTours.snapshot', 'fixedTours.snapshot.2', 'fixedTours.quoteSettings'],
       'fixedTours.tour.%',
+      'fixedTours.hidden.%',
     ]);
-    const map = new Map(res.rows.map((r) => [r.key, JSON.parse(r.value)]));
+    // "Hide from team" in the ERP's Fixed Tours: one row per hidden tour
+    // (fixedTours.hidden.<id>, value a plain timestamp, not JSON). A tour the
+    // team may not sell is not shown to the public either.
+    const HIDDEN = 'fixedTours.hidden.';
+    const hidden = new Set(res.rows.filter((r) => r.key.startsWith(HIDDEN)).map((r) => r.key.slice(HIDDEN.length)));
+    const map = new Map(res.rows.filter((r) => !r.key.startsWith(HIDDEN)).map((r) => [r.key, JSON.parse(r.value)]));
     const first = map.get('fixedTours.snapshot');
     const perTour = [...map].filter(([k]) => k.startsWith('fixedTours.tour.')).map(([, v]) => v);
     const second = perTour.length
@@ -81,6 +97,7 @@ async function readErp() {
       tours: [...first.tours.filter((t) => t.supplier === '1'), ...secondTours],
       syncedAt: [first?.syncedAt, second?.syncedAt].filter(Boolean).sort()[0] ?? new Date().toISOString(),
       settings: map.get('fixedTours.quoteSettings') ?? { defaultMarkup: 0, tourMarkup: {} },
+      hidden,
     };
   } finally {
     await db.end();
@@ -272,6 +289,7 @@ const REGIONS = [
   { key: 'japan', label: 'Japan', test: /tokyo|osaka|kyoto|hiroshima/i },
   { key: 'bhutan', label: 'Bhutan', test: /thimphu|paro|punakha/i },
   { key: 'scandinavia', label: 'Scandinavia', test: /oslo|helsinki|copenhagen|stockholm|rovaniemi|tromso/i },
+  { key: 'egypt', label: 'Egypt', test: /egypt|cairo|giza|luxor|aswan/i },
   { key: 'europe', label: 'Europe', test: /./ },
 ];
 const regionOf = (text) => REGIONS.find((r) => r.test.test(text));
@@ -453,15 +471,26 @@ function buildTour(t, settings, today, cutoff) {
   // The supplier's title only provides a stable key. The name a visitor sees
   // comes from data/fixed-departures.config.json "names" (pattern
   // "Place: theme", nights never in the name), applied in the main loop.
-  const route = t.route.split('│').map((part) => {
+  // Stops are split by "│" on most tours and by a plain "|" on some (Pattaya Bangkok, Dec 2026).
+  const route = t.route.split(ROUTE_SPLIT).map((part) => {
     const m = /^\s*(\d+)N\s+(.+?)\s*$/.exec(part);
     return m ? { city: m[2], nights: Number(m[1]) } : { city: part.trim(), nights: 0 };
   });
   const nights = route.reduce((n, r) => n + r.nights, 0);
+  // A route that did not read cleanly must not reach a page as "2 nights in Pattaya | 2N Bangkok".
+  const titleNights = Number(/^(\d+)N\b/i.exec(t.title)?.[1] ?? 0);
+  if (route.some((r) => !r.nights) || (titleNights && titleNights !== nights)) {
+    return { skip: `route "${t.route}" reads as ${nights} nights${titleNights ? `, the title says ${titleNights}` : ''}; check how the stops are written` };
+  }
   const dayTag = (t.card?.tags ?? []).map((x) => /^(\d+)\s+days$/i.exec(x)).find(Boolean);
   const region = regionOf(`${t.title} ${t.route}`);
   const planNames = t.plans.map((p) => p.name);
   const plans = t.plans.map((p) => buildPlan(t, p, planNames, markup, today)).filter((p) => p.departures.some((d) => !d.soldOut));
+  // The supplier's tags can contradict its own fine print (the Egypt tours: "Visa
+  // Included" on the card, "Egypt entry visa charges" under Exclusions). The fine print wins.
+  const visaExcluded = plans.some((p) => p.excluded.some((x) => /\bvisa\b/i.test(x)));
+  const keepFeature = (f) => !(visaExcluded && /\bvisa\b/i.test(f));
+  for (const p of plans) p.features = p.features.filter(keepFeature);
   const prices = plans.map((p) => p.fromPrice).filter((p) => p != null);
   const airline = /-\s*(.+?)\s+flight/i.exec(t.card?.flight ?? '')?.[1] ?? null;
 
@@ -485,7 +514,7 @@ function buildTour(t, settings, today, cutoff) {
       flightsIncluded: plans.length
         ? plans.every((p) => p.features.some((f) => /flights?/i.test(f)))
         : (t.features ?? []).some((f) => /flights?/i.test(f)),
-      features: tourFeatures(plans, (t.features ?? []).map((f) => (/^flights$/i.test(f) ? 'Flights Included' : f))),
+      features: tourFeatures(plans, (t.features ?? []).map((f) => (/^flights$/i.test(f) ? 'Flights Included' : f)).filter(keepFeature)),
       group: t.card?.group ?? null,
       tourManager: (t.features ?? []).some((f) => /tour manager/i.test(f)) || (t.card?.tags ?? []).some((x) => /tour manager/i.test(x)),
       hotelsLine: t.card?.hotels ?? null,
@@ -539,6 +568,48 @@ async function attachPhotos(tour, urls) {
   }
 }
 
+// ---- prices that cannot be right -------------------------------------------
+
+const nightsOf = (t) => t.route.split(ROUTE_SPLIT).reduce((n, part) => n + Number(/^\s*(\d+)N\s/.exec(part)?.[1] ?? 0), 0);
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+/**
+ * Leaves off any open departure whose price is far out of line: several times
+ * the usual price per night across all tours, or twice its own plan's usual
+ * price. That is a typo at the source (Glimpses of Europe 2026 once came in at
+ * Rs 23 lakh a person, about 2.9 lakh a night against the usual 30,000), and a
+ * visitor from an ad must never see it. The ERP still shows it to the team.
+ */
+function dropOddPrices(list, today) {
+  const isOpen = (d) => d.date >= today && !d.soldOut && d.price != null;
+  const perNight = list.flatMap((t) => {
+    const n = nightsOf(t);
+    return n ? t.plans.flatMap((p) => p.departures.filter(isOpen).map((d) => d.price / n)) : [];
+  });
+  const usual = perNight.length ? median(perNight) : Infinity;
+  const notes = [];
+  const cleaned = list.map((t) => {
+    const n = nightsOf(t);
+    const plans = t.plans.map((p) => {
+      const open = p.departures.filter(isOpen).map((d) => d.price);
+      const planUsual = open.length >= 3 ? median(open) : null;
+      const departures = p.departures.filter((d) => {
+        if (!isOpen(d)) return true;
+        const odd = (n > 0 && d.price / n > usual * ODD_PER_NIGHT) || (planUsual != null && d.price > planUsual * ODD_IN_PLAN);
+        if (odd) notes.push(`${t.title}${p.name ? `, ${p.name}` : ''}, ${d.date}: about Rs ${Math.round(d.price / Math.max(n, 1) / 1000)}k a night, usual Rs ${Math.round(usual / 1000)}k`);
+        return !odd;
+      });
+      return { ...p, departures };
+    });
+    return { ...t, plans };
+  });
+  return { cleaned, notes };
+}
+
 // ---- main ------------------------------------------------------------------
 
 const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -546,7 +617,8 @@ const now = new Date();
 const today = ymd(now);
 const cutoff = ymd(new Date(now.getTime() + MIN_DAYS_AHEAD * 86400000));
 
-const { tours: source, syncedAt, settings } = await readErp();
+const { tours: erpTours, syncedAt, settings, hidden } = await readErp();
+const { cleaned: source, notes: oddPrices } = dropOddPrices(erpTours, today);
 const config = JSON.parse(readFileSync(join(ROOT, 'data/fixed-departures.config.json'), 'utf8'));
 const names = config.names ?? {};
 const tours = [];
@@ -557,15 +629,18 @@ const slugs = new Set();
 const labels = new Set();
 
 /** The place a new, not yet named tour is filed under until the owner names it. */
-const PLACE = { thailand: 'Thailand', vietnam: 'Vietnam', japan: 'Japan', bhutan: 'Bhutan', scandinavia: 'Scandinavia', europe: 'Europe' };
+const PLACE = { thailand: 'Thailand', vietnam: 'Vietnam', japan: 'Japan', bhutan: 'Bhutan', scandinavia: 'Scandinavia', egypt: 'Egypt', europe: 'Europe' };
 
 // The addresses each tour had before this sync, to redirect any that change.
 const previous = existsSync(join(ROOT, 'data/fixed-departures.json'))
   ? JSON.parse(readFileSync(join(ROOT, 'data/fixed-departures.json'), 'utf8')).tours ?? []
   : [];
-const previousSlug = new Map(previous.map((p) => [p.key ?? p.slug, p.slug]));
 
 for (const t of source) {
+  if (hidden.has(t.id)) {
+    skipped.push(`${t.title}: hidden from the team in the ERP`);
+    continue;
+  }
   const built = buildTour(t, settings, today, cutoff);
   if (built.skip) {
     skipped.push(`${t.title}: ${built.skip}`);
@@ -636,20 +711,34 @@ writeFileSync(
 {
   const file = join(ROOT, 'vercel.json');
   const vercel = JSON.parse(readFileSync(file, 'utf8'));
+  // A live tour whose address changed points at its new page for good. A live
+  // tour that left the site (dropped at the source, hidden, unpriced) points at
+  // its region's list, temporarily, so a browser doesn't remember it if the
+  // tour comes back (a page that exists again always wins, see below).
+  const liveByKey = new Map(tours.filter((t) => t.status === 'live').map((t) => [t.key, t.slug]));
+  const liveRegions = new Set(tours.filter((t) => t.status === 'live').map((t) => t.region));
   const moved = new Map();
-  for (const t of tours) {
-    const old = previousSlug.get(t.key);
-    if (old && old !== t.slug) moved.set(old, t.slug);
+  const gone = [];
+  for (const p of previous) {
+    if (p.status !== 'live') continue;
+    const slugNow = liveByKey.get(p.key ?? p.slug);
+    if (slugNow === p.slug) continue;
+    if (slugNow) moved.set(p.slug, { destination: `/group-tours/${slugNow}/`, permanent: true });
+    else {
+      // The region's list if it still has a tour, else the whole list.
+      const list = liveRegions.has(p.region) ? `/group-tours/?region=${p.region}` : '/group-tours/';
+      moved.set(p.slug, { destination: list, permanent: false });
+      gone.push(`${p.title}  /group-tours/${p.slug}/ now goes to ${list}`);
+    }
   }
   const redirects = (vercel.redirects ?? []).map((r) => {
-    const m = /^\/group-tours\/([^/]+)\/?$/.exec(r.destination);
-    if (!m || !moved.has(m[1])) return r;
-    return { ...r, destination: r.destination.replace(m[1], moved.get(m[1])) };
+    const m = /^\/group-tours\/([^/?]+)\/?$/.exec(r.destination);
+    return m && moved.has(m[1]) ? { ...r, ...moved.get(m[1]) } : r;
   });
   for (const [from, to] of moved) {
     for (const tail of ['', '/']) {
       const source = `/group-tours/${from}${tail}`;
-      if (!redirects.some((r) => r.source === source)) redirects.push({ source, destination: `/group-tours/${to}/`, permanent: true });
+      if (!redirects.some((r) => r.source === source)) redirects.push({ source, ...to });
     }
   }
   // A redirect must never shadow a page that exists now.
@@ -660,6 +749,10 @@ writeFileSync(
   });
   writeFileSync(file, JSON.stringify(vercel, null, 2) + '\n');
   if (moved.size) console.log(`\nREDIRECTED ${moved.size} old addresses in vercel.json.`);
+  if (gone.length) {
+    console.log(`\nLEFT THE SITE since the last sync (${gone.length})`);
+    for (const g of gone) console.log(`  ${g}`);
+  }
 }
 
 const rupees = (n) => (n == null ? 'no price' : 'Rs ' + n.toLocaleString('en-IN'));
@@ -674,6 +767,10 @@ if (starsDropped.length) {
 if (unnamed.length) {
   console.log(`\nNEEDS A NAME in data/fixed-departures.config.json (${unnamed.length})`);
   for (const u of unnamed) console.log(`  ${u}`);
+}
+if (oddPrices.length) {
+  console.log(`\nPRICE LOOKS WRONG, date left off the site (${oddPrices.length})`);
+  for (const s of oddPrices) console.log(`  ${s}`);
 }
 console.log(`\nSKIPPED (${skipped.length})`);
 for (const s of skipped) console.log(`  ${s}`);

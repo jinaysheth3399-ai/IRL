@@ -34,8 +34,15 @@
     "amazing-bhutan": "Bhutan: Highlights",
     "wonders-of-uk-and-scotland": "UK: England & Scotland",
     "swiss-paris-at-a-glance": "Europe: Switzerland & Paris",
-    "italy-swiss-paris-with-austria": "Europe: Rome to Paris via Austria"
+    "italy-swiss-paris-with-austria": "Europe: Rome to Paris via Austria",
+    "glimpses-of-egypt-deluxe": "Egypt: Cairo & the Pyramids",
+    "glimpses-of-egypt-premium": "Egypt: Cairo & the Pyramids Premium",
+    "4n-pattaya-bangkok": "Pattaya & Bangkok: Beach & City Break",
+    "5n-pattaya-bangkok": "Pattaya & Bangkok: Beach & City Break"
   },
   "forceLive": [],
-  "hold": []
+  "hold": [
+    "glimpses-of-egypt-deluxe",
+    "glimpses-of-egypt-premium"
+  ]
 }

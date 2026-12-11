@@ -73,13 +73,13 @@
     },
     {
       "source": "/group-tours/japan-hanami-tour-cherry-blossom-early-bloom",
-      "destination": "/group-tours/japan-early-cherry-blossom-6-nights/",
-      "permanent": true
+      "destination": "/group-tours/?region=japan",
+      "permanent": false
     },
     {
       "source": "/group-tours/japan-hanami-tour-cherry-blossom-early-bloom/",
-      "destination": "/group-tours/japan-early-cherry-blossom-6-nights/",
-      "permanent": true
+      "destination": "/group-tours/?region=japan",
+      "permanent": false
     },
     {
       "source": "/group-tours/japan-alpine-route-and-ashikaga",
@@ -310,6 +310,16 @@
       "source": "/group-tours/classical-scandinavia-with-northern-lights/",
       "destination": "/group-tours/scandinavia-northern-lights-classic-8-nights/",
       "permanent": true
+    },
+    {
+      "source": "/group-tours/japan-early-cherry-blossom-6-nights",
+      "destination": "/group-tours/?region=japan",
+      "permanent": false
+    },
+    {
+      "source": "/group-tours/japan-early-cherry-blossom-6-nights/",
+      "destination": "/group-tours/?region=japan",
+      "permanent": false
     }
   ]
 }
