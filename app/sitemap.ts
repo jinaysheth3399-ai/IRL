@@ -29,7 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...destinations.map((d) => ({ ...page(`/trips/${d.slug}/`, 0.8), lastModified: tripPagesChangedOn })),
     // Live group tours only: a draft has no page, so it has no entry.
     ...(groupTours.length ? [page('/group-tours/', 0.9)] : []),
-    // Region guides (/group-tours/japan/) are rebuilt from the same sync.
+    // Region guides (/group-tours/japan/) and the Kolhapur page are rebuilt from the same sync.
+    ...(groupTours.length ? [{ ...page('/group-tours-from-kolhapur/', 0.85), lastModified: fdBuiltOn }] : []),
     ...fdGuides.map((g) => ({ ...page(`/group-tours/${g.key}/`, 0.85), lastModified: fdBuiltOn, changeFrequency: 'weekly' as const })),
     // Their dates and prices really do change with each sync, so they carry
     // the date of the last one. The utility pages below claim no date.

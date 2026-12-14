@@ -1256,3 +1256,52 @@ details.fd-alldates[open] .fd-alldates-less {
   color: var(--lime);
   font-weight: 600;
 }
+
+/* ==== /group-tours-from-kolhapur/ ==== */
+
+/* Four steps as ticket stubs, hand-placed (inline rotation per step). */
+.kop-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 1.25rem 1.5rem;
+}
+
+.kop-steps > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0;
+}
+
+.kop-step-title {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.kop-step-text {
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.kop-facts {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.kop-facts dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.05rem;
+}
+
+.kop-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--lime);
+  font-weight: 700;
+}

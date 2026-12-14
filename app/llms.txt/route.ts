@@ -64,6 +64,7 @@ export function GET() {
           '## Group tours with fixed dates',
           '',
           `- [All group tours](${siteUrl}/group-tours/): fixed departure dates with flights, hotels and sightseeing arranged. Prices and seats change often and are confirmed on WhatsApp.`,
+          `- [Group tours from Kolhapur](${siteUrl}/group-tours-from-kolhapur/): how families in Kolhapur join the group tours. Flights are from Mumbai unless a tour says otherwise, and IRL can arrange travel from Kolhapur to the airport.`,
           ...fdGuides.map(
             (g) =>
               `- [${g.heading}](${siteUrl}/group-tours/${g.key}/): ${g.tours.length} ${g.tours.length === 1 ? 'tour' : 'tours'} compared side by side (nights, dates, meals, what is included), departures ${monthName(g.firstDate.slice(0, 7))} to ${monthName(g.lastDate.slice(0, 7))}.`,

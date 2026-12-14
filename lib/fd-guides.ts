@@ -132,7 +132,7 @@ export function mealsLine(t: FdTour): string | null {
  * True when a plan's meals line itself promises Indian meals. One Indian lunch
  * inside an island tour ("Coral Island Tour with Indian Lunch") does not count.
  */
-const hasIndianMeals = (t: FdTour) =>
+export const hasIndianMeals = (t: FdTour) =>
   t.plans.some((p) => includedItems(p).some((i) => /indian/i.test(i) && MEAL.test(i) && MEAL_LINE.test(i)));
 const hasJainChoice = (t: FdTour) => t.plans.some((p) => includedItems(p).some((i) => /jain/i.test(i)));
 /** The supplier's own caveat on the Jain choice ("Jain Food where available"), kept when they say it. */

@@ -228,6 +228,9 @@ export function RegionGuide({ guide: g }: { guide: FdGuide }) {
               </div>
             ))}
           </div>
+          <p className="fd-region-guide" style={{ marginTop: '1.5rem' }}>
+            <Link href="/group-tours-from-kolhapur/">Joining from Kolhapur? See how it works</Link>
+          </p>
         </div>
       </section>
 

@@ -151,6 +151,9 @@ export default function GroupToursPage() {
                 </li>
               ))}
             </ul>
+            <p className="fd-region-guide" style={{ marginTop: '1rem' }}>
+              <Link href="/group-tours-from-kolhapur/">Booking from Kolhapur? See how joining works</Link>
+            </p>
           </div>
           <div className="note" style={{ textAlign: 'center', padding: '2.25rem 1.75rem' }}>
             <i className="tape" aria-hidden="true" />
