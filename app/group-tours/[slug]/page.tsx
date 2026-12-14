@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PhotoPrint, SectionHead, WaButton, IconCheck, IconMinus, IconChevron } from '@/components/ui';
 import { GroupTourCard } from '@/components/fd';
+import { RegionGuide, guideMetadata } from '@/components/fd-guide';
 import { PlanSwitch } from '@/components/fd-plans';
 import {
   byMonth,
@@ -21,6 +22,7 @@ import {
   type FdPlan,
   type FdTour,
 } from '@/lib/fixed-departures';
+import { fdGuides, getFdGuide } from '@/lib/fd-guides';
 import { pageOpenGraph } from '@/lib/seo';
 import { siteUrl, site } from '@/lib/site';
 
@@ -29,14 +31,18 @@ const BACKSLASH = String.fromCharCode(92);
 
 // Only live tours get a page. A draft (no markup in the ERP yet) is in the
 // data but is never built, so its URL does not exist until it is published.
+// The same route serves the region guides (/group-tours/japan/): a tour slug
+// always carries its nights, so the two never collide (lib/fd-guides.ts checks).
 export function generateStaticParams() {
-  return groupTours.map((t) => ({ slug: t.slug }));
+  return [...groupTours.map((t) => ({ slug: t.slug })), ...fdGuides.map((g) => ({ slug: g.key }))];
 }
 
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const guide = getFdGuide(slug);
+  if (guide) return guideMetadata(guide);
   const t = getGroupTour(slug);
   if (!t) return {};
   const title = `${t.title} Group Tour | ${t.nights} Nights from ${t.from} | IRL`;
@@ -313,6 +319,8 @@ function PlanCard({ tour, plan, multi }: { tour: FdTour; plan: FdPlan; multi: bo
 
 export default async function GroupTourPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const guide = getFdGuide(slug);
+  if (guide) return <RegionGuide guide={guide} />;
   const t = getGroupTour(slug);
   if (!t) notFound();
 
@@ -383,7 +391,7 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
               {/* The slash travels with the item after it, so a wrap never leaves it dangling. */}
               <span className="fd-kicker-step">
                 <span aria-hidden="true">/</span>
-                <Link href={`/group-tours/?region=${t.region}`}>{t.regionLabel}</Link>
+                <Link href={`/group-tours/${t.region}/`}>{t.regionLabel}</Link>
               </span>
             </nav>
             <h1

@@ -1084,3 +1084,175 @@ details.fd-alldates[open] .fd-alldates-less {
     padding-inline: 0.4rem;
   }
 }
+
+/* ==== Region guide: /group-tours/<region>/ (components/fd-guide.tsx) ==== */
+
+/* The one fare numeral on the page, sat under the answer like the tour page's. */
+.fd-guide-fare {
+  margin-top: 1.5rem;
+  width: fit-content;
+  max-width: 100%;
+  transform: rotate(-0.6deg);
+}
+
+.fd-guide-sec {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* Factual one-liners above the table: lowest price, shortest, longest, soonest. */
+.fd-guide-picks {
+  margin-bottom: 1.5rem;
+  max-width: 62rem;
+}
+
+.fd-guide-picks li {
+  padding-block: 0.3rem;
+}
+
+/* The comparison sits on paper and never tilts: it can run 15 rows. */
+.fd-cmp-note {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.fd-cmp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.fd-cmp thead th {
+  font-family: var(--font-hand), monospace;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  text-align: left;
+  padding: 0 1rem 0.65rem 0;
+  border-bottom: 1px dashed rgba(20, 19, 14, 0.32);
+}
+
+.fd-cmp tbody th,
+.fd-cmp td {
+  padding: 0.9rem 1rem 0.9rem 0;
+  border-bottom: 1px dashed rgba(20, 19, 14, 0.22);
+  vertical-align: top;
+  text-align: left;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.fd-cmp tbody tr:last-child th,
+.fd-cmp tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.fd-cmp tbody th a {
+  color: var(--leaf);
+  font-weight: 700;
+}
+
+.fd-cmp-sub {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.fd-cmp td[data-label='Nights'] {
+  white-space: nowrap;
+}
+
+.fd-cmp td.fd-cmp-num {
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* On phones each tour becomes a short block, the column name before each value. */
+@media (max-width: 760px) {
+  .fd-cmp thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .fd-cmp,
+  .fd-cmp tbody,
+  .fd-cmp tr,
+  .fd-cmp tbody th,
+  .fd-cmp td {
+    display: block;
+    width: 100%;
+  }
+
+  .fd-cmp tr {
+    padding-block: 0.9rem;
+    border-bottom: 1px dashed rgba(20, 19, 14, 0.22);
+  }
+
+  .fd-cmp tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .fd-cmp tbody th,
+  .fd-cmp td {
+    border-bottom: 0;
+    padding: 0.15rem 0;
+  }
+
+  .fd-cmp tbody th {
+    padding-bottom: 0.4rem;
+  }
+
+  .fd-cmp td::before {
+    content: attr(data-label) ': ';
+    font-family: var(--font-hand), monospace;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--leaf);
+  }
+
+  .fd-cmp td .fd-cmp-sub {
+    display: inline;
+    margin-left: 0.4rem;
+  }
+}
+
+/* Questions and answers, read straight down; the answers are whole sentences. */
+.fd-faq-note {
+  max-width: 56rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.fd-faq + .fd-faq {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed rgba(20, 19, 14, 0.25);
+}
+
+.fd-faq h3 {
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+}
+
+.fd-faq p {
+  margin-top: 0.4rem;
+  max-width: 68ch;
+}
+
+/* The link from each region on /group-tours/ to its guide. */
+.fd-region-guide {
+  margin: -0.75rem 0 1.25rem;
+  font-size: 0.95rem;
+}
+
+.fd-region-guide a {
+  color: var(--lime);
+  font-weight: 600;
+}

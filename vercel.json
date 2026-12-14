@@ -73,12 +73,12 @@
     },
     {
       "source": "/group-tours/japan-hanami-tour-cherry-blossom-early-bloom",
-      "destination": "/group-tours/?region=japan",
+      "destination": "/group-tours/japan/",
       "permanent": false
     },
     {
       "source": "/group-tours/japan-hanami-tour-cherry-blossom-early-bloom/",
-      "destination": "/group-tours/?region=japan",
+      "destination": "/group-tours/japan/",
       "permanent": false
     },
     {
@@ -313,12 +313,12 @@
     },
     {
       "source": "/group-tours/japan-early-cherry-blossom-6-nights",
-      "destination": "/group-tours/?region=japan",
+      "destination": "/group-tours/japan/",
       "permanent": false
     },
     {
       "source": "/group-tours/japan-early-cherry-blossom-6-nights/",
-      "destination": "/group-tours/?region=japan",
+      "destination": "/group-tours/japan/",
       "permanent": false
     }
   ]

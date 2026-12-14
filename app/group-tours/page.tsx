@@ -113,6 +113,12 @@ export default function GroupToursPage() {
           <div className="container">
             <h2 className="hand fd-region">{r.label}</h2>
             {r.tours.some((t) => t.fromPrice != null) ? <p className="fd-region-terms">{regionTerms(r.tours)}</p> : null}
+            <p className="fd-region-guide">
+              <Link href={`/group-tours/${r.key}/`}>
+                {r.tours.length > 1 ? `Compare the ${r.tours.length} ${r.label} tours` : `More about the ${r.label} tour`}: dates, meals and
+                prices
+              </Link>
+            </p>
             <div className="grid-cards fd-grid">
               {r.tours.map((t) => (
                 <GroupTourCard key={t.slug} tour={t} filterable />

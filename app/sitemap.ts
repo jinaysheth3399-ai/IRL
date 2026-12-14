@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { destinations } from '@/lib/destinations';
 import { groupTours, fdBuiltOn } from '@/lib/fixed-departures';
+import { fdGuides } from '@/lib/fd-guides';
 import { siteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -28,6 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...destinations.map((d) => ({ ...page(`/trips/${d.slug}/`, 0.8), lastModified: tripPagesChangedOn })),
     // Live group tours only: a draft has no page, so it has no entry.
     ...(groupTours.length ? [page('/group-tours/', 0.9)] : []),
+    // Region guides (/group-tours/japan/) are rebuilt from the same sync.
+    ...fdGuides.map((g) => ({ ...page(`/group-tours/${g.key}/`, 0.85), lastModified: fdBuiltOn, changeFrequency: 'weekly' as const })),
     // Their dates and prices really do change with each sync, so they carry
     // the date of the last one. The utility pages below claim no date.
     ...groupTours.map((t) => ({ ...page(`/group-tours/${t.slug}/`, 0.8), lastModified: fdBuiltOn, changeFrequency: 'weekly' as const })),

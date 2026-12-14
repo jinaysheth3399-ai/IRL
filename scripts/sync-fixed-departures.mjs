@@ -713,10 +713,14 @@ writeFileSync(
   const vercel = JSON.parse(readFileSync(file, 'utf8'));
   // A live tour whose address changed points at its new page for good. A live
   // tour that left the site (dropped at the source, hidden, unpriced) points at
-  // its region's list, temporarily, so a browser doesn't remember it if the
-  // tour comes back (a page that exists again always wins, see below).
+  // its region's guide (/group-tours/japan/), temporarily, so a browser doesn't
+  // remember it if the tour comes back (a page that exists again always wins,
+  // see below). A region with no live tour has no guide, so it falls back to
+  // the whole list.
   const liveByKey = new Map(tours.filter((t) => t.status === 'live').map((t) => [t.key, t.slug]));
   const liveRegions = new Set(tours.filter((t) => t.status === 'live').map((t) => t.region));
+  const allRegions = new Set([...tours, ...previous].map((t) => t.region));
+  const regionPage = (region) => (liveRegions.has(region) ? `/group-tours/${region}/` : '/group-tours/');
   const moved = new Map();
   const gone = [];
   for (const p of previous) {
@@ -725,15 +729,20 @@ writeFileSync(
     if (slugNow === p.slug) continue;
     if (slugNow) moved.set(p.slug, { destination: `/group-tours/${slugNow}/`, permanent: true });
     else {
-      // The region's list if it still has a tour, else the whole list.
-      const list = liveRegions.has(p.region) ? `/group-tours/?region=${p.region}` : '/group-tours/';
+      const list = regionPage(p.region);
       moved.set(p.slug, { destination: list, permanent: false });
       gone.push(`${p.title}  /group-tours/${p.slug}/ now goes to ${list}`);
     }
   }
   const redirects = (vercel.redirects ?? []).map((r) => {
     const m = /^\/group-tours\/([^/?]+)\/?$/.exec(r.destination);
-    return m && moved.has(m[1]) ? { ...r, ...moved.get(m[1]) } : r;
+    if (m && moved.has(m[1])) return { ...r, ...moved.get(m[1]) };
+    // Older redirects to the ?region= filter, or to a guide whose region has no
+    // tour left, go to the region's guide or the whole list.
+    const q = /^\/group-tours\/\?region=([^&/]+)$/.exec(r.destination);
+    if (q) return { ...r, destination: regionPage(q[1]) };
+    if (m && allRegions.has(m[1]) && !liveRegions.has(m[1])) return { ...r, destination: '/group-tours/' };
+    return r;
   });
   for (const [from, to] of moved) {
     for (const tail of ['', '/']) {
@@ -741,11 +750,11 @@ writeFileSync(
       if (!redirects.some((r) => r.source === source)) redirects.push({ source, ...to });
     }
   }
-  // A redirect must never shadow a page that exists now.
+  // A redirect must never shadow a page that exists now: a tour or a region guide.
   const liveSlugs = new Set(tours.filter((t) => t.status === 'live').map((t) => t.slug));
   vercel.redirects = redirects.filter((r) => {
     const m = /^\/group-tours\/([^/]+)\/?$/.exec(r.source);
-    return !m || !liveSlugs.has(m[1]);
+    return !m || (!liveSlugs.has(m[1]) && !liveRegions.has(m[1]));
   });
   writeFileSync(file, JSON.stringify(vercel, null, 2) + '\n');
   if (moved.size) console.log(`\nREDIRECTED ${moved.size} old addresses in vercel.json.`);

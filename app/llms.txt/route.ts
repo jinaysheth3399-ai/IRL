@@ -1,6 +1,7 @@
 import { destinations } from '@/lib/destinations';
 import { founder } from '@/lib/content';
-import { groupTours, routeLine, seasonLabel } from '@/lib/fixed-departures';
+import { groupTours, monthName, routeLine, seasonLabel } from '@/lib/fixed-departures';
+import { fdGuides } from '@/lib/fd-guides';
 import { site, siteUrl } from '@/lib/site';
 
 // Rendered once at build, like robots.txt and sitemap.xml, so it always lists
@@ -63,6 +64,10 @@ export function GET() {
           '## Group tours with fixed dates',
           '',
           `- [All group tours](${siteUrl}/group-tours/): fixed departure dates with flights, hotels and sightseeing arranged. Prices and seats change often and are confirmed on WhatsApp.`,
+          ...fdGuides.map(
+            (g) =>
+              `- [${g.heading}](${siteUrl}/group-tours/${g.key}/): ${g.tours.length} ${g.tours.length === 1 ? 'tour' : 'tours'} compared side by side (nights, dates, meals, what is included), departures ${monthName(g.firstDate.slice(0, 7))} to ${monthName(g.lastDate.slice(0, 7))}.`,
+          ),
           ...groupTours.map(
             (t) =>
               `- [${t.title}](${siteUrl}/group-tours/${t.slug}/): ${t.nights} nights, ${routeLine(t)}. Departures ${seasonLabel(t)}${t.flightsIncluded ? `, flights from ${t.from} included` : ''}.`,
