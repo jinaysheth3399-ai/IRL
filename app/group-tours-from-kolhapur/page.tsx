@@ -141,9 +141,13 @@ faqs.push(
 );
 
 const title = `Group Tours from Kolhapur: ${andList([...guides.slice(0, 3).map((g) => g.topic), 'More'])} | IRL`;
-const description = `Book group tours in Kolhapur: ${total} fixed-date ${years} tours (${regionList})${
-  fromMumbai ? ', flying from Mumbai' : ''
-}${cheapest ? `, from Rs ${rupees(cheapest.fromPrice!)} per person` : ''}. We can arrange your travel from Kolhapur to the airport.`;
+// Under the ~160 characters Google shows; the full region list is in the page.
+const description = `${total} group ${plural(total, 'tour')} you can book in Kolhapur: ${andList([
+  ...guides.slice(0, 3).map((g) => g.topic),
+  'more',
+])} on fixed ${years} dates${cheapest ? `, from Rs ${rupees(cheapest.fromPrice!)} per person` : ''}.${
+  fromMumbai ? ' Flights from Mumbai.' : ''
+}`;
 
 export const metadata: Metadata = {
   title: { absolute: title },

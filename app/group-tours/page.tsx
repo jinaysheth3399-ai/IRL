@@ -34,7 +34,7 @@ const title = 'Group Tours with Fixed Dates from Mumbai';
 // Not every plan includes sightseeing (the Phuket Combo plan is flights and
 // hotels only), so the summary promises only what every tour has.
 const description =
-  'Fixed departure group tours booked from Kolhapur: Thailand, Japan, Europe and more. Flights and hotels set, most from Mumbai. Pick a date and we hold your seats.';
+  'Group tours with fixed dates, booked from Kolhapur: Thailand, Japan, Europe and more. Flights and hotels set, most from Mumbai. Pick a date, we hold your seats.';
 
 export const metadata: Metadata = {
   title,

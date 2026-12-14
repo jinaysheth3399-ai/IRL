@@ -308,13 +308,14 @@ function buildGuide(key: string, label: string, tours: FdTour[]): FdGuide {
     });
   }
 
-  const description = [
-    `${n} ${topic} group ${plural(n, 'tour')}${from ? ` from ${from}` : ''} with fixed ${years} dates`,
-    cheapest
-      ? `, from Rs ${rupees(cheapest.fromPrice!)} per person on twin sharing${withFlights.length === n ? ' with flights' : ''}`
-      : '',
-    '. Compare dates, meals and what is included. Booked from Kolhapur.',
+  // Under the ~160 characters Google shows: the Kolhapur line goes first if it has to.
+  const descriptionCore = [
+    `${n} ${topic} group ${plural(n, 'tour')}${from ? ` from ${from}` : ''}, fixed ${years} dates`,
+    cheapest ? `, from Rs ${rupees(cheapest.fromPrice!)} per person${withFlights.length === n ? ' with flights' : ''}` : '',
+    '. Compare dates, meals and inclusions.',
   ].join('');
+  const description =
+    `${descriptionCore} Booked from Kolhapur.`.length <= 158 ? `${descriptionCore} Booked from Kolhapur.` : descriptionCore;
 
   return {
     key,

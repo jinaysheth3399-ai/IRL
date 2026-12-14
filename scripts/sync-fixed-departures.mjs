@@ -555,9 +555,12 @@ async function attachPhotos(tour, urls) {
   const unique = [...new Set(urls)];
   if (unique[0] && (await savePhoto(unique[0], join(dir, 'cover.jpg'), 1600))) {
     tour.photo = `${web}/cover.jpg`;
-    // The small copy the tour cards load on phones.
+    // The smaller copies: 640px for the tour cards, 1080px for photos on phones
+    // (components/ui.tsx photoSrcSet expects both beside every cover).
     const small = join(dir, 'cover-640.jpg');
     if (!existsSync(small)) await webRequire('sharp')(join(dir, 'cover.jpg')).resize({ width: 640 }).jpeg({ quality: 70, mozjpeg: true }).toFile(small);
+    const mid = join(dir, 'cover-1080.jpg');
+    if (!existsSync(mid)) await webRequire('sharp')(join(dir, 'cover.jpg')).resize({ width: 1080 }).jpeg({ quality: 72, mozjpeg: true }).toFile(mid);
   }
   // Drafts are not built, so they only need their cover until they go live.
   if (tour.status !== 'live') return;

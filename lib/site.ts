@@ -10,7 +10,9 @@ export const site = {
   name: 'IRL',
   fullName: 'In Real Life',
   tagline: 'We plan. You travel.',
-  subline: 'Holiday packages from Kolhapur to all of India and the world. Tell us where, when and who is coming. We build your trip.',
+  // The home page's first words under the h1: says plainly what IRL is, in the
+  // words people search (seo/keyword-map.csv: "travel agency in Kolhapur").
+  subline: 'A travel agency in Kolhapur for holidays across India and the world. Tell us where, when and who is coming. We build your trip.',
   city: 'Kolhapur',
 
   // Real number, owner-confirmed 2026-08-15.

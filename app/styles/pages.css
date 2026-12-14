@@ -101,7 +101,14 @@
    On phones the order is facts (call and WhatsApp first), form, then map. */
 .contact-title {
   max-width: 22ch;
+  margin-bottom: 0.6rem;
+}
+
+/* The old h1, now the line under it. */
+.contact-lead {
   margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-size: 1.2rem;
+  color: var(--cloud);
 }
 
 .contact-grid {
@@ -396,4 +403,39 @@
 
 .credits-other {
   margin-top: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+/* ---- Openings under an h1 (FAQ, Why IRL, How it works, About) ---- */
+.page-lead {
+  max-width: 68ch;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--cloud);
+}
+
+/* A brand line riding above an h1 in the ticket voice (About, How it works). */
+.page-kicker {
+  color: var(--lime);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.about-what {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* A link on paper: leaf, never lime (The Leaf Translation Rule), with a full tap height. */
+.note-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--leaf);
+  font-weight: 700;
+  text-decoration-color: rgba(74, 112, 0, 0.5);
 }

@@ -18,8 +18,9 @@ const founderJsonLd = {
 };
 
 export const metadata: Metadata = {
-  title: { absolute: 'About IRL | We are In Real Life' },
-  description: 'IRL is a Kolhapur travel company. Walk into our office, have a cup of tea, and plan your trip face to face.',
+  title: { absolute: 'About IRL | Local Travel Agency in Kolhapur' },
+  description:
+    'In Real Life (IRL) is a travel agency in Kolhapur for custom holidays across India and abroad, and group tours with fixed dates. Walk in and plan face to face.',
   openGraph: pageOpenGraph('/about/'),
 };
 
@@ -33,8 +34,13 @@ export default function AboutPage() {
       {/* Our story, in plain words */}
       <section className="section" style={{ paddingTop: 'clamp(2.5rem, 6vw, 4.5rem)' }}>
         <div className="container">
-          <h1 style={{ marginBottom: '1.25rem' }}>We are IRL. In Real Life.</h1>
+          <p className="hand page-kicker">We are IRL. In Real Life.</p>
+          <h1 style={{ marginBottom: '1.25rem' }}>About In Real Life</h1>
           <div style={{ maxWidth: '68ch' }}>
+            <p className="about-what">
+              In Real Life (IRL) is a travel agency in Kolhapur. We plan custom holidays across India and abroad, and
+              offer group tours with fixed dates.
+            </p>
             {aboutEnglish.map((para, i) =>
               i === aboutEnglish.length - 1 ? (
                 <p

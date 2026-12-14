@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { IconPlane } from '@/components/ui';
+import { IconPlane, photoSrcSet } from '@/components/ui';
 import { fdBasis, fdBasisShort, rupees, seasonLabel, type FdTour } from '@/lib/fixed-departures';
 
 /**
@@ -53,7 +53,7 @@ export function GroupTourCard({
           {tour.photo ? (
             <img
               src={tour.photo}
-              srcSet={`${tour.photo.replace('.jpg', '-640.jpg')} 640w, ${tour.photo} 1600w`}
+              srcSet={photoSrcSet(tour.photo)}
               alt=""
               loading="lazy"
               sizes={compact ? '8rem' : '(max-width: 640px) 8rem, (max-width: 980px) 50vw, 25vw'}

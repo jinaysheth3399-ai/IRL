@@ -5,9 +5,9 @@ import { pageOpenGraph } from '@/lib/seo';
 import { PlanForm } from '@/components/plan-form';
 
 export const metadata: Metadata = {
-  title: 'Plan My Trip | Tell us your dream trip',
+  title: 'Plan a Custom Holiday from Kolhapur',
   description:
-    'Tell IRL where you want to go, when and how many people. A real person from Kolhapur replies on WhatsApp within 24 hours.',
+    'Tell IRL your destination, dates, group size and preferences. Our Kolhapur team prepares a customized holiday plan and replies on WhatsApp within 24 hours.',
   // Title and description come from the two above.
   openGraph: pageOpenGraph('/plan-my-trip/'),
 };
@@ -20,9 +20,9 @@ export default function PlanMyTripPage() {
           "in a hurry" line comes after it. */}
       <div className="container plan-hero">
         <div className="plan-hero-intro">
-          <h1 className="h1-compact">Tell us your dream trip. We will do the rest.</h1>
+          <h1 className="h1-compact">Plan Your Custom Holiday from Kolhapur</h1>
           <p className="plan-promise">
-            Fill this small form. You will hear from us within 24 hours. No spam, no pressure.
+            Tell us your dream trip. We will do the rest. Fill this small form. You will hear from us within 24 hours. No spam, no pressure.
           </p>
         </div>
 

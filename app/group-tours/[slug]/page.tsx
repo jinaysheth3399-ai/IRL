@@ -22,7 +22,7 @@ import {
   type FdPlan,
   type FdTour,
 } from '@/lib/fixed-departures';
-import { fdGuides, getFdGuide } from '@/lib/fd-guides';
+import { fdGuides, getFdGuide, mealsLine, openDates } from '@/lib/fd-guides';
 import { pageOpenGraph } from '@/lib/seo';
 import { siteUrl, site } from '@/lib/site';
 
@@ -45,15 +45,97 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (guide) return guideMetadata(guide);
   const t = getGroupTour(slug);
   if (!t) return {};
-  const title = `${t.title} Group Tour | ${t.nights} Nights from ${t.from} | IRL`;
-  const description = `${t.title}: ${routeLine(t)}. Fixed departures ${seasonLabel(t)}${
-    t.flightsIncluded ? `, flights from ${t.from} included` : ''
-  }. Booked from Kolhapur with IRL.`;
+  const title = tourTitle(t);
+  const description = tourDescription(t);
   return {
     title: { absolute: title },
     description,
     openGraph: pageOpenGraph(`/group-tours/${t.slug}/`, { title, description, images: t.photo ? [t.photo] : undefined }),
   };
+}
+
+/**
+ * The page title: the longest form that fits the ~60 characters Google shows,
+ * always with the whole tour name. "Japan: Cherry Blossom with Universal
+ * Studios" alone is 44 characters, so the long names drop the extras first.
+ */
+function tourTitle(t: FdTour): string {
+  const forms = [
+    ...(t.flightsIncluded ? [`${t.title} Group Tour from ${t.from}, ${t.nights} Nights | IRL`] : []),
+    `${t.title} Group Tour, ${t.nights} Nights | IRL`,
+    `${t.title}, ${t.nights} Nights | IRL`,
+  ];
+  return forms.find((f) => f.length <= 62) ?? forms[forms.length - 1];
+}
+
+/** The description, kept under the ~160 characters Google shows: long routes name three cities and count the rest. */
+function tourDescription(t: FdTour): string {
+  const flights = t.flightsIncluded ? `, flights from ${t.from} included` : '';
+  const full = `${t.title}: ${routeLine(t)}. Fixed departures ${seasonLabel(t)}${flights}. Booked from Kolhapur with IRL.`;
+  if (full.length <= 158) return full;
+  const cities = t.route.map((r) => r.city);
+  const more = cities.length > 3 ? ` and ${cities.length - 3} more` : '';
+  const short = `${t.title}, ${t.nights} nights: ${cities.slice(0, 3).join(', ')}${more}. Departures ${seasonLabel(t)}${flights}. Booked from Kolhapur.`;
+  return short.length <= 158 ? short : `${t.title}, ${t.nights} nights. Departures ${seasonLabel(t)}${flights}. Booked from Kolhapur.`;
+}
+
+/**
+ * The questions people ask about one tour, answered from its own data. The
+ * same facts the page shows above, in sentences an AI tool can quote.
+ */
+function tourFaqs(t: FdTour, basis: string): { q: string; a: string }[] {
+  const out: { q: string; a: string }[] = [];
+  const open = t.plans.flatMap((p) => p.departures.filter((d) => !d.soldOut && d.price != null).map((d) => d.price!));
+  const priced = t.plans.filter((p) => p.fromPrice != null);
+  out.push({
+    q: `How much does the ${t.title} group tour cost?`,
+    a:
+      t.fromPrice != null
+        ? [
+            `From Rs ${rupees(t.fromPrice)} per person on ${basis}, as on ${fdAsOf}.`,
+            open.length && Math.max(...open) > Math.min(...open)
+              ? `Prices on the open dates run from Rs ${rupees(Math.min(...open))} to Rs ${rupees(Math.max(...open))}, depending on the date${priced.length > 1 ? ' and plan' : ''}.`
+              : null,
+            priced.length > 1 ? `Plans: ${andList(priced.map((p) => `${p.name} from Rs ${rupees(p.fromPrice!)}`))}.` : null,
+            'GST and TCS are extra as applicable.',
+          ]
+            .filter(Boolean)
+            .join(' ')
+        : 'The price depends on your date and group. Ask us and we send it on WhatsApp.',
+  });
+  const dates = openDates(t);
+  if (dates.length) {
+    const months = byMonth(dates.map((date) => ({ date })));
+    const oneYear = dates[0].slice(0, 4) === dates[dates.length - 1].slice(0, 4);
+    const month = (ym: string) => (oneYear ? monthName(ym).replace(/ \d{4}$/, '') : monthName(ym));
+    out.push({
+      q: 'When does it depart?',
+      a: `${dates.length} open ${dates.length === 1 ? 'date' : 'dates'}, from ${longDate(dates[0])} to ${longDate(dates[dates.length - 1])}: ${months
+        .map((m) => `${month(m.month)} (${m.deps.length})`)
+        .join(', ')}.`,
+    });
+  }
+  const listed = t.features.map((f) => f.replace(/\s+included$/i, ''));
+  const meals = mealsLine(t);
+  out.push({
+    q: 'What is included?',
+    a: [
+      listed.length ? `The tour lists: ${andList(listed)}.` : null,
+      meals ? `Meals: ${meals}.` : null,
+      t.group ? `${t.group}.` : null,
+      t.tourManager ? 'A tour manager travels with the group.' : null,
+      'The full list of what is and is not included is on this page.',
+    ]
+      .filter(Boolean)
+      .join(' '),
+  });
+  if (t.flightsIncluded && t.from === 'Mumbai') {
+    out.push({
+      q: 'Can I join from Kolhapur?',
+      a: `Yes. IRL is a travel company in Kolhapur, at ${site.address}. The flights leave from Mumbai, and we can arrange your travel from Kolhapur to the airport. You can book at the office or on WhatsApp.`,
+    });
+  }
+  return out;
 }
 
 /**
@@ -337,6 +419,8 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
   const allPrices = t.plans.flatMap((p) => p.departures.map((d) => d.price)).filter((p): p is number => p != null);
   // Long names would run four lines on a phone at the full display size.
   const h1Size = t.theme.length > 30 ? ' is-longer' : t.theme.length > 18 ? ' is-long' : '';
+  const questions = tourFaqs(t, basis);
+  const fromKolhapur = t.flightsIncluded && t.from === 'Mumbai';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -363,6 +447,10 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
               },
             }
           : {}),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: questions.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       },
       {
         '@type': 'BreadcrumbList',
@@ -497,6 +585,11 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
               ) : null}
             </p>
           </div>
+          <p className="fd-kop-line">
+            Booked through our Kolhapur office.
+            {fromKolhapur ? ' The flights leave from Mumbai, and we can arrange your travel from Kolhapur to the airport.' : ''}{' '}
+            <Link href="/group-tours-from-kolhapur/">How joining from Kolhapur works</Link>
+          </p>
           {t.description ? <p style={{ marginTop: '1.75rem', fontSize: '1.1rem' }}>{t.description}</p> : null}
           {t.highlights.length ? (
             <ul className="list-plain fd-highlights">
@@ -692,6 +785,25 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
               trip. Please read them before you book.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* The questions people ask, answered from this tour's own data. */}
+      <section className="section">
+        <div className="container">
+          <SectionHead title="Questions people ask" />
+          <div className="note fd-faq-note">
+            <i className="tape" aria-hidden="true" />
+            {questions.map((f) => (
+              <div key={f.q} className="fd-faq">
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+          <p className="fd-region-guide" style={{ marginTop: '1.5rem' }}>
+            <Link href={`/group-tours/${t.region}/`}>Compare all {t.regionLabel} group tours</Link>
+          </p>
         </div>
       </section>
 

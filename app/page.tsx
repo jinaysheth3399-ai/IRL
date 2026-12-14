@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageOpenGraph } from '@/lib/seo';
-import { PhotoPrint, SectionHead, TripCard, PlanTripButton, IconCheck, PhotoCreditLine } from '@/components/ui';
+import { PhotoPrint, SectionHead, TripCard, PlanTripButton, IconCheck, PhotoCreditLine, photoSrcSet } from '@/components/ui';
 import { indiaTrips, worldTrips } from '@/lib/destinations';
 import { trustStrip, howItWorksShort, seasons, whyTrust, guestReviews } from '@/lib/content';
 import { site } from '@/lib/site';
@@ -29,7 +29,8 @@ export default function HomePage() {
       {/* Hero: the night departure */}
       <section className="hero">
         <div className="hero-photo" aria-hidden="true">
-          <img src="/photos/hero.jpg" alt="" loading="eager" />
+          {/* The largest thing on the first screen: fetched first, at the size the screen needs. */}
+          <img src="/photos/hero.jpg" srcSet={photoSrcSet('/photos/hero.jpg')} sizes="100vw" alt="" loading="eager" fetchPriority="high" />
         </div>
         <svg className="flight" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <path className="route" d="M -40 420 C 280 370, 560 300, 840 235 C 1060 185, 1240 150, 1480 105" />
@@ -202,7 +203,12 @@ export default function HomePage() {
       <section className="section">
         <div className="container grid-2" style={{ alignItems: 'center' }}>
           <div>
-            <SectionHead title="Why families trust IRL" />
+            <SectionHead title="A travel agency you can actually visit" />
+            <p style={{ maxWidth: '46rem', marginBottom: '0.75rem' }}>
+              In Real Life is based at Trade Center on Station Road, Kolhapur. Come to the office and plan your holiday
+              face to face, or send us your requirements online. The same team helps with your itinerary, stays,
+              transport, flights, visas where needed, and support during the trip.
+            </p>
             <ul className="list-plain" style={{ maxWidth: '46rem' }}>
               {whyTrust.map((line) => (
                 <li key={line} style={{ paddingBlock: '0.45rem' }}>

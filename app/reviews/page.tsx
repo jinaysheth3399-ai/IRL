@@ -6,7 +6,7 @@ import { defaultWaMessage, site } from '@/lib/site';
 import { pageOpenGraph } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Reviews | Real trips, real people' },
+  title: { absolute: 'IRL Traveller Reviews | Holidays from Kolhapur' },
   description:
     'What IRL travellers say in their own words. Real guests, real names. Ask us on WhatsApp for traveller references any time.',
   openGraph: pageOpenGraph('/reviews/'),

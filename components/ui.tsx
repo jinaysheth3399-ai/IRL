@@ -72,6 +72,18 @@ export function IconChevron() {
 
 /* Photo print: white-bordered photograph held by gold corners, handwritten caption. */
 
+/**
+ * The three sizes of a site photo: /photos/x.jpg (1600px) sits beside x-640.jpg
+ * and x-1080.jpg, and so does every tour cover (scripts/sync-fixed-departures.mjs
+ * makes both). A phone at 2x needs about 800px, so without the 1080 copy it
+ * fetched the full 1600px photo. Other images (reviews, credits) get no srcset.
+ */
+export function photoSrcSet(src: string): string | undefined {
+  if (!/^\/photos\/([a-z0-9-]+|fd\/[^/]+\/cover)\.jpg$/.test(src) || /-(640|1080)\.jpg$/.test(src)) return undefined;
+  const v = (w: number) => src.replace(/\.jpg$/, `-${w}.jpg`);
+  return `${v(640)} 640w, ${v(1080)} 1080w, ${src} 1600w`;
+}
+
 export function PhotoPrint({
   src,
   alt,
@@ -96,7 +108,14 @@ export function PhotoPrint({
       <i className="corner br" aria-hidden="true" />
       <div className="frame" style={{ aspectRatio: ratio }}>
         {/* Static export: plain img keeps hosting simple */}
-        <img src={src} alt={alt} loading={priority ? 'eager' : 'lazy'} sizes={sizes} />
+        <img
+          src={src}
+          srcSet={photoSrcSet(src)}
+          alt={alt}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          sizes={sizes ?? '(max-width: 640px) 100vw, 50vw'}
+        />
       </div>
       {caption ? <figcaption className="caption">{caption}</figcaption> : null}
     </figure>
@@ -199,7 +218,7 @@ export function TripCard({
                 on phones, the full one only where the card is large. */}
             <img
               src={photo}
-              srcSet={`${photo.replace('.jpg', '-640.jpg')} 640w, ${photo} 1600w`}
+              srcSet={photoSrcSet(photo)}
               alt=""
               loading="lazy"
               sizes="(max-width: 980px) 50vw, 25vw"

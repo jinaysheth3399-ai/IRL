@@ -21,7 +21,13 @@ function titleCase(s: string): string {
 }
 
 export function guideMetadata(g: FdGuide): Metadata {
-  const title = `${titleCase(g.heading)}: ${g.years} Dates and Prices | IRL`;
+  // The longest form that fits the ~62 characters Google shows.
+  const title =
+    [
+      `${titleCase(g.heading)}: ${g.years} Dates and Prices | IRL`,
+      `${titleCase(g.topic)} Group Tours: ${g.years} Dates and Prices | IRL`,
+      `${titleCase(g.heading)}, ${g.years} | IRL`,
+    ].find((t) => t.length <= 62) ?? `${titleCase(g.heading)} | IRL`;
   const photo = g.tours.find((t) => t.photo)?.photo;
   return {
     title: { absolute: title },

@@ -6,7 +6,7 @@ import { EnquiryForm } from '@/components/enquiry-form';
 import { NoScriptNote, groupTourBases } from '@/components/plan-form';
 
 export const metadata: Metadata = {
-  title: 'Contact IRL Kolhapur',
+  title: 'Contact IRL Travel Agency in Kolhapur',
   description:
     'Call, WhatsApp, email, or walk into the IRL office in Kolhapur. Open Monday to Sunday, 10 am to 7 pm. Come plan your trip face to face.',
   // Title and description come from the two above.
@@ -19,7 +19,8 @@ export default function ContactPage() {
   return (
     <section className="section" style={{ paddingTop: 'clamp(1.75rem, 4vw, 3rem)' }}>
       <div className="container">
-        <h1 className="h1-compact contact-title">Come, let&rsquo;s plan your trip over a cup of tea.</h1>
+        <h1 className="h1-compact contact-title">Contact Our Travel Agency in Kolhapur</h1>
+        <p className="contact-lead">Come, let&rsquo;s plan your trip over a cup of tea.</p>
       </div>
 
       {/* The ways to reach us and the form side by side, the map under the

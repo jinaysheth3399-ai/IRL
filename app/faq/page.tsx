@@ -13,8 +13,9 @@ const faqJsonLd = {
 };
 
 export const metadata: Metadata = {
-  title: { absolute: 'FAQ | Questions everyone asks' },
-  description: 'Plain answers to the twelve questions travellers ask us most, from advance and payments to food and visas.',
+  title: { absolute: 'Travel Booking FAQs | IRL Kolhapur' },
+  description:
+    'Plain answers to the twelve questions travellers ask IRL most: booking advance, payments, cancellations, flights, visas, food, senior travel and custom plans.',
   openGraph: pageOpenGraph('/faq/'),
 };
 
@@ -26,7 +27,11 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, String.fromCharCode(92) + 'u003c') }}
       />
-        <h1 style={{ marginBottom: '2rem' }}>Questions everyone asks</h1>
+        <h1 style={{ marginBottom: '1rem' }}>Travel Booking Questions, Answered</h1>
+        <p className="page-lead">
+          These are the questions travellers ask before booking a holiday with IRL. Payment, cancellation and visa terms
+          can vary by trip, so your written quote shows the exact terms for your booking.
+        </p>
         <div className="faq-list">
           {faqs.map((f, i) => (
             <div key={f.q} className="note" style={{ transform: `rotate(${i % 2 === 0 ? -0.35 : 0.4}deg)`, padding: '1.1rem 1.4rem' }}>

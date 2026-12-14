@@ -1305,3 +1305,14 @@ details.fd-alldates[open] .fd-alldates-less {
   color: var(--lime);
   font-weight: 700;
 }
+
+/* Tour page: the one Kolhapur line under the trip facts. */
+.fd-kop-line {
+  margin-top: 1.25rem;
+  max-width: 68ch;
+  color: var(--cloud);
+}
+
+.fd-kop-line a {
+  font-weight: 600;
+}
