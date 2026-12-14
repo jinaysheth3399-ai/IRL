@@ -51,9 +51,12 @@ export const howItWorksFull = [
     title: 'Travel tension-free.',
     text: 'Before you leave, you get a full trip file: tickets, hotel vouchers, driver numbers, and a day-wise plan. During the trip, one call or message reaches the same person who planned it.',
   },
+  // No discount or reward here (owner, 2026-12-14). It sat next to "Leave a
+  // review", and Google removes reviews given in exchange for a discount. The
+  // review ask lives on /reviews/ only.
   {
     title: 'Come back and tell us everything.',
-    text: 'Share your photos. Leave a review. Get a returning traveller discount on your next trip.',
+    text: 'Share your photos and tell us how it went.',
   },
 ];
 
