@@ -8,7 +8,7 @@ import { pageOpenGraph } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'Photo credits',
   description: 'Who took the Creative Commons photos on this site, and the licence each one is shared under.',
-  // Linked from the credit lines only; it is here for the licences, not for search.
+  // Linked from the footer only; it is here for the licences, not for search.
   robots: { index: false, follow: true },
   openGraph: pageOpenGraph('/credits/'),
 };

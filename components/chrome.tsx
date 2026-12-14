@@ -81,8 +81,12 @@ export function Footer() {
           </nav>
         </div>
         <p className="footer-bottom">{site.bottomLine}</p>
+        {/* Six trip photos are Creative Commons images whose licences ask for
+            the photographer's name. The names live on /credits/, one quiet link
+            here, rather than a source line under every photo (owner, 2026-12-15). */}
         <p className="footer-copy hand">
-          © {year} {site.fullName} ({site.name})
+          © {year} {site.fullName} ({site.name})<span aria-hidden="true"> · </span>
+          <Link href="/credits/">Photo credits</Link>
         </p>
       </div>
     </footer>

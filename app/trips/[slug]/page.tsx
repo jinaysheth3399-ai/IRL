@@ -17,7 +17,6 @@ import { site, siteUrl } from '@/lib/site';
 import { pageOpenGraph } from '@/lib/seo';
 import Link from 'next/link';
 import { groupTours, REGION_FOR_DESTINATION } from '@/lib/fixed-departures';
-import { CreditLine, creditFor } from '@/components/photo-credit';
 
 // Literal backslash for the JSON-LD escape; kept out of string literals so no
 // build step can eat it.
@@ -58,11 +57,6 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
   // Four, so the grid is always full: two rows of two on phones, one row of
   // four where it has four columns.
   const more = [1, 2, 3, 4].map((o) => pool[(idx + o) % pool.length]);
-  const heroCredit = creditFor(d.photo);
-  const moreCredits = more.flatMap((m) => {
-    const c = creditFor(m.photo);
-    return c ? [{ name: m.name, credit: c }] : [];
-  });
 
   const f = fare(d.priceFrom);
 
@@ -232,7 +226,6 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
               priority
               sizes="(max-width: 640px) 100vw, 50vw"
             />
-            {heroCredit ? <CreditLine credit={heroCredit} /> : null}
           </div>
         </div>
       </section>
@@ -467,18 +460,6 @@ export default async function TripPage({ params }: { params: Promise<{ slug: str
               </div>
               {more.some((m) => m.priceFrom) ? (
                 <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
-              ) : null}
-              {/* A card is one big link, so a card photo's credit cannot sit
-                  inside it. It sits here, under the grid. */}
-              {moreCredits.length > 0 ? (
-                <div className="trip-more-credits">
-                  {moreCredits.map(({ name, credit }) => (
-                    <CreditLine key={credit.key} credit={credit} subject={name} />
-                  ))}
-                  <p className="photo-credit hand">
-                    <Link href="/credits/">All photo credits</Link>
-                  </p>
-                </div>
               ) : null}
             </section>
 

@@ -266,18 +266,6 @@ export function TripCard({
   );
 }
 
-/**
- * Under a trip grid: some trip photos are Wikimedia Commons images, credited
- * by author and licence on /credits/.
- */
-export function PhotoCreditLine() {
-  return (
-    <p className="photo-credit">
-      Some photos via Wikimedia Commons. <Link href="/credits/">See photo credits</Link>.
-    </p>
-  );
-}
-
 export function PhoneLine() {
   return (
     <a className="footer-phone" href={site.phoneLink}>

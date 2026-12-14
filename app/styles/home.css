@@ -78,7 +78,7 @@
 /* The hero's "See All Trips" jumps to .home-trips. The room for the sticky
    header comes from the html scroll-padding in globals.css. */
 
-/* Photo credit under the trip grids (PhotoCreditLine): the fare footnote's
+/* Photo credit lines (now only on /credits/): the fare footnote's
    ticket voice, on night. The link is a 44px tap target. */
 .photo-credit {
   max-width: none;

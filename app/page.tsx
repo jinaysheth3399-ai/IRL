@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageOpenGraph } from '@/lib/seo';
-import { PhotoPrint, SectionHead, TripCard, PlanTripButton, IconCheck, PhotoCreditLine, photoSrcSet } from '@/components/ui';
+import { PhotoPrint, SectionHead, TripCard, PlanTripButton, IconCheck, photoSrcSet } from '@/components/ui';
 import { indiaTrips, worldTrips } from '@/lib/destinations';
 import { trustStrip, howItWorksShort, seasons, whyTrust, guestReviews } from '@/lib/content';
 import { site } from '@/lib/site';
@@ -123,7 +123,6 @@ export default function HomePage() {
           {[...homeIndia, ...homeWorld].some((d) => d.priceFrom) ? (
             <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
           ) : null}
-          <PhotoCreditLine />
         </div>
       </section>
 

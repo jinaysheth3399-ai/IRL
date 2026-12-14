@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { TripCard, PlanTripButton, PhotoCreditLine } from '@/components/ui';
+import { TripCard, PlanTripButton } from '@/components/ui';
 import { worldTrips } from '@/lib/destinations';
 import { fare, PRICES_VALID_UNTIL_LABEL } from '@/lib/price';
 import { pageOpenGraph } from '@/lib/seo';
@@ -59,7 +59,6 @@ export default function WorldTripsPage() {
           {worldTrips.some((d) => d.priceFrom) ? (
             <p className="fare-footnote">From prices are group rates, valid till {PRICES_VALID_UNTIL_LABEL}.</p>
           ) : null}
-          <PhotoCreditLine />
         </div>
       </section>
 

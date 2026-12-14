@@ -106,14 +106,6 @@
   color: var(--lime);
 }
 
-.trip-more-credits {
-  margin-top: 1.25rem;
-}
-
-.trip-more-credits .photo-credit {
-  margin-top: 0.55rem;
-}
-
 @media (max-width: 640px) {
   .trip-hero-line {
     font-size: 1.08rem;
