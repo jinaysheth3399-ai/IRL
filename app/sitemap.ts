@@ -5,6 +5,12 @@ import { siteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
+// The last visible change to the home, listing and trip pages: the lapsed
+// brochure prices came off them on this date. A real date, so crawlers that
+// still hold the old prices know to read the pages again. Move it forward
+// whenever those pages change in a way a reader would notice.
+const tripPagesChangedOn = '2026-12-05';
+
 // Static export: generated once at build. Priorities follow the funnel: the
 // destination pages are where price-intent searches should land, the listing
 // pages gather them, and the utility pages trail.
@@ -16,14 +22,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   return [
-    page('/', 1),
-    page('/india-trips/', 0.9),
-    page('/world-trips/', 0.9),
-    ...destinations.map((d) => page(`/trips/${d.slug}/`, 0.8)),
+    { ...page('/', 1), lastModified: tripPagesChangedOn },
+    { ...page('/india-trips/', 0.9), lastModified: tripPagesChangedOn },
+    { ...page('/world-trips/', 0.9), lastModified: tripPagesChangedOn },
+    ...destinations.map((d) => ({ ...page(`/trips/${d.slug}/`, 0.8), lastModified: tripPagesChangedOn })),
     // Live group tours only: a draft has no page, so it has no entry.
     ...(groupTours.length ? [page('/group-tours/', 0.9)] : []),
     // Their dates and prices really do change with each sync, so they carry
-    // the date of the last one. Other pages claim no date they cannot keep.
+    // the date of the last one. The utility pages below claim no date.
     ...groupTours.map((t) => ({ ...page(`/group-tours/${t.slug}/`, 0.8), lastModified: fdBuiltOn, changeFrequency: 'weekly' as const })),
     page('/plan-my-trip/', 0.7),
     page('/digital-franchise/', 0.7),

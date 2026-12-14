@@ -34,7 +34,7 @@ const CURRENCY_SPOKEN: Record<PriceFrom['currency'], string> = { INR: 'rupees', 
 
 export type Fare = {
   currency: string; // 'Rs' | 'USD'
-  amount: string; // '17,500'
+  amount: string; // Indian digit groups, e.g. '1,00,000'
   unit: string; // 'per person' | 'per adult'
   basis: string; // '12 travellers sharing' | '11 to 14 travellers sharing'
   spoken: string; // full sentence for assistive tech

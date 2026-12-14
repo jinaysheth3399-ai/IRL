@@ -1579,15 +1579,15 @@ details.fold[open] summary .chev {
 
 .fare-amount {
   display: flex;
-  /* Never nowrap: .stub is overflow:hidden, and the widest real value,
-     "Rs 1,35,677 per person" on South Africa, must wrap, not clip. */
+  /* Never nowrap: .stub is overflow:hidden, and a wide value such as
+     "Rs 1,00,000 per person" must wrap, not clip. */
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 0.4rem;
 }
 
 /* Currency prints as a mono word at full ink value, never a glyph and never
-   dimmed: "USD 385" beside "Rs 17,500" must not be misreadable as rupees. */
+   dimmed: a USD fare beside a rupee fare must not be misreadable as rupees. */
 .fare-cur {
   font-family: var(--font-hand), monospace;
   font-weight: 700;
