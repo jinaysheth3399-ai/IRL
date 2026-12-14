@@ -8,7 +8,7 @@ import { pageOpenGraph } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'International Tour Packages from Kolhapur',
   description:
-    'Dubai, Bali, Thailand, Vietnam and more. Eight trips across the world, with full visa and flight help from our Kolhapur office. Get your exact price on WhatsApp.',
+    'Explore Dubai, Bali, Thailand, Vietnam and other international tour packages from Kolhapur, with itinerary, flight and visa planning from IRL.',
   // Title and description fill in from the two above.
   openGraph: pageOpenGraph('/world-trips/'),
 };

@@ -19,7 +19,7 @@ const BACKSLASH = String.fromCharCode(92);
 export const metadata: Metadata = {
   title: { absolute: 'Travel Business Franchise Opportunity from Kolhapur | IRL' },
   description:
-    'Turn your network into a travel business. Become an IRL Digital Franchise Partner: 7 day destination training, a dedicated relationship manager and full backend support. No office needed.',
+    'Turn your network into a travel business. Become an IRL Digital Franchise Partner: 7 day training, a dedicated relationship manager and backend support.',
   alternates: { canonical: './' },
   openGraph: pageOpenGraph('/digital-franchise/', {
     title: 'Turn your network into a travel business | IRL Digital Franchise Partner',
