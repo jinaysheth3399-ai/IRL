@@ -1,5 +1,5 @@
 {
-  "_readme": "Owner switches for the group tour pages. 'names': the name shown for each tour, in the pattern 'Place: theme' (owner's choice, 5 Dec 2026). Nights are shown separately, never in the name. The key on the left is the tour's supplier name turned into a slug; it does not change when you rename a tour. Edit a name, re-run the sync, and the old page address redirects to the new one by itself. A new tour with no name here gets 'Region: supplier name' and the sync log asks for a proper one. forceLive: publish a tour that has no markup in the ERP yet (it shows 'Request pricing' instead of a price). hold: keep a priced tour off the site. Both take the same keys as 'names'.",
+  "_readme": "Owner switches for the group tour pages. 'names': the name shown for each tour, in the pattern 'Place: theme' (owner's choice, 5 Dec 2026). Nights are shown separately, never in the name. The key on the left is the tour's supplier name turned into a slug; it does not change when you rename a tour. When two supplier tours share a name, the newer one's key ends in its nights (essence-of-europe-7-nights). Edit a name, re-run the sync, and the old page address redirects to the new one by itself. A new tour with no name here gets 'Region: supplier name' and the sync log asks for a proper one. forceLive: publish a tour that has no markup in the ERP yet (it shows 'Request pricing' instead of a price). hold: keep a priced tour off the site. Both take the same keys as 'names'. corrections: fix supplier text a tour's own route or hotel list contradicts; 'drop' takes out any line holding the text, 'replace' swaps whole words. The sync log says when a correction matches nothing any more.",
   "names": {
     "4n-phuket-krabi": "Phuket & Krabi: Island Escape",
     "5n-phuket-krabi": "Phuket & Krabi: Island Escape",
@@ -17,6 +17,7 @@
     "grand-scandinavia-with-northern-lights": "Scandinavia: Northern Lights Grand Tour",
     "classical-scandinavia-with-northern-lights": "Scandinavia: Northern Lights Classic",
     "essence-of-europe": "Europe: Italy & Switzerland",
+    "essence-of-europe-7-nights": "Europe: Rome to Zurich via Austria",
     "swiss-paris-magic": "Europe: Switzerland & Paris",
     "swiss-paris-with-amsterdam": "Europe: Switzerland, Paris & Amsterdam",
     "glimpses-of-europe": "Europe: Paris to Zurich",
@@ -44,5 +45,19 @@
   "hold": [
     "glimpses-of-egypt-deluxe",
     "glimpses-of-egypt-premium"
-  ]
+  ],
+  "corrections": {
+    "essence-of-europe-7-nights": {
+      "drop": [
+        "Experience the elegance of Milan",
+        "serenity of Lake Como"
+      ],
+      "replace": [
+        ["proceed to your hotel in Bologna", "proceed to your hotel in Ferrara"],
+        ["continuing the journey towards Milan", "continuing the journey to Innsbruck"],
+        ["A Grand Beginning to Your European Journe", "A Grand Beginning to Your European Journey"],
+        ["Florence City Tour & Piazzale Michelangel", "Florence City Tour & Piazzale Michelangelo"]
+      ]
+    }
+  }
 }

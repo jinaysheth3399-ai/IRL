@@ -249,6 +249,46 @@ function dropStarClaims(tour) {
   return dropped;
 }
 
+/**
+ * The owner's fixes for supplier text that a tour's own details contradict
+ * (data/fixed-departures.config.json "corrections", by tour key). The 7-night
+ * Essence of Europe came in Dec 2026 with its 6-night twin's Milan and Lake
+ * Como highlights and a night "in Bologna" that its hotel list puts in
+ * Ferrara. "drop" takes out every line that holds the text (a highlight, an
+ * included item); "replace" swaps text wherever it stands, as whole words
+ * only, so a fix the ERP has since made itself ("Journe" now "Journey") is
+ * left alone. Returns notes for the log, fixes that matched nothing included.
+ */
+function applyCorrections(tour, fix) {
+  if (!fix) return [];
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const drops = fix.drop ?? [];
+  const swaps = (fix.replace ?? []).map(([from, to]) => ({ from, to, re: new RegExp(`${esc(from)}(?![\\p{L}\\p{N}])`, 'gu') }));
+  const used = new Set();
+  const walk = (v) => {
+    if (typeof v === 'string') {
+      for (const s of swaps) v = v.replace(s.re, () => (used.add(s.from), s.to));
+      return v;
+    }
+    if (Array.isArray(v)) {
+      return v
+        .filter((x) => {
+          const hit = typeof x === 'string' && drops.find((d) => x.includes(d));
+          if (hit) used.add(hit);
+          return !hit;
+        })
+        .map(walk);
+    }
+    if (v && typeof v === 'object') for (const k of Object.keys(v)) v[k] = walk(v[k]);
+    return v;
+  };
+  walk(tour);
+  return [
+    ...drops.map((d) => (used.has(d) ? `took out the line with "${d}"` : `"${d}" matched nothing, so it can come out of the config`)),
+    ...swaps.map((s) => (used.has(s.from) ? `"${s.from}" now reads "${s.to}"` : `"${s.from}" matched nothing, so it can come out of the config`)),
+  ];
+}
+
 /** Every star promise still in the tour that a listed hotel contradicts. */
 function starClashes(tour) {
   const all = tour.plans.flatMap((p) => hotelLevels(p.hotels));
@@ -628,6 +668,7 @@ const tours = [];
 const skipped = [];
 const unnamed = [];
 const starsDropped = [];
+const corrected = [];
 const slugs = new Set();
 const labels = new Set();
 
@@ -639,6 +680,7 @@ const previous = existsSync(join(ROOT, 'data/fixed-departures.json'))
   ? JSON.parse(readFileSync(join(ROOT, 'data/fixed-departures.json'), 'utf8')).tours ?? []
   : [];
 
+const builtTours = [];
 for (const t of source) {
   if (hidden.has(t.id)) {
     skipped.push(`${t.title}: hidden from the team in the ERP`);
@@ -649,7 +691,36 @@ for (const t of source) {
     skipped.push(`${t.title}: ${built.skip}`);
     continue;
   }
+  builtTours.push(built);
+}
+
+// Two supplier tours can share a name and differ only in length (Essence of
+// Europe, 6 and 7 nights, Dec 2026). The key picks the tour's name, its photo
+// folder and where its old address redirects, so each needs its own. The twin
+// that had the plain key on the site keeps it; the other gets "-7-nights" on
+// the end, and keeps that for good once it is named in the config or synced.
+{
+  const twins = Map.groupBy(builtTours, (b) => b.tour.key);
+  const used = new Set();
+  for (const [key, group] of twins) {
+    const ownKey = (b) => `${key}-${b.tour.nights}-nights`;
+    const known = (k) => k in names || previous.some((p) => p.key === k);
+    for (const b of group) if (known(ownKey(b))) b.tour.key = ownKey(b);
+    const plain = group.filter((b) => b.tour.key === key);
+    const had = (b, live) => previous.some((p) => p.key === key && p.nights === b.tour.nights && (!live || p.status === 'live'));
+    const keeper = plain.find((b) => had(b, true)) ?? plain.find((b) => had(b, false)) ?? plain[0];
+    for (const b of plain) if (b !== keeper) b.tour.key = ownKey(b);
+    for (const b of group) {
+      const base = b.tour.key;
+      for (let i = 2; used.has(b.tour.key); i++) b.tour.key = `${base}-${i}`;
+      used.add(b.tour.key);
+    }
+  }
+}
+
+for (const built of builtTours) {
   const tour = deepPlain(built.tour);
+  for (const note of applyCorrections(tour, config.corrections?.[tour.key])) corrected.push(`${tour.key}: ${note}`);
   for (const line of dropStarClaims(tour)) starsDropped.push(`${tour.key}: ${line}`);
   const name = names[tour.key] ?? `${PLACE[tour.region] ?? tour.regionLabel}: ${tour.supplierTitle.replace(/^\d+N\s+/, '')}`;
   if (!names[tour.key]) unnamed.push(`${tour.key}  (shown for now as "${name}")`);
@@ -772,6 +843,10 @@ console.log(`\nLIVE (${live.length})`);
 for (const t of live) console.log(`  ${t.regionLabel.padEnd(14)} ${t.title.padEnd(44)} ${rupees(t.fromPrice).padEnd(14)} ${t.firstDate} to ${t.lastDate}  /group-tours/${t.slug}/`);
 console.log(`\nDRAFT, built but not published (${tours.length - live.length})`);
 for (const t of tours.filter((x) => x.status !== 'live')) console.log(`  ${t.regionLabel.padEnd(14)} ${t.title.padEnd(52)} ${t.draftReason}`);
+if (corrected.length) {
+  console.log(`\nSUPPLIER TEXT CORRECTED, from "corrections" in data/fixed-departures.config.json (${corrected.length})`);
+  for (const s of corrected) console.log(`  ${s}`);
+}
 if (starsDropped.length) {
   console.log(`\nSTAR CLAIMS TAKEN OUT, a listed hotel is below them (${starsDropped.length})`);
   for (const s of starsDropped) console.log(`  ${s}`);
