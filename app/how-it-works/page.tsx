@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const rotations = [-1, 0.8, -0.7, 1.1, -0.9, 0.6];
 
-/** Group tours skip the planning: the dates, flights and hotels are already set. Same words as /group-tours-from-kolhapur/. */
+/** Group tours skip the planning: the dates and hotels are already set, the flights too on most (the Egypt tours are land only). */
 const groupSteps = [
   'Pick a tour and a date. Every tour page lists its dates and prices.',
   'We check the seats and confirm the price on WhatsApp before you pay.',
@@ -79,7 +79,7 @@ export default function HowItWorksPage() {
         <div className="container" style={{ maxWidth: '52rem' }}>
           <SectionHead
             title="Group tours work differently"
-            lead="The dates, flights and hotels of a group tour are already set, so there is no plan to build. This is how booking one works."
+            lead="The dates and hotels of a group tour are already set, and on most tours the flights too, so there is no plan to build. This is how booking one works."
           />
           <ol className="kop-steps" style={{ display: 'grid', gap: '1rem' }}>
             {groupSteps.map((s, i) => (

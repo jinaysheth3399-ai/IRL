@@ -5,7 +5,8 @@ import { fdBasis, fdBasisShort, rupees, seasonLabel, type FdTour } from '@/lib/f
 /**
  * Boarding pass for a group tour. Same pass as TripCard, with two differences
  * that are the whole point of a fixed departure: it leaves from Mumbai (BOM,
- * flights included), and it has dates.
+ * flights included), and it has dates. A land-only tour (the Egypt ones) has
+ * no flight to draw, so its pass reads "Cairo · Land only" instead.
  *
  * The fare sits in a foot pinned to the bottom of the pass, so a row of passes
  * lines up price to price whatever the length of the names above. On phones
@@ -62,9 +63,19 @@ export function GroupTourCard({
         </span>
         <span className="pass-meta fd-pass-meta">
           <span className="pass-route hand fd-pass-route">
-            <span>{tour.fromCode ?? 'BOM'}</span>
-            <IconPlane size={13} color="var(--leaf)" />
-            <span className="fd-pass-city">{city}</span>
+            {tour.flightsIncluded ? (
+              <>
+                <span>{tour.fromCode ?? 'BOM'}</span>
+                <IconPlane size={13} color="var(--leaf)" />
+                <span className="fd-pass-city">{city}</span>
+              </>
+            ) : (
+              <>
+                <span className="fd-pass-city">{tour.route[0]?.city ?? city}</span>
+                <span>·</span>
+                <span>Land only</span>
+              </>
+            )}
           </span>
           <span className="pass-duration hand">
             {tour.nights}N {tour.days}D

@@ -236,6 +236,14 @@ function buildGuide(key: string, label: string, tours: FdTour[]): FdGuide {
   });
 
   const withFlights = tours.filter((t) => t.flightsIncluded);
+  if (!withFlights.length) {
+    // A region of land-only tours (Egypt, Dec 2026).
+    const starts = [...new Set(tours.map((t) => t.route[0]?.city).filter((c): c is string => !!c))];
+    faqs.push({
+      q: 'Are flights included?',
+      a: `No. ${n === 1 ? 'The tour is' : n === 2 ? 'Both tours are' : `All ${n} tours are`} land only, starting in ${andList(starts)}, and the prices do not include flights. We can book your flights separately, from Mumbai or another airport.`,
+    });
+  }
   if (withFlights.length) {
     const airlines = [...new Set(withFlights.map((t) => t.airline).filter((a): a is string => !!a))];
     const onAirlines = withFlights.every((t) => t.airline) && airlines.length ? `, on ${andList(airlines)}` : '';

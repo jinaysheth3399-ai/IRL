@@ -42,7 +42,7 @@ const europe = fdGuides.find((g) => g.key === 'europe');
 
 const joinLine = fromMumbai
   ? 'The flights leave from Mumbai, and we can arrange your travel from Kolhapur to the airport.'
-  : 'Most fly from Mumbai, each tour says from where, and we can arrange your travel from Kolhapur to the airport.';
+  : 'Most fly from Mumbai, each tour says from where or that it is land only, and we can arrange your travel from Kolhapur to the airport.';
 
 const lead = [
   `IRL is a travel company in Kolhapur with ${total} group ${plural(total, 'tour')} on fixed ${years} dates: ${regionList}.`,
@@ -65,7 +65,7 @@ const steps = [
     title: 'Kolhapur to the airport',
     text: fromMumbai
       ? 'The group flies from Mumbai. We can arrange your travel from Kolhapur to the airport.'
-      : 'Each tour says where its flights leave from. We can arrange your travel from Kolhapur to the airport.',
+      : 'Most tours fly from Mumbai, and each says where its flights leave from or that it is land only. We can arrange your travel from Kolhapur to the airport.',
   },
   {
     title: 'One person to call',
@@ -78,7 +78,7 @@ const faqs: { q: string; a: string }[] = [
     q: 'Are there group tours that start from Kolhapur?',
     a: fromMumbai
       ? `The group flights leave from Mumbai, not Kolhapur. IRL is a travel company in Kolhapur: you book with us here, and we can arrange your travel from Kolhapur to the airport to join the group. There ${total === 1 ? 'is' : 'are'} ${total} group ${plural(total, 'tour')} to choose from: ${regionList}.`
-      : `IRL is a travel company in Kolhapur with ${total} group ${plural(total, 'tour')}. Each tour says where its flights leave from, and we can arrange your travel from Kolhapur to the airport.`,
+      : `The group tours do not start in Kolhapur: most fly from Mumbai, and each tour says where its flights leave from or that it is land only. IRL is a travel company in Kolhapur: you book with us here, and we can arrange your travel from Kolhapur to the airport. There ${total === 1 ? 'is' : 'are'} ${total} group ${plural(total, 'tour')} to choose from: ${regionList}.`,
   },
 ];
 if (europe && europe.cheapest) {

@@ -74,7 +74,7 @@ export default function HomePage() {
           <div className="container">
             <SectionHead
               title="Group tours with fixed dates"
-              lead="Flights, hotels and sightseeing already arranged. Pick a date and we hold your seats."
+              lead="Hotels and sightseeing already arranged, and flights on most tours. Pick a date and we hold your seats."
             />
             <div className="grid-cards">
               {[...groupTours]

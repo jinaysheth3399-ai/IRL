@@ -70,7 +70,7 @@ function tourTitle(t: FdTour): string {
 
 /** The description, kept under the ~160 characters Google shows: long routes name three cities and count the rest. */
 function tourDescription(t: FdTour): string {
-  const flights = t.flightsIncluded ? `, flights from ${t.from} included` : '';
+  const flights = t.flightsIncluded ? `, flights from ${t.from} included` : ', land only';
   const full = `${t.title}: ${routeLine(t)}. Fixed departures ${seasonLabel(t)}${flights}. Booked from Kolhapur with IRL.`;
   if (full.length <= 158) return full;
   const cities = t.route.map((r) => r.city);
@@ -129,6 +129,14 @@ function tourFaqs(t: FdTour, basis: string): { q: string; a: string }[] {
       .filter(Boolean)
       .join(' '),
   });
+  if (!t.flightsIncluded) {
+    const start = t.route[0]?.city;
+    const end = t.route[t.route.length - 1]?.city;
+    out.push({
+      q: 'Are flights included?',
+      a: `No. This tour is land only: it starts in ${start}${end && end !== start ? ` and ends in ${end}` : ''}, and the price does not include flights. We can book your flights separately, from Mumbai or another airport.`,
+    });
+  }
   if (t.flightsIncluded && t.from === 'Mumbai') {
     out.push({
       q: 'Can I join from Kolhapur?',
@@ -566,7 +574,7 @@ export default async function GroupTourPage({ params }: { params: Promise<{ slug
               <br />
               {t.flightsIncluded
                 ? `Flights from ${t.from} included${t.airline ? `, ${t.airline}` : ''}`
-                : `Starts at ${t.route[0]?.city}. Flights not included`}
+                : `Land only, starting in ${t.route[0]?.city}. Flights not included`}
             </p>
             <p className="stub" style={{ transform: 'rotate(0.8deg)', margin: 0 }}>
               <span className="stub-label">Trip</span>

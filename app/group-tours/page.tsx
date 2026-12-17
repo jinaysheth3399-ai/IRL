@@ -34,7 +34,7 @@ const title = 'Group Tours with Fixed Dates from Mumbai';
 // Not every plan includes sightseeing (the Phuket Combo plan is flights and
 // hotels only), so the summary promises only what every tour has.
 const description =
-  'Group tours with fixed dates, booked from Kolhapur: Thailand, Japan, Europe and more. Flights and hotels set, most from Mumbai. Pick a date, we hold your seats.';
+  'Group tours with fixed dates, booked from Kolhapur: Thailand, Japan, Europe and more. Hotels set, most with flights from Mumbai. Pick a date, we hold your seats.';
 
 export const metadata: Metadata = {
   title,
@@ -42,10 +42,14 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph('/group-tours/', { title: `${title} | IRL`, description }),
 };
 
+// Most tours, not all: the Egypt tours are land only, and their group size is
+// left off until the supplier says whether the touring is private (17 Dec 2026).
 const promises = [
-  'The date is fixed. So is the flight.',
+  'The date is fixed, and on most tours so is the flight.',
   'One price per person covers what the page lists.',
-  'The group size is written on every trip, so you know who you travel with.',
+  groupTours.every((t) => t.group)
+    ? 'The group size is written on every trip, so you know who you travel with.'
+    : 'Most trips state their group size, so you know who you travel with.',
   'Flights are from Mumbai unless the trip says otherwise. We can arrange your travel from Kolhapur to the airport.',
   'Booked through our Kolhapur office, with one person to call.',
 ];
@@ -95,8 +99,8 @@ export default function GroupToursPage() {
         <div className="container">
           <h1 className="fd-list-h1">Group tours with fixed dates</h1>
           <p className="fd-list-lead">
-            Pick a date and we hold your seats. The flights and hotels are already arranged, and each tour lists
-            what else is in.
+            Pick a date and we hold your seats. The hotels are already arranged, the flights too on most tours, and
+            each tour lists what else is in.
           </p>
           <FdFilters
             regions={regions.map((r) => ({ key: r.key, label: r.label, count: r.tours.length }))}

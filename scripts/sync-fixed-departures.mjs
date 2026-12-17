@@ -257,7 +257,10 @@ function dropStarClaims(tour) {
  * Ferrara. "drop" takes out every line that holds the text (a highlight, an
  * included item); "replace" swaps text wherever it stands, as whole words
  * only, so a fix the ERP has since made itself ("Journe" now "Journey") is
- * left alone. Returns notes for the log, fixes that matched nothing included.
+ * left alone; "clear" empties a field the page then leaves out (the Egypt
+ * tours' "Group of 6 people", which their own "Private Tours" contradicts,
+ * until the supplier says which is true). Returns notes for the log, fixes
+ * that matched nothing included.
  */
 function applyCorrections(tour, fix) {
   if (!fix) return [];
@@ -283,7 +286,10 @@ function applyCorrections(tour, fix) {
     return v;
   };
   walk(tour);
+  const cleared = (fix.clear ?? []).filter((k) => tour[k] != null && tour[k] !== '');
+  for (const k of cleared) tour[k] = null;
   return [
+    ...(fix.clear ?? []).map((k) => (cleared.includes(k) ? `left out "${k}"` : `"${k}" was already empty, so it can come out of the config`)),
     ...drops.map((d) => (used.has(d) ? `took out the line with "${d}"` : `"${d}" matched nothing, so it can come out of the config`)),
     ...swaps.map((s) => (used.has(s.from) ? `"${s.from}" now reads "${s.to}"` : `"${s.from}" matched nothing, so it can come out of the config`)),
   ];

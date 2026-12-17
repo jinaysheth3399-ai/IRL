@@ -3,8 +3,9 @@
 export const announcements = [
   // Undated on purpose: the last line here named Diwali and a price deadline,
   // and stayed up five weeks after both had passed. No departure city either:
-  // most group tours fly from Mumbai, but not all of them.
-  'New: group tours with fixed dates and flights included.',
+  // most group tours fly from Mumbai, but not all of them, and the Egypt tours
+  // are land only (owner, 17 Dec 2026), so flights are "most", not all.
+  'New: group tours with fixed dates, most with flights included.',
   'Office in Kolhapur. Walk in any day, 10 am to 7 pm.',
 ];
 
@@ -203,8 +204,9 @@ export const faqs = [
   {
     q: 'Do trips start from Kolhapur?',
     // Group tours carry their own departure city (lib/fixed-departures.ts), so
-    // this names none: most fly from Mumbai, but not every one.
-    a: 'Custom trips are priced from the arrival airport (example: Srinagar for Kashmir). We book your flights from any airport: Kolhapur, Pune, Mumbai, Belgaum or Goa, whichever works best for you. Group tours are different: flights are included, from the city named on each tour, which is Mumbai for most of them.',
+    // this names none: most fly from Mumbai, but not every one, and the Egypt
+    // tours are land only.
+    a: 'Custom trips are priced from the arrival airport (example: Srinagar for Kashmir). We book your flights from any airport: Kolhapur, Pune, Mumbai, Belgaum or Goa, whichever works best for you. Group tours are different: most include flights, from the city named on each tour (Mumbai for most of them), and a land-only tour says so on its page.',
   },
   {
     q: 'Is my money safe?',

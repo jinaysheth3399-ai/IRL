@@ -85,7 +85,7 @@ const agencyJsonLd = {
   // One plain sentence of what IRL is. Without it, an AI tool guessed from the
   // name alone ("a trekking and camping community", Gemini, 14 Dec 2026).
   description:
-    'In Real Life (IRL) is a travel agency in Kolhapur, Maharashtra. It plans custom holidays across India and abroad, and offers group tours with fixed dates and flights from Mumbai.',
+    'In Real Life (IRL) is a travel agency in Kolhapur, Maharashtra. It plans custom holidays across India and abroad, and offers group tours with fixed dates, most with flights from Mumbai.',
   areaServed: [
     { '@type': 'City', name: 'Kolhapur' },
     { '@type': 'State', name: 'Maharashtra' },

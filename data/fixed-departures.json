@@ -16861,8 +16861,8 @@
    "supplierTitle": "Glimpses of Egypt: Premium",
    "region": "egypt",
    "regionLabel": "Egypt",
-   "status": "draft",
-   "draftReason": "held back in data/fixed-departures.config.json",
+   "status": "live",
+   "draftReason": null,
    "nights": 3,
    "days": 4,
    "route": [
@@ -16882,14 +16882,13 @@
     "Activities Included",
     "Meals Included"
    ],
-   "group": "Group of 6 people",
+   "group": null,
    "tourManager": false,
    "hotelsLine": "4★ Hotels",
    "description": "Cairo welcomes you with timeless wonders and warm hospitality at every turn. Stand before the mighty Pyramids of Giza and the ancient Sphinx, marvelling at stories carved in stone thousands of years ago. Walk through the treasures of the Grand Egyptian Museum, where royal statues and ancient monuments bring history to life. Add moments of discovery at Memphis, Sakkara, or the historic Citadel, each adding its own charm to your trip. This journey blends history, wonder, and comfort into memories you'll carry home.",
    "highlights": [
     "03 Nights’ Accommodation in 4-Star Hotel",
     "Daily Breakfast and One Lunch Included",
-    "Private Tours and Transfers Included Throughout the Tour",
     "Enjoy Guided Tour of Great Pyramids and Sphinx of Giza",
     "Explore Egypt's Greatest Treasures at the Grand Egyptian Museum (Guided Tour)",
     "Discover Tutankhamun's treasures and the Solar Boats of King Cheops",
@@ -16906,7 +16905,12 @@
     "2027-04"
    ],
    "photo": "/photos/fd/glimpses-of-egypt-premium/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/glimpses-of-egypt-premium/g1.jpg",
+    "/photos/fd/glimpses-of-egypt-premium/g2.jpg",
+    "/photos/fd/glimpses-of-egypt-premium/g3.jpg",
+    "/photos/fd/glimpses-of-egypt-premium/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
@@ -17514,8 +17518,8 @@
    "supplierTitle": "Glimpses of Egypt: Deluxe",
    "region": "egypt",
    "regionLabel": "Egypt",
-   "status": "draft",
-   "draftReason": "held back in data/fixed-departures.config.json",
+   "status": "live",
+   "draftReason": null,
    "nights": 3,
    "days": 4,
    "route": [
@@ -17535,14 +17539,13 @@
     "Activities Included",
     "Meals Included"
    ],
-   "group": "Group of 6 people",
+   "group": null,
    "tourManager": false,
    "hotelsLine": "4★ Hotels",
    "description": "Cairo welcomes you with timeless wonders and warm hospitality at every turn. Stand before the mighty Pyramids of Giza and the ancient Sphinx, marvelling at stories carved in stone thousands of years ago. Walk through the treasures of the Grand Egyptian Museum, where royal statues and ancient monuments bring history to life. Add moments of discovery at Memphis, Sakkara, or the historic Citadel, each adding its own charm to your trip. This journey blends history, wonder, and comfort into memories you'll carry home.",
    "highlights": [
     "03 Nights’ Accommodation in 4-Star Hotel",
     "Daily Breakfast and One Lunch Included",
-    "Private Tours and Transfers Included Throughout the Tour",
     "Enjoy Guided Tour of Great Pyramids and Sphinx of Giza",
     "Explore Egypt's Greatest Treasures at the Grand Egyptian Museum (Guided Tour)",
     "Discover Tutankhamun's treasures and the Solar Boats of King Cheops",
@@ -17559,7 +17562,12 @@
     "2027-04"
    ],
    "photo": "/photos/fd/glimpses-of-egypt-deluxe/cover.jpg",
-   "gallery": [],
+   "gallery": [
+    "/photos/fd/glimpses-of-egypt-deluxe/g1.jpg",
+    "/photos/fd/glimpses-of-egypt-deluxe/g2.jpg",
+    "/photos/fd/glimpses-of-egypt-deluxe/g3.jpg",
+    "/photos/fd/glimpses-of-egypt-deluxe/g4.jpg"
+   ],
    "plans": [
     {
      "name": "",
