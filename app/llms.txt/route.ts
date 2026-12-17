@@ -71,7 +71,7 @@ export function GET() {
           ),
           ...groupTours.map(
             (t) =>
-              `- [${t.title}](${siteUrl}/group-tours/${t.slug}/): ${t.nights} nights, ${routeLine(t)}. Departures ${seasonLabel(t)}${t.flightsIncluded ? `, flights from ${t.from} included` : ''}.`,
+              `- [${t.title}](${siteUrl}/group-tours/${t.slug}/): ${t.nights} nights, ${routeLine(t)}. Departures ${seasonLabel(t)}${t.flightsIncluded ? `, flights from ${t.from} included` : ', land only'}.`,
           ),
           '',
         ]
